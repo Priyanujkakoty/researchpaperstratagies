@@ -1,0 +1,9 @@
+{
+  "showUnsupportedFiles": true,
+  "attachmentFolderPath": "_attachments",
+  "alwaysUpdateLinks": true,
+  "promptDelete": false,
+  "showLineNumber": true,
+  "readableLineLength": true,
+  "defaultViewMode": "source"
+}

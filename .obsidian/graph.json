@@ -1,0 +1,38 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:Concepts",
+      "color": { "a": 1, "rgb": 14701138 }
+    },
+    {
+      "query": "path:Strategies",
+      "color": { "a": 1, "rgb": 5431378 }
+    },
+    {
+      "query": "path:Journal",
+      "color": { "a": 1, "rgb": 11621088 }
+    },
+    {
+      "query": "path:papers",
+      "color": { "a": 1, "rgb": 16758016 }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.2,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.5,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 1
+}

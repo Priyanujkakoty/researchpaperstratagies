@@ -17,6 +17,27 @@ breaches the daily limit in 10,000 simulated paths. Reasoning in
 [FINDINGS.md](FINDINGS.md); the narrow profit question in
 [`strategies/169_profit_tally.py`](strategies/169_profit_tally.py).
 
+## Read it as an Obsidian vault
+
+This folder is a vault. Open it in Obsidian and start at **`Home.md`** — every
+paper, concept and strategy is a linked note, and the raw text of each paper sits
+beside its note in `papers/`.
+
+```
+Home.md                    the hub — start here
+Concepts/                  gate, R unit, prop arithmetic, spread drag, bugs, data
+papers/                    one note per paper, beside that paper's .txt
+strategies/                the code, plus S2.md and S4.md for the live book
+Journal/                   dated run notes
+```
+
+The `.obsidian/` folder carries the graph colour groups and editor settings, so
+the vault looks the same on a fresh clone.
+
+> [!note] `Papers/` and `papers/` are the same folder
+> Windows is case-insensitive, so each paper's note sits next to its own source
+> `.txt` rather than in a parallel tree. One place per paper.
+
 ## Data
 
 Broker tape from a live AquaFunded MT5 terminal, not from the paper's source.
