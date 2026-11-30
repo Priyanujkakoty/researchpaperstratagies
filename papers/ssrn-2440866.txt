@@ -1,0 +1,1331 @@
+Market Intraday Momentum ∗
+Lei Gao
+Iowa State University
+and
+Yufeng Han
+University of North Carolina at Charlotte
+and
+Sophia Zhengzi Li
+Rutgers University
+and
+Guofu Zhou
+Washington University in St. Louis †
+First Draft: March, 2014
+Current Version: June, 2017
+∗We are grateful to Vincent Bogousslavsky, Phil Dybvig, Camp bell Harvey, Steve Heston,
+Dashan Huang, Ryan Israelsen, Ohad Kadan, Aditya Kaul, Nave en Khanna, Hong Liu, Zhongjin
+Lu, Stefan Nagel, Matthew Ringgenberg, Ronnie Sadka, Matth ew Spiegel, Robert Stambaugh, A-
+vanidhar Subrahmanyam, Jack Vogel, Daniel Webb, Mao Ye, sem inar participants at Michigan
+State University, Rutgers University, Shanghai Advanced I nstitute of Finance, Singapore Man-
+agement University, Southwestern University of Finance an d Economics, University of Missouri,
+Washington University in St. Louis, and Wuhan University, a nd conference participants at the
+2014 Tsinghua University Workshop, 2014 International Sym posium on Financial Engineering and
+Risk Management, 2014 Financial Management Association me eting, 2015 Mid-Atlantic Research
+Conference in Finance, 2015 ITAM Finance Conference, and 20 15 NF A Conference for helpful
+comments.
+†Correspondence: Guofu Zhou, Olin School of Business, Washi ngton University, St. Louis, MO
+63130; e-mail: zhou@wustl.edu, phone: (314) 935-6384.
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Market Intraday Momentum
+Abstract
+Based on high frequency data of the S&P 500 ETF from 1993–2013 , we document
+an intraday momentum pattern: the ﬁrst half-hour return on t he market since the
+previous day’s market close predicts the last half-hour ret urn. The predictability, both
+statistically and economically signiﬁcant, is stronger on more volatile days, on higher
+volume days, on recession days, and on major macroeconomic n ews release days. This
+intraday momentum is also present for ten other most activel y traded domestic and
+international ETFs. Theoretically, the intraday momentum is consistent not only with
+Bogousslavsky’s (2016) model of portfolio infrequent reba lancing, but also with a model
+of trading on late-informed news near the market close.
+JEL Classiﬁcation: G11, G14
+Keywords: Predictability, Intraday, Momentum, Economic Value
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+1 Introduction
+Since the seminal work of Jegadeesh and Titman (1993), it has been well-known that winners
+(losers) over the past six months to a year tend to continue to be w inners (losers) over the
+next six months to a year. Griﬃn, Ji, and Martin (2003) show that mo mentum like this is
+common in global stock markets. In addition to this cross-section m omentum, Moskowitz,
+Ooi, and Pedersen (2012) and Asness, Moskowitz, and Pedersen ( 2013) recently ﬁnd evidence
+that time-series momentum, where previous 12-month returns of an asset positively predict
+its future returns, is pervasive across asset classes such as equ ities, bonds, and currencies.
+To the best of our knowledge, however, almost all momentum studie s are conﬁned to return
+patterns at the monthly or weekly frequency. 1 An open question is whether such return
+patterns can be observed at the intraday level. This question is crit ical to understanding
+intraday market eﬃciency and the role played by a growing number of high-frequency traders.
+In this paper, we provide the ﬁrst study on intraday momentum, co ntributing in a unique
+way to the large literature on momentum studies. Speciﬁcally, we ﬁnd that the ﬁrst half-
+hour return on the market since the previous day’s market close sig niﬁcantly predicts the
+last half-hour return on the market.
+Why are the ﬁrst and last half-hours of a trading day so special? Almo st all earnings
+and most major economic news are released before the market ope ns, and hence the market
+typically opens at a new level from the previous day that reﬂects ne w information. The
+digestion of the news usually takes about 30 minutes, as evident fro m the high volume
+and high volatility in the ﬁrst half-hour of trading, and then the mark et cools oﬀ until
+the last half-hour. The volume and volatility display a U-shape during t he day, with the
+high volume and high volatility in the last half-hour signaling the importan ce of market
+close. As emphasized by Cushing and Madhavan (2000) and Foucault , Kadan, and Kandel
+1While there are over 9,000 Google citations of Jegadeesh and Titman ( 1993), few analyze intraday data.
+Lou, Polk, and Skouras (2017) is an important exception who examin e intraday cross-section momentum of
+individual stocks. In contrast, we study the time-series momentu m of the market.
+1
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+(2005), institutional traders place enormous emphasis on closing s tock prices, which are used
+to calculate portfolio returns, tally the net asset values of mutual funds, and marking-to-
+market various ﬁnancial contracts; and at the same time, the mar ket makers want to unload
+inventory to avoid exposures to overnight risk. Hence, on a typica l trading day, the ﬁrst and
+last-half hours are the most important. In this paper, we empirically document an interesting
+positive correlation between their returns.
+In our empirical analysis, we measure the market return by using th e tradable SPY, the
+most actively traded ETF that tracks the S&P 500. 2 The predictive R2 of the ﬁrst half-hour
+return on the last half-hour return is 1.6%, a level matching or exce eding a typical predictive
+R2 at the monthly frequency (see, e.g., Rapach and Zhou, 2013). If t he ﬁrst half-hour return
+is combined with the twelfth half-hour return (the half-hour befor e the last half-hour), the
+R2 increases further to 2.6%. The predictability is signiﬁcant not only in s ample, but also out
+of sample (OS). The R2OS is 1.4% using the ﬁrst half-hour return as the only predictor, and
+2.0% when this predictor is combined with the twelfth half-hour retur n predictor. Similar
+to the in-sample results, the OS predictability is also greater than th ose typically found at
+the monthly frequency.
+We document that the predictability rises generally with volatility. For instance, when
+the ﬁrst half-hour volatility is high, the R2 increases to 3.3% for the combined predictors. The
+predictability is also stronger during the recent ﬁnancial crisis. In a ddition, the predictability
+of the ﬁrst half-hour return stays quite similar across stocks with high or low liquidity and
+institutional holdings, while that of the twelfth half-hour return va ries. Furthermore, the
+overall predictability is greater on low trade size (in the last half-hou r) days, recession days,
+or days with certain major economic news.
+In terms of economic signiﬁcance, the predictability based on the ﬁr st half-hour return can
+generate an extra risk-adjusted return or “certainty equivalen t gains” of 6.02% per annum
+2The results are similar when we use the S&P 500 futures, another tr adable asset on the index (see the
+internet appendix).
+2
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+versus ignoring the predictor for a mean-variance investor with a r isk aversion of 5. The
+gains can further improve to 6.18% per annum if the twelfth half-hou r return predictor is
+used in addition. In terms of market timing, the economic value is also s ubstantial – the
+average return of the timing strategy using the sign of the ﬁrst ha lf-hour return is 6.67% per
+annum with a standard deviation of 6.19%. The Sharpe ratio is thus 1.0 8, fairly remarkable
+compared to a level of 0.29 for a daily Buy-and-Hold strategy which delivers an average return
+of 6.04% per annum with a standard deviation of 20.57%. Moreover, t he outperformance
+remains signiﬁcant even after accounting for transaction costs, which become increasingly
+lower due to quote decimalization in 2001 and advances in trading tech nology. Overall, the
+intraday momentum is both statistically and economically signiﬁcant ou t of sample.
+From the perspective of microfoundations, there are two econom ic explanations for the
+intraday momentum. First, Bogousslavsky (2016) shows theoret ically that our intraday
+momentum can be driven by investors’ infrequent rebalancing to th eir portfolios. Due to
+the slow-moving of capital and various institutional factors, some institutional investors
+may rebalance their portfolios in the ﬁrst half-hour, and others ma y do so in the last half-
+hour. Trading in the last half-hour in the same direction as the ﬁrst c an generate the
+intraday momentum pattern. The second explanation is based on th e presence of late-
+informed investors who trade the early morning information in the las t half-hour. For those
+who are informed late or are slow in information processing, trading in the last half-hour is
+desirable to avoid overnight risk and to take advantage of the high liq uidity. Thus, informed
+trading in the last half-hour in the same direction as the ﬁrst half-ho ur can also generate the
+intraday momentum.
+The intraday momentum is quite robust. It persists after account ing for reasonable
+transaction costs, and is not only limited to the S&P 500 ETF, but also strong and signiﬁcant
+for ten other most actively traded ETFs in the US. 3 These ETFs represent alternative stock
+3We are grateful to Vincent Bogousslavsky who informed us that th e pattern holds also for portfolios of
+micro, small, and large stocks.
+3
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+indices, such as the Dow, the NASDAQ, and the Russell 2000. They a lso cover ﬁnancial,
+real estate, bond and certain international equity indices. Inter estingly, perhaps due to their
+lower liquidity, the out-of-sample predictability and the certainty eq uivalent gains on these
+ETFs are often greater than those on the S&P500 ETF. 4
+Our paper is related to the literature on intraday asset prices. Man y of the existing
+studies have been focused on trading activity and volatility (see, e.g ., Chordia, Roll, and
+Subrahmanyam, 2011; Corwin and Schultz, 2012). Heston, Koraj czyk, and Sadka (2010)
+seem to be the only study that is closely related to ours. They ﬁnd a s triking pattern that
+returns on certain individual stocks tend to be persistent at the s ame half-hour intervals
+across trading days, and that this pattern can last for up to 40 tr ading days. Bogousslavsky
+(2016) explains this unique correlation in detail in his theoretical mod el on infrequent re-
+balancing. In contrast to these studies, we analyze market intrad ay momentum, namely the
+predictability of the market’s ﬁrst half-hour return for the marke t’s last half-hour return on
+the same day.
+The remainder of the paper is organized as follows. Section 2 describ es the data we use
+in the analysis. Section 3 presents the main results of the intraday m omentum and oﬀers
+two explanations. Section 4 discusses the economic signiﬁcance of o ur main ﬁnding. Section
+5 presents the impact of macro events on the intraday momentum. Section 6 details a series
+of robustness checks. Section 7 concludes.
+2 Data
+We use the intraday trading prices of the actively traded S&P 500 ET F, SPY, from the Trade
+and Quote database (TAQ) to compute half-hour returns. The sa mple period spans from
+4The internet appendix further shows that the intraday momentum is robust to market microstructure
+noises, and its economic value is signiﬁcant for various risk aversion p arameters and leverage constraints.
+4
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+February 1, 1993 through December 31, 2013. 5 We exclude any trading days with fewer than
+500 trades. 6 For major news releases, we obtain the historical release dates of the Michigan
+Consumer Sentiment Index (MCSI) from the University of Michigan; the historical release
+dates of the GDP estimate from the Bureau of Economic Analysis; th e historical release
+dates of the CPI from the Bureau of Labor Statistics; and the hist orical release dates of the
+Federal Open Market Committee (FOMC) minutes from the Federal Reserve Bank. 7
+Speciﬁcally, to examine the intraday return predictability on any tra ding day t, we cal-
+culate the ﬁrst half-hour return using previous day’s close price an d the price at 10:00am
+Eastern Time, and then every half-hour (30-minute) return from 10:00am to 4:00pm Eastern
+Time. This gives us a total of 13 half-hour observations per day,
+rj,t = pj,tpj−1,t − 1, j = 1, · · · , 13, (1)
+where pj,t is the price at the j-th half-hour, and pj−1,t is the price at the previous half-hour, for
+j = 1, . . ., 13. Note that p0,t is the previous trading day’s price at the 13 th half-hour (4:00pm
+Eastern Time). That is, we use the previous trading day’s closing pric e as the starting price
+in calculating the ﬁrst half-hour return on day t, i.e., p0,t = p13,t−1, so that the ﬁrst half-hour
+return captures the impact of information released after the pre vious day’s market close. To
+assess the impact of return volatility on return predictability, we als o compute the volatility
+of the ﬁrst half-hour return in two steps. First, we calculate the r eturns minute by minute
+within the ﬁrst half-hour. Then, we compute the realized volatility us ing the estimated
+one-minute returns to obtain an estimate of the volatility of the ﬁrs t half-hour.
+5The TAQ data from WRDS is available only until December 2014 as of Jun e 2017. We will update the
+next version of our paper to the latest data once more recent dat a become available.
+6Alternative choices of 100 and 250 trades make little diﬀerence in the results. SPY has more than 500
+daily trades after July 16, 1996, and more than 10,000 daily trades a fter September 17, 2001. The daily
+average trades is 278,017 in 2013.
+7The website for historical MCSI releases is http://www.sca.isr.umich.e du/data-archive/mine.php,
+for GDP releases is bea.gov/newsreleases/relsarchivegdp.htm, fo r Bureau of Labor Statistic-
+s announcements is www.bls.gov/bls/archived sched.htm, and for FOMC minutes releases is
+www.federalreserve.gov/monetarypolicy/fomccalendars.htm.
+5
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+3 Intraday Momentum
+3.1 Predictive regression analysis
+Consider ﬁrst the simple predictive regression of the last half-hour return on the ﬁrst half-
+hour return:
+r13,t = α + βr1,t + ǫt, t = 1, · · · , T, (2)
+where r13,t and r1,t are the last half-hour return and the ﬁrst half-hour return on da y t,
+respectively, and T is the total number of trading days in the sample.
+Panel A of Table 1 reports the results. The ﬁrst half-hour return , r1, positively predicts
+the last half-hour return, r13, with a scaled (by 100) slope of 6.94, statistically signiﬁcant
+at the 1% level, and an R2 of 1.6%. Such a high predictive R2 is impressive, as almost all
+typical predictors have lower R2s (see, e.g., Rapach and Zhou, 2013). Note that the same
+level of R2 is better at a higher frequency than at a lower one as more trades c an be carried
+out utilizing the predictability.
+The twelfth half-hour (i.e., the second-to-last half-hour), r12, may also aﬀect the last half-
+hour return if there is a strong price persistence during the day. T he second column in Panel
+A of Table 1 reports the regression result using this predictor. It is clear that r12 predicts
+r13 at the 1% signiﬁcance level with an R2 of 1.1%. We later show that this predictability
+largely comes from the recent ﬁnancial crisis period, while that of th e ﬁrst half-hour return
+is always signiﬁcant whether there is a crisis or not.
+Since r1 or r12 predicts r13 individually, how do they predict r13 jointly? The third
+column in Panel A of Table 1 reports the predictive regression result s using both predictors.
+Surprisingly, the slopes barely change from their individual regress ion values. Moreover, the
+joint R2, 2.6%, is roughly equal to the sum of the individual R2s. The evidence suggests
+6
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+that r1 and r12 are independent and complementary in forecasting the last half-ho ur return.
+3.2 Out-of-sample predictability
+Our previous intraday momentum analysis is based on the entire samp le (in-sample) es-
+timation. While in-sample estimation is econometrically more eﬃcient if re gressions are
+stable over time, as shown in the next subsection, the ﬁnancial cris is clearly destabilizes the
+estimation. At the monthly frequency, Welch and Goyal (2008) ﬁnd that many macroeco-
+nomic predictors suﬀer from an instability problem, and their predict ability largely vanishes
+once predictive regressions are estimated recursively out-of-sa mple (OS). Thus, in-sample
+predictability does not necessarily imply OS predictability.
+To assess whether the intraday momentum persists out of sample, we run recursive re-
+gressions similar to other predictability studies at the monthly frequ ency. That is, to forecast
+return at any time t, we use data only up to time t − 1. Starting the regression using returns
+before January 3, 1998, we progressively add one more month of r eturns each time to form
+the OS forecasts. Following Campbell and Thompson (2008), Rapac h, Strauss, and Zhou
+(2010), Ferreira and Santa-Clara (2011), Henkel, Martin, and Na rdari (2011), and Neely,
+Rapach, Tu, and Zhou (2014), among others, we measure the OS p redictability by using,
+R2OS = 1 −
+∑T
+t=1(r13,t − ˆr13,t)2∑T
+t=1(r13,t − ¯r13,t)2
+, (3)
+where ˆr13,t is the forecasted last half-hour return from the predictive regre ssion estimated
+through period t − 1, and ¯r13,t is the historical average forecast estimated from the sample
+mean through period t − 1. A positive R2OS indicates that the predictive regression forecast
+beats the simple historical average. R2OS > 0 implies predictability. Welch and Goyal (2008)
+show that it is not an easy matter for a predictor to beat the histor ical average benchmark.
+Panel B of Table 1 reports the results. When we use the ﬁrst half-h our return alone, the
+7
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+R2OS is 1.4%. When we use the twelfth half-hour return alone, the R2OS is 0.9%. When we use
+both of them, the R2OS achieves its highest value of 2.0%. The R2OS’s match or exceed those
+at the monthly frequency. As shown by Campbell and Thompson (20 08) for monthly returns,
+and conﬁrmed here later, these levels of R2OS ’s are of substantial economic signiﬁcance.
+3.3 Financial crisis
+The recent ﬁnancial crisis is clearly a big outlier in the time series of mar ket returns. The
+standard monthly momentum strategy is known to have performed poorly during the crisis
+period. Thus, it is interesting to study how well the intraday moment um performs in this
+period.
+Panel A of Table 2 reports the predictive regression results from D ecember 2, 2007
+through June 30, 2009. The predictive power of r1 becomes stronger, with a larger slope of
+13.6 and a higher R2 of 4.1%. Moreover, the two predictors combined yield an amazingly
+high R2 of 6.9%, rarely seen anywhere else. It is noteworthy that the pred ictive powers of
+r1 and r12 are still complementary during the crisis period.
+Panel B of the table, for comparison, provides the results excludin g those crisis days.
+The performance clearly becomes much weaker. Although r12 is less signiﬁcant, r1 remains
+a powerful predictor of r13 with a sizable R2 of 0.8%, comparable to many good predictors
+at the monthly frequency. The combined predictors yield a higher R2 of 1.1%. Therefore, in
+despite of the ﬁnancial crisis, there is no doubt for the validity of int raday momentum over
+the entire sample period.
+To further assess the relation between the intraday momentum an d the crisis, Panel C
+and D of Table 2 report the predictive regression results for the pr e- and post-crisis periods.
+It is interesting that the predictability of r1 stays roughly the same in terms of its slope.
+However, the predictability of r12 is greater in the post-crisis period, albeit not statistically
+signiﬁcant in either period. Note that the insigniﬁcant result here is d ue in part to the
+8
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+sample size of the post-crisis period. In contrast, the earlier perio ds excluding the crisis have
+a much larger sample size, and so the r12 there becomes signiﬁcant.
+To see whether the intraday momentum has any time trends, which is relevant given the
+increasing market volume and liquidity over the years, Figure 1 plots t he slopes of r1 and
+r12. The slopes are estimated recursively over time. That is, on any day t, all data up to
+this day are used for the estimation, which is what investors may do in practice to form an
+out-of-sample forecast of the return on day t + 1. It is seen that, after some initial volatility,
+the slope of r1 is fairly stable before the crisis, but increases later due the inﬂuenc e of the
+crisis. In contrast, the slope of r12 is more volatile, and it rises much more after the crisis.
+Overall, the predictability of r1, which is the main predictor that drives intraday momentum,
+is fairly stable overtime.
+3.4 Volatility and Volume
+Given that the ﬁnancial crisis is characterized by high volatility, a que stion arises as to how
+volatility impacts the intraday momentum in general. To address this q uestion, we sort all
+the trading days, according to the ﬁrst half-hour volatility, into th ree groups (terciles): low,
+medium, and high volatility days. For brevity, we only consider the cas e of joint predictors
+r1 and r12.
+Panel A of Table 3 reports the results. The predictability appears t o be an increasing
+function of volatility. When the ﬁrst half-hour volatility is low, the pre dictability is minimal,
+with an R2 of 0.6% and an insigniﬁcant coeﬃcient for r1. At the intermediate volatility level,
+the R2 rises to 1.0%, which is economically signiﬁcant, and the coeﬃcient of r1 becomes highly
+signiﬁcant. Finally, when the ﬁrst half-hour volatility is high, the R2 increases more than
+ﬁve times to as high as 3.3% compared to the low volatility case.
+Overall, the intraday momentum seems highly related to volatility. The higher the volatil-
+ity, the greater the predictability. This appears consistent with th e empirical results of Zhang
+9
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+(2006) that the greater the uncertainty, the stronger the per sistence of a trend. In our con-
+text, the greater the volatility, the greater the likelihood that the ﬁrst half-hour trend carries
+over to the last half-hour.
+A related topic of interest is how volume impacts the intraday moment um, since the ﬁrst
+half-hour trading is characterized by both high volatility and high volu me. Because trading
+volume increases over the years, we sort the trading days year-b y-year, according to the ﬁrst
+half-hour trading volume, into three equal groups: low, medium and high volume days.
+Panel B of Table 3 reports the results. Similar to the case under diﬀe rent volatility regimes,
+the predictability, as judged by the R2s, is an increasing function of the ﬁrst half-hour trading
+volume.
+3.5 Trade size and liquidity
+An important question is whether it is individual investors or institutio nal investors who
+contribute most to the predictability. Since information about trad es of institutions and
+individuals is not available, we investigate the impact of trade size and liq uidity on the
+intraday momentum to shed some light on the question.
+We estimate the last half-hour trade size of SPY using the last half-h our volume over the
+number of trades. Because trade size exhibits a downward trend, we ﬁrst sort all trading
+days within each year into small and large groups based on the last ha lf-hour trade size, and
+then combine each trade size group across all years to form the ﬁn al two trade size days,
+small and large.
+Panel A of Table 4 reports the predictive regression results on the two types of trading
+days. It is seen that the predictability of r1 is barely aﬀected. However, the predictability
+of r12 is stronger in the large trade size days. This seems intuitive. The inst itutions are
+likely to trade more actively on large trade size days, and in doing so th ey are also more
+likely to trade both in the last half-hour and the half-hour prior to it, causing the greater
+10
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+predictability of r12.
+To assess the impact of liquidity, we group all stocks in the S&P500 int o value-weighted
+low and high Amihud portfolios each day. Following Amihud (2002), the d aily illiquidity
+measure for each stock is computed as the average daily ratio of th e absolute stock return
+to the dollar trading volume over the previous 5-day window. Then we apply the predictive
+regression to the low and high Amihud portfolio returns separately.
+Panel B of Table 4 reports the results. The predictability of r1, as measured by its slope,
+t-statistic and R2, is quite similar between low and high Amihud illiquidity stocks. However,
+the predictability of r12 appears stronger for high Amihud (less liquid) stocks, which seems
+intuitive as predictability is more diﬃcult to exploit away with less liquidity.
+3.6 Institutional Trading
+To further explore the question of who contributes most to the pr edictability, we examine
+how the trading patterns of institutions aﬀect the intraday momen tum.
+First, we consider stocks held by institutional investors. Since the holding information is
+only available quarterly, we group the S&P500 stocks into two value- weighted portfolios each
+quarter according to their percentage of shares held by institutio ns in the previous quarter,
+and run predictive regressions on the low and high holding portfolios s eparately.
+Panel A of Table 5 reports the results. The predictability of r1 is signiﬁcant for both
+low and high institutional holding stocks, and is slightly greater for th e low. In contrast,
+the slope of r12 is greater for high institutional holding stocks. This is consistent wit h the
+early results that institutions contribute more to the predictability of r12. However, the
+impact of r12 on the overall predictability is small, as the R2 is only slightly greater for high
+institutional holding stocks.
+Second, we consider days with institutional order imbalances. With d ata from ANcer-
+11
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+no, we deﬁne a daily institutional order-imbalance measure on SPY as (buy volume - sell
+volume)/(buy volume + sell volume), where buy volume or sell volume is the total buy or
+sell volume across all ANcerno institutions on a given day. 8 Note that our measure is only
+a proxy of all institutional trading activities, since ANcerno tracks about 10% of institu-
+tions. Then, we can sort the trading days into low and high order-imb alance days and run
+predictive regressions on these days separately.
+Panel B of Table 5 reports the results. Again, the predictability of r1 is roughly the same,
+but that of r12 varies over the two types of order-imbalance days. To understan d the latter,
+it seems likely that the institutional investors have more trades nea r the market close that
+make the return correlation stronger. Interestingly, the overa ll predictability is stronger,
+with both greater regression slopes and greater R2s, on high institutional order-imbalance
+days. This is consistent with early institutional holding results.
+Finally, we investigate how the predictability is related to institutional trading patterns
+near month end. Etula, Rinne, Suominen, and Vaittinen (2016) show that, due to their
+month-end liquidity needs, institutional investors trade less near t he end of the month.
+Strikingly, the market risk premium can be earned predictably in only 7 days around the
+end of the month, from T − 3 to T + 3. To see if there is any impact of these month-end
+trades, we run the predictive regressions on these 7 month-end d ays and other days. Though
+intraday momentum is present on both types of days, it is weaker ne ar the month end.
+Consistent with early ﬁndings, the trading volume over the 7 days is a bout 5.9% lower than
+the rest of days.
+8Since the majority of the time stamps of the trades are unreliable ac cording to ANcerno, we are unable
+to provide an intraday analysis of the institutional trades. ANcern o informed us that many of their clients
+randomly choose 9:30am as the order placement time and 4:20pm as th e order execution time since they
+do not record the true order placement and execution time. Our clo se examination conﬁrms this: of all the
+intraday Ancerno trades on SPY, 61% are associated with order pla cement time exactly at 9:30am and 51%
+are associated with order execution time exactly at 4:20pm, but only 5% (3%) of the trades are placed and
+executed within the ﬁrst (last) half-hour of a trading day.
+12
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+3.7 Explanations
+Statistically, both the in- and out-of-sample analyses provide stro ng evidence on the intraday
+momentum. From an economic point of view, it is valuable to consider wh at economic forces
+are behind it. We provide two explanations below.
+Before exploring the explanations, it is worthwhile to examine the volu me and volatility
+patterns of the stock market. Figure 2A plots the average tradin g volume of the S&P 500
+ETF every half-hour. Both the ﬁrst and the last half hours have tr ading volume close to 15
+million shares, while the middle of the day has only about 5 million shares. T he plot has
+a perfect U-shape, consistent with earlier ﬁndings about intraday trading activity (see, e.g.,
+Jain and Joh, 1988). Figure 2B also displays a U-shaped volatility patt ern. Moreover, the
+U-shape trading volume pattern is stronger on high volatility days, s uggesting a stronger
+impact of informed trading as volatility rises. This is consistent with ou r earlier ﬁnding that
+intraday momentum is greater under higher volatility. Economically, a s discussed earlier,
+the U-shaped patterns are due to the digestion of new information in the ﬁrst half-hour, and
+the desire to trade in the last half-hour for settlement and for avo iding overnight risk.
+First, Bogousslavsky (2016) provides infrequent rebalancing as o ne of the economic driv-
+ing forces. In his presidential address, Duﬃe (2010) emphasizes t he important role of the
+slow-moving capital and infrequent decisions in our understanding o f a number of stylized
+facts in ﬁnance. Along this line, Bogousslavsky (2016) focuses on in frequent rebalancing and
+its role in return autocorrelation and seasonality. In particular, he shows theoretically that
+our intraday momentum can be driven by some investors who simply de lay their rebalancing
+trading to near the market close instead of market open. Then, int uitively, trading in the
+last half-hour in the same direction as the ﬁrst leads to a positive cor relation between the
+two returns.
+The second explanation is based on the presence of late-informed in vestors. Consider a
+day with good news. Some investors may react quickly and buy, push ing the market up in
+13
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+the ﬁrst half-hour. However, there are others who are late-info rmed, in that they may learn
+the news later or simply process the news too slowly to react in the ﬁr st half-hour. For
+example, Baker and Wurgler (2006) show that investors still react to month old sentiment
+measures, and Hong, Torous, and Valkanov (2007) and Cohen and Frazzini (2008) ﬁnd
+that information transmission can last up to a month across certain industries. Therefore,
+information processing can easily take an entire day. As the late-inf ormed investors chase to
+buy, the last half-hour is clearly the choice since it is the most liquid per iod after the ﬁrst
+half-hour. Buying in the same direction as the ﬁrst half-hour can yie ld a positive return for
+the last half-hour, thereby generating the positive correlation. 9
+In practice, some funds prefer to trade at a price near the closing price. This is desirable
+not only for end-of-day settlements, but also for applications of e mpirical factor models which
+are, after all, based on closing prices. Mutual fund investors can t rade only at the closing
+prices. Rationally, they will not instruct their fund managers until n ear the market close
+to retain the option value of waiting. Technically, these investors ca n also be regarded as
+“late-informed” since they trade later in the day rather than earlie r.
+Both of the explanations above provide an economic basis for the st rong statistical ev-
+idence on the intraday momentum. Clearly, there are likely other exp lanations. Future
+research is needed to develop a fully dynamic general equilibrium mode l for understanding
+intraday trading motives, risk factors, and the equilibrium risk prem ium associated with the
+intraday predictability.
+9Based on Hirshleifer, Subrahmanyam, and Titman (1994) and Cespa and Vives (2015), the internet
+appendix provides a simple model for this.
+14
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+4 Economic Signiﬁcance
+4.1 Market timing
+One way to assess the value of a predictor is to examine how well it per forms in market
+timing. In our case, we use the ﬁrst and twelfth half-hour returns as timing signal to trade
+the market in the last half-hour. Speciﬁcally, we will take a long positio n in the market at
+the beginning of the last half-hour if the timing signal is positive, and t ake a short position
+otherwise. It is worth noting that the position (long or short) is clos ed at the market close
+on each trading day.
+Consider ﬁrst the use of the ﬁrst half-hour return r1 as the trading signal. Mathematically,
+the market timing strategy based on signal r1 on day t will have a return in the last half-hour:
+η(r1) =
+
+
+
+r13, if r1 > 0;
+−r13, if r1 ≤ 0.
+(4)
+When using both r1 and r12 as the trading signal, we go long only if both returns are
+positive, and go short when both are negative. Otherwise, we stay out of the market.
+Mathematically, the return is computed from
+η(r1, r12) =
+
+
+
+r13, if r1 > 0 & r12 > 0;
+−r13, if r1 ≤ 0 & r12 ≤ 0;
+0, otherwise.
+(5)
+Panel A of Table 6 reports summary statistics on returns generat ed from the three timing
+strategies. When we use the ﬁrst half-hour return as the timing sig nal to trade in the last
+half hour, the average return is 6.67% on an annual basis. 10 At ﬁrst glance, this does not
+10We annualize the returns by multiplying 252 because we trade once ea ch trading day even though we
+only trade for a half-hour.
+15
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+seem very high. To gauge the performance, we report the perfor mances of two benchmark
+strategies. The ﬁrst is an Always Long strategy, where we always take a long position in
+the market at the beginning of the last half-hour and close it at the m arket close. The ﬁrst
+row in Panel B of Table 6 shows that the annualized average return o f this strategy is very
+poor, at −1.11% per year and statistically insigniﬁcant. Hence, the timing strate gy η(r1)
+outperforms this passive strategy substantially.
+The second benchmark is a Buy-and-Hold strategy, where we simply take a long position
+in the market from the beginning of the sample, and hold it until the en d of the whole
+sample period. The results are reported in the second row of Panel B. The average return
+is 6.04% per year, which is much better than Always Long , but is still below the average
+return delivered by the timing strategy η(r1) and statistically insigniﬁcant. Hence, 6.67%
+is remarkable, considering that we are in the market for only a half-h our each trading day
+instead of six and half-hours each day.
+Of course, we have to take risk into consideration. The standard d eviation is 6.19% per
+annum for the timing strategy η(r1), resulting in a Sharpe ratio of 1.08. In contrast, the
+Always Long strategy has a comparable standard deviation of 6.21%, but a nega tive Sharpe
+ratio of −0.18. The long-term Buy-and-Hold strategy has a much higher standard deviation
+of 20.57%, and a much lower Sharpe ratio of 0.29. Note that the timing strategy η(r1)
+also enjoys a high positive skewness of 0.90 (versus −0.46 and −0.16 for the Always Long
+and Buy-and-Hold strategies, respectively) and a kurtosis of 15.65, suggesting tha t it often
+delivers high positive returns.
+Finally, we report the success rate, which is deﬁned as the percent age of trading days with
+zero or positive returns. The success rate of the Always Long strategy is 50.42%, suggesting
+that the unconditional probability for the last half-hour return be ing positive is roughly 50%.
+However, the success rate of the timing strategy η(r1) is higher, at 54.37%.
+Using the twelfth half-hour return as the timing signal yields similar bu t weaker results.
+16
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+The average return is about 1.77% per annum, greater than Always Long , but lower than
+Buy-and-Hold. However, its Sharpe ratio is 0.29, skewness is 0.38, kurtosis is 15.73 , and
+success rate is 50.93%. Overall, it has a greater Sharpe ratio than t he benchmark strategies.
+Combining the two returns, r1 and r12, delivers improved performance over using only
+the twelfth half-hour return, but the performance is slightly weak er than using just the ﬁrst
+half-hour return signal. For example, the average daily return is no w 4.39% vs. 6.67%
+per annum, but the success rate is now much higher at an impressive value of 77.05%. This
+means that combining both r1 and r12 substantially improves the percentage of being correct.
+Then, why does higher success rate yield lower average returns? T he reason is that when
+we combine the two signals, we take the long or short position only whe n both of them are
+positive or negative, which substantially reduces the number of day s when we are in the
+market.11
+4.2 Utility gains
+Instead of using only the signs to form timing strategies, here we us e both the signs and
+magnitudes of the predictors to forecast the expected returns . Then we apply these expected
+returns to construct the optimal portfolio for a mean-variance in vestor who allocates funds
+between the market (SPY) and the risk-free asset (the Treasur y T-bill).
+The optimal mean-variance portfolio weight on the market is
+wt = 1γ ˆr13,t+1ˆσ213,t+1 , (6)
+where ˆr13,t+1 is the forecasted last half-hour return on day t + 1 conditional on information
+available on or before day t and the predictor(s) on t+1, and ˆσ13,t+1 is the standard deviation
+11If we exclude the non-trading days on which the returns are zero, the strategy performs the best as
+expected, with an annualized average return of 8.85%, a standard deviation of 6.36% (and thus a Sharpe
+ratio of 1.39), a comparable skewness of 1.19, and a kurtosis of 18.3 0.
+17
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+of the last half-hour return, both of which are estimated from the recursive regressions; and
+the relative risk aversion coeﬃcient, γ, is set at 5. To be more realistic, we impose the
+portfolio constraint that weight on the market must be between −0.5 and 1.5, meaning that
+the investor is allowed to borrow or short 50% on margin. This will limit th e potential
+economic gains from the usual unconstrained weights. 12
+Over the out-of-sample period, the realized utility is
+U = ˆµp − γ2 ˆσ2p, (7)
+where ˆµp and ˆσp are computed based on the realized portfolio returns. In the out- of-sample
+forecasting literature, the historical average is usually the bench mark, and the certainty
+equivalent return (CER) of predictability is computed from
+CER = U2 − U1, (8)
+where U2 is the realized utility of using the forecasted return ˆ r13,t+1, and U1 is the realized
+utility of using the historical average mean forecast, ¯ r13,t+1. From an economic perspective,
+CER can be interpreted as the gains of an investor who switches fro m believing in a random
+walk model of the intraday prices to believing in intraday momentum.
+The results are reported in Table 7. Using the ﬁrst half-hour retur ns to forecast the
+last half-hour returns yields an average return of 6.51% per annum , a standard deviation of
+5.62% per annum (indicating a Sharpe ratio of 1.16), and a large positiv e skewness. In sharp
+contrast, using the historical average ¯ r13 to predict the last half-hour return only generates
+an average return of 0.46% per annum, a standard deviation of 3.06 % per annum, and hence
+a Sharpe ratio of merely 0.15. The CER using the ﬁrst half-hour retu rn is 6.02% per annum
+(the realized utility of using the historical average is only 0 .46%), indicating sizable economic
+12The internet appendix reports the much stronger performance o f the unrestricted portfolio.
+18
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+gains when investors switch from following a random walk model to follo wing the intraday
+momentum.
+When both the ﬁrst and the twelfth half-hour returns are used to forecast the last half-
+hour returns, the portfolio delivers the best result, with an avera ge return of 6.68% per
+annum, a Sharpe ratio of 1.07, and a CER of 6.18% per annum. Note th at, unlike the case
+with market timing, using both predictors is now slightly better than u sing the ﬁrst half-
+hour return alone. This is because we are now always in the market. H owever, the allocation
+varies daily.
+5 Macroeconomic Events
+5.1 Business cycles
+We use the NBER dates for expansions and recessions to divide all tr ading days into these
+two types, and examine how the intraday momentum varies over the business cycles.
+Table 8 reports the predictive regression results. It is seen that t he intraday momentum is
+stronger in recessions than in expansions. During expansions, only the ﬁrst half-hour return
+can predict the last half-hour return. Albeit statistically signiﬁcant , the predictability is
+relatively weak, with an R2 of 0.9% when using r1 alone, and of 1.0% when using both r1
+and r12. During recessions, however, both the ﬁrst and the twelfth half- hour returns are
+highly signiﬁcant, and the R2 increases more than six times to 6.6% when using both of
+the predictors. The results are consistent with early volatility regim e results because the
+volatility is much greater in recessions than in expansions. This is also c onsistent early
+results on liquidity. During recessions, the market is less liquid and hen ce the a greater
+momentum impact due to the increasing diﬃculty of arbitrage.
+19
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+5.2 News releases
+Previously, we have found that the intraday momentum is stronger on days with higher
+volatility or higher trading volume. One possible source of high volatility or trading volume
+may be the release of major economic news. It is hence of interest t o investigate how news
+releases aﬀect intraday momentum.
+While there are many regular news releases, we focus on four major ones whose re-
+lease times span across diﬀerent time frames of the day. The ﬁrst is the Michigan Consumer
+Sentiment Index (MCSI), released monthly at 10:00am. The next tw o are the major macroe-
+conomic variables, the gross domestic product (GDP) and the cons umer price index (CPI).
+Both of these are released monthly on pre-speciﬁed dates at 8:30a m before the market opens,
+like most other macroeconomic news. The last is the minutes of the Fe deral Open Market
+Committee (FOMC), released regularly at 2:15pm approximately ever y six weeks. We ana-
+lyze the impact of the news releases by dividing all the trading days int o two groups: days
+with the news releases, and days without.
+Panel A of Table 9 reports the performance of intraday momentum for the two groups
+of trading days. On days without MCSI news, the R2 is 2.6%. On days with MCSI releases,
+the R2 more than doubles to 5.5%. That is, the intraday momentum becomes stronger. The
+same holds true when we compare the R2s on days with and without news announcements
+for GDP and CPI. These results seem to suggest that there is an inf ormation carryover eﬀect
+of the news on market prices during the whole trading day.
+The most astonishing result is for the releases of the FOMC minutes. While the no-
+release days have an R2 of only 2.5%, the R2 increases enormously to 11.0% on release
+days. There are two reasons why this result is astonishing. First, t he R2 is high by any
+standard, exceeding almost all predictors at the usual monthly fr equency by far. Second,
+market participants seem to anticipate correctly in the ﬁrst half-h our the message the Fed
+is going to send out to the market. Lucca and Moench (2015) ﬁnd th at pre-announcement
+20
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+excess equity returns account for sizable fractions of total rea lized stock returns, which is
+also a global phenomenon. Bernile, Hu, and Tang (2016) investigate market activity minutes
+prior to the release of the FOMC minutes. Unlike these studies, we fo cus on the intraday
+momentum. The high R2 indicates that, even after the FOMC news release, there is a stron g
+tendency of the market to continue the trend in the same direction anticipated in the ﬁrst
+half-hour.
+Will the higher R2s on the news release days imply greater economic gains? To answer
+this question, we examine the performance of the earlier market tim ing strategies on days
+with and without news release. Panel B of Table 9 only reports the re sults of using the ﬁrst
+half-hour return, η(r1), for brevity. For the MCSI and CPI news, the gains are around th ree
+times the gains on the days without news releases. For the GDP news , the proﬁts on release
+days are about twice as much. The greatest economic gains are deliv ered on the release
+days of the FOMC minutes. The annualized average return reaches a high level of 20.04%.
+This is close to four times the level on days without FOMC news. Overa ll, the economic
+performance of the intraday momentum is much stronger on the da ys with the four news
+releases.
+6 Robustness
+6.1 Transaction costs
+What are the impacts of transaction costs on our results? With tec hnological advancements
+and ever increasing competition in the ﬁnancial industry, we have wit nessed a signiﬁcant
+decline in transaction costs over the past two decades. This trend becomes even more
+evident after decimalization of quotations.
+We examine the impact of transaction costs on the proﬁtability of th e intraday momentum
+using the market timing strategy as an example. To this end, we collec t from the TAQ
+21
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+database the bid and ask prices at 3:30pm on each trading day and us e the ask (bid) price
+to calculate the last half-hour return if the market timing strategy takes a long (short)
+position.13 Since the closing of the SPY is uniquely traded at the market clearing p rice for
+all the buys and sells, there will be no bid/ask spread eﬀect for the p rice at 4:00pm. 14 Due
+to autoquotes of non-NYSE securities in the TAQ data before decim alization, we examine
+the eﬀect of transaction costs only after decimalization (after Ju ly 1, 2001). 15
+The results are reported in Table 10. Panel A of the table shows tha t, using the ﬁrst
+half-hour return as the timing signal, the average return reduces to 4.46% per annum, 2.47%
+lower than the average return before transaction costs, while th e standard deviation remains
+the same at 6.10%. Nevertheless, the proﬁts are still economically s igniﬁcant. In contrast,
+the Always Long strategy which always invests in the market during the last half-hou r yields
+an average return of −0.74% per annum, and the daily market return ( Buy-and-Hold ) is
+4.90% per annum for the same period. A slightly better result can be o btained when both
+the ﬁrst and the twelfth half-hour returns are used to time the ma rket. After adjusting for
+transaction costs, the average return is reduced by only 1.22% to 4.30% per annum.
+Figure 3 plots the time-series of the proportional spread after de cimalization (after July
+1, 2001). It shows clearly that the proportional spread narrowe d after decimalization, and
+stabilized at around 1.2 basis point after 2005. To better capture t he impact of transaction
+costs on future performance of the intraday momentum, we cons ider the performance after
+January 1, 2005, reported in Panel B of Table 10. The average ret urn of market timing
+using the ﬁrst half-hour return is 6.52% after transaction costs c ompared with 7.96% before
+13We measure the bid and ask prices at 3:30pm using the median bid and as k prices exactly at 3:30pm. If
+there is no quote at 3:30pm, we use the median bid and ask prices from the nearest previous second.
+14We ignore the commission component of the transaction costs. At a n online broker, such as Tradestation,
+an active individual investor may pay only $4.99 commission for trading thousands of shares. The cost to
+active institutional investors can be even lower. In addition, some b rokers even provide retail investors
+commission-free purchases and very low fees to sell.
+15Autoquotes in the TAQ data are passive quotes by oﬃcial dealers wh o are not making the market. Such
+quotes usually add a mechanical fraction on either side of the poste d primary market quote, and hence will
+artiﬁcially inﬂate the quoted spread. The autoquotes issue is more s evere in the pre-decimalization period;
+see Appendix B and Figure B-1 in Chordia, Roll, and Subrahmanyam (20 01).
+22
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+transaction costs. Similarly, the average return using both the ﬁr st and twelfth half-hour
+returns is 4.74% after transaction costs versus 5.50% before tra nsaction costs. The main
+result is that the intraday momentum proﬁt survives from transac tion costs.
+6.2 Other ETFs
+Is the intraday momentum a special case for the S&P 500 ETF, or a g eneral phenomenon
+of the stock market? To address this question, we analyze the intr aday returns of ten
+alternative ETFs. We choose the ten ETFs with the highest average daily trading volume
+from their inception dates to December 31, 2013. 16 Table 11 describes these ETFs. The
+asset classes are diverse. They include domestic alternative stock indices such as the Dow,
+the NASDAQ, and the Russell 2000 (DIA, QQQ, and IWM); internatio nal equity indices
+(EEM, FXI, EF A, VWO); two sector indices (XLF, IYR); and one bon d index (TLT). If the
+intraday momentum found in SPY is also present in this diverse set of E TFs, it should lend
+more support to our trading behavior explanations.
+Table 12 reports the in-sample and out-of-sample R2s and CER performance measures for
+each ETF. We see a consistent pattern: the ﬁrst half-hour retur n signiﬁcantly predicts the
+last half-hour return. Moreover, utilizing such predictability gener ates substantial economic
+values. When the ﬁrst half-hour return r1 is used alone as a predictor (Panel A), the in-
+sample R2 ranges from 1 .16% for DIA to 8 .54% for EEM, and the out-of-sample R2 is from
+0.70% for QQQ to 6 .53% for EEM. All the R2s strongly suggest that the ﬁrst half-hour
+returns predict the last half-hour returns.
+A further examination on the volatility and trading volume of these ET Fs reveals that
+they all have similar U-shaped patterns (unreported here for bre vity) as the SPY. Hence, the
+ﬁrst half-hour and the last half-hour are also the most important t rading periods for these
+16We exclude a couple of heavily traded ETFs, which yield similar results, w ith inception dates later than
+2005 and a few others to have a diverse and manageable set of ETFs . For the early years of the data, we
+delete trading days with fewer than 100 trades.
+23
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+ETFs. As a result, the two earlier theoretical explanations, infreq uent portfolio rebalancing
+and late-informed trading, appear to be applicable to them as well. Th e desire to trade these
+ETFs in the last half-hour can generate their intraday momentum.
+In terms of economic value, the CER can be as high as 17 .71% per annum for FXI, and
+many are greater than 10.0%. In comparison with the S&P 500 ETF, t hese ETFs are less
+liquid, so the price impact of the last half-hour trading is likely greater . This might help
+explain their higher CERs in general. Adding r12 to r1 as an additional predictor (Panel
+B), we ﬁnd a slight improvement over the single predictor r1, but the improvement is not
+uniform. In short, the results for various ETFs indicate a pervasiv e intraday momentum
+pattern in the US stock market.
+6.3 Data-snooping
+Could our ﬁndings be caused by data snooping? 17 We argue that the intraday momentum
+pattern is strong and persistent, and so it is unlikely to be explained b y chance alone.
+First, the intraday momentum shows that r1 is a powerful predictor. In Panel A of Table
+1, the robust t-statistic of r1 is 4.08, substantially exceeding the usual t-statistic between
+1 and 3 seen in the return predictive regressions. Moreover, the in -sample R2 of 1 .6% is
+exceedingly high for a short-horizon return prediction problem. Su ch signiﬁcant levels not
+only guard against the false discovery (see, e.g., Harvey, Liu, and Z hu, 2016), but also should
+bear less discount or “haircut” due to backtesting biases (see, e.g ., Harvey and Liu, 2015).
+Second, the performance of the intraday momentum is persistent throughout our sample,
+and, as summarized in Tables 1–9, the intraday momentum consisten tly emerges under vastly
+diﬀerent market conditions characterized by ﬁnancial crisis, volat ility levels, trading volume,
+institutional trading, business cycles or macro news releases. Thir d, the intraday momentum
+is pervasive. As shown in Sections 6.2, the predicative power of the ﬁ rst half-hour return
+17A related yet diﬀerent concern is the overﬁtting bias resulted from using too many signals. This bias is
+not of concern here because there are only up to two signals in our p redictive regressions.
+24
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+on the last half-hour return not only exists in SPY, but also in other m ost actively traded
+ETFs.18 In short, due to the plausible economic explanations and strong sta tistical evidence,
+the intraday momentum is likely to be a genuine phenomenon.
+6.4 Other time frames
+So far, we have demonstrated that the ﬁrst half-hour and last-h alf hour of a trading day are
+special and there is an interesting positive correlation between the ir returns. However, we
+have not provided any evidence on the relation between other half- hours and the last-half
+hour return. Table 13 ﬁlls in this gap by providing the multivariate regr ession slopes of the
+last-half hour return on all the other half-hours. It is clear that, at the 5% signiﬁcant level,
+only r1 and r12 matter. This is generally true across other ETFs as well. Again, this is
+likely due to the preference of trading in the ﬁrst and last-half hour s, as evidenced by the
+U-shaped patterns of volatility and volume.
+7 Conclusion
+Our paper documents that the market return in the ﬁrst half-hou r predicts the market return
+in the last half-hour. This intraday predictability is statistically signiﬁc ant both in- and out-
+of-sample. In terms of market timing and asset allocation, the econ omic gains of using the
+predictability are substantial. We also ﬁnd that the market intraday momentum is stronger
+on high volatility days, high trading volume days, recession days, and important economic
+news (MCSI, GDP, CPI, FOMC) release days. Moreover, the intrad ay momentum is strong
+not only for the S&P 500 ETF, but also for ten other most actively tr aded ETFs. Theoret-
+ically, the market intraday momentum is consistent with the trading b ehavior of investors
+who either infrequently rebalance their portfolios, or trade late fr om early information.
+18These results were found much later in response to helpful commen ts on the earlier version of the paper.
+25
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+There are a few open issues on the intraday momentum. First, the d ocumented empirical
+facts in this paper call for new theoretical models of intraday trad ing to identify factors that
+determine its risk premium. Second, as trading costs become increa singly lower and trading
+execution becomes more automated, it is important to assess the a sset pricing implications of
+intraday trading strategies and the associated implications for por tfolio management. Third,
+there is a huge literature on the predictability at the monthly freque ncy, but it is unknown
+how the intraday predictability is related to the monthly predictability . These are interesting
+topics for future research.
+26
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+References
+Abreu, D., and M. K. Brunnermeier. 2002. Synchronization risk and delayed arbitrage.
+Journal of Financial Economics 66:341–360.
+Amihud, Y. 2002. Illiquidity and stock returns: Cross-section and t ime-series eﬀects. Journal
+of Financial Markets 5:31–56.
+Asness, C. S., T. J. Moskowitz, and L. H. Pedersen. 2013. Value an d momentum everywhere.
+Journal of Finance 68:929–985.
+Baker, M. P., and J. Wurgler. 2006. Investor sentiment and the cr oss-section of stock returns.
+Journal of Finance 61:1645–1680.
+Bernile, G., J. Hu, and Y. Tang. 2016. Can information be locked-up? Informed volume
+and price variability trading ahead of macro-news announcements. Journal of Financial
+Economics 121:496–520.
+Bogousslavsky, V. 2016. Infrequent rebalancing, return autoc orrelation, and seasonality.
+Journal of Finance 71:2967–3006.
+Campbell, J. Y., and S. B. Thompson. 2008. Predicting excess stock returns out of sample:
+Can anything beat the historical average? Review of Financial Studies 21:1509–1531.
+Cespa, G., and X. Vives. 2015. The beauty contest and short-ter m trading. The Journal of
+Finance 70:2099–2154.
+Chordia, T., R. Roll, and A. Subrahmanyam. 2001. Market liquidity and trading activity.
+Journal of Finance 56:501–530.
+———. 2011. Recent trends in trading activity and market quality. Journal of Financial
+Economics 101:243–263.
+27
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Cohen, L., and A. Frazzini. 2008. Economic links and predictable retu rns. Journal of Finance
+63:1977–2011.
+Corwin, S. A., and P. Schultz. 2012. A simple way to estimate bid-ask s preads from daily
+high and low prices. Journal of Finance 67:719–760.
+Coval, J. D., and T. Shumway. 2005. Do behavioral biases aﬀect pric es? Journal of Finance
+60:1–34.
+Cushing, D., and A. Madhavan. 2000. Stock returns and trading at the close. Journal of
+Financial Markets 3:45–67.
+Duﬃe, D. 2010. Presidential address: Asset price dynamics with slo w-moving capital. Jour-
+nal of Finance 65:1237–1267.
+Etula, E., K. Rinne, M. Suominen, and L. Vaittinen. 2016. Dash for ca sh: Month-end
+liquidity needs and the predictability of stock returns. Unpublished w orking paper, New
+York University, Luxembourg School of Finance, and Aalto Univers ity.
+Ferreira, M. A., and P. Santa-Clara. 2011. Forecasting stock mar ket returns: The sum of
+the parts is more than the whole. Journal of Financial Economics 100:514–537.
+Foucault, T., O. Kadan, and E. Kandel. 2005. Limit order book as a ma rket for liquidity.
+Review of Financial Studies 18:1171–1217.
+Griﬃn, J. M., X. Ji, and J. S. Martin. 2003. Momentum investing and bu siness cycle risk:
+Evidence from pole to pole. Journal of Finance 58:2515–2547.
+Haigh, M. S., and J. A. List. 2005. Do professional traders exhibit m yopic loss aversion? An
+experimental analysis. Journal of Finance 60:523–534.
+Harvey, C. R., Y. Liu, and H. Zhu. 2016. ...and the cross-section of e xpected returns. Review
+of Financial Studies 29:5–68.
+28
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Harvey, C. R., and Y. Liu. 2015. Backtesting. Unpublished working p aper, Duke University.
+Henkel, S. J., J. S. Martin, and F. Nardari. 2011. Time-varying shor t-horizon predictability.
+Journal of Financial Economics 99:560–580.
+Heston, S. L., R. A. Korajczyk, and R. Sadka. 2010. Intraday pa tterns in the cross-section
+of stock returns. Journal of Finance 65:1369–1407.
+Hirshleifer, D., A. Subrahmanyam, and S. Titman. 1994. Security an alysis and trading
+patterns when some investors receive information before others . The Journal of Finance
+49:1665–1698.
+Hong, H., W. Torous, and R. Valkanov. 2007. Do industries lead stoc k markets? Journal of
+Financial Economics 83:367–396.
+Jain, P. C., and G.-H. Joh. 1988. The dependence between hourly pr ices and trading volume.
+Journal of Financial and Quantitative Analysis 23:269–283.
+Jegadeesh, N., and S. Titman. 1993. Returns to buying winners and selling losers: Implica-
+tions for stock market eﬃciency. Journal of Finance 48:65–91.
+Locke, P. R., and S. C. Mann. 2000. Do professional traders exhib it loss realization aversion?
+Unpublished working paper, Texas Christian University.
+Lou, D., C. Polk, and S. Skouras. 2017. A tug of war: Overnight ver sus intraday expected
+returns. Unpublished working paper, London School of Economics and Athens University
+of Economics and Business.
+Lucca, D. O., and E. Moench. 2015. The pre-FOMC announcement d rift. Journal of Finance
+70:329–371.
+Moskowitz, T. J., Y. H. Ooi, and L. H. Pedersen. 2012. Time series mo mentum. Journal of
+Financial Economics 104:228–250.
+29
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Neely, C. J., D. E. Rapach, J. Tu, and G. Zhou. 2014. Forecasting t he equity risk premium:
+The role of technical indicators. Management Science 60:1772–1791.
+Newey, W. K., and K. D. West. 1987. A simple, positive semi-deﬁnite, h eteroskedasticity
+and autocorrelation consistent covariance matrix. Econometrica 55:703–708.
+Odean, T. 1998. Are investors reluctant to realize their losses? Journal of Finance 53:1775–
+1798.
+Rapach, D., and G. Zhou. 2013. Forecasting stock returns. In G. Elliott and A. Timmer-
+mann, eds., Handbook of Economic Forecasting, vol. 2A, chap. 6, 328–383. North-Holland,
+Amsterdam: Elsevier.
+Rapach, D. E., J. K. Strauss, and G. Zhou. 2010. Out-of-sample e quity premium prediction:
+Combination forecasts and links to the real economy. Review of Financial Studies 23:821–
+862.
+Shefrin, H., and M. Statman. 1985. The disposition to sell winners to o early and ride losers
+too long: Theory and evidence. Journal of Finance 40:777–790.
+Welch, I., and A. Goyal. 2008. A comprehensive look at the empirical p erformance of equity
+premium prediction. Review of Financial Studies 21:1455–1508.
+Zhang, X. F. 2006. Information uncertainty and stock returns. Journal of Finance 61:105–
+137.
+30
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Panel A: Time Series of r1 Coeﬃcient
+1998 2000 2002 2004 2006 2008 2010 2012−10
+−5
+0
+5
+10
+15
+20
+25
+30
+35
+40
+Panel B: Time Series of r12 Coeﬃcient
+1998 2000 2002 2004 2006 2008 2010 2012−10
+−5
+0
+5
+10
+15
+20
+25
+30
+35
+40
+Figure 1: Time Series of r1 and r12 Coeﬃcients
+Panels A and B plot the predictive regression coeﬃcients of r1 and r12, which are estimated recur-
+sively overtime.
+31
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Panel A: Average 30-Minute Trading Volume
+0 5.0e+06 1.0e+07 1.5e+07
+Volume
+1 2 3 4 5 6 7 8 9 10 11 12 13
+Panel B: Average 30-Minute Trading Volume Under High and Low Volatility
+High
+Low
+High
+Low
+High
+Low
+High
+Low
+High
+Low
+High
+Low
+High
+Low
+High
+Low
+High
+Low
+High
+Low
+High
+Low
+High
+Low
+High
+Low
+0 5.0e+06 1.0e+07 1.5e+07
+Volume
+1 2 3 4 5 6 7 8 9 10 11 12 13
+Figure 2: Average 30-Minute Trading Volume of SPY
+For every 30-minute period from 9:30am to 4:00pm Eastern Tim e, Panel A shows the average
+trading volume for SPY from February 1, 1993 through Decembe r 31, 2013. Each 30-minute period
+is labeled from 1 to 13 sequentially. Panel B plots the same 30 -minute average trading volume on
+high volatility (top tercile) and low volatility (bottom te rcile) days.
+32
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+0 10 20 30 40
+Proportional Spread (bp)
+07/01/2001 07/01/2004 07/01/2007 07/01/2010 07/01/2013
+Date
+Time Series of SPY Proportional Spread at 3:30pm
+Figure 3: Time Series of Proportional Spread for SPY
+This ﬁgure plots the proportional spread at 3:30pm on each tr ading day for SPY after decimalization
+(after July 1, 2001). The proportional spread is deﬁned as (A sk − Bid)/Midquote, where the
+midquote price is the average of the bid and ask prices, (Ask + Bid)/2.
+33
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 1: Predictability
+This table reports the results of regressing the last half-h our return, r13, on the ﬁrst half-hour return,
+r1, and the twelfth half-hour return, r12, of the day. The ﬁrst half-hour return r1 is calculated from
+the closing of the previous trading day at 4:00pm to 10:00am E astern Time. Panel A shows the
+in-sample results, while Panel B shows the out-of-sample re cursive regression results. The window
+of the estimation initially uses observations up to Decembe r 31, 1997, and progressively includes
+one more month of returns. The out-of-sample predictabilit y is measured by the out-of-sample
+R-squared:
+R2OS = 1 −
+∑T
+t=1(r13,t − ˆr13,t)2∑T
+t=1(r13,t − ¯r13,t)2 ,
+where ˆr13,t is the forecasted last half-hour return from the predictive regression estimated through
+period t − 1, and ¯r13,t is the historical average return of the last half-hour estim ated through period
+t − 1. The returns are annualized and in percentage, and the regr ession coeﬃcients are scaled by
+100. Newey and West (1987) robust t-statistics are in parentheses, and signiﬁcance at the 1%, 5 %,
+or 10% level is given by an ***, an ** or an *, respectively. The sample period is from February 1,
+1993, through December 31, 2013.
+Predictor r1 r12 r1 and r12 r1 r12 r1 and r12
+Panel A Panel B
+In Sample Out of Sample
+Intercept -1.63 -1.33 -1.82 -0.40 ∗∗∗ -0.28∗∗∗ -0.41∗∗∗
+(-1.16) (-0.94) (-1.28) (-11.4) (-10.4) (-10.8)
+βr1 6.94∗∗∗ 6.81∗∗∗ 3.43∗∗∗ 3.34∗∗∗
+(4.08) (4.14) (8.47) (8.35)
+βr12 11.8∗∗∗ 11.4∗∗∗ 5.92∗∗∗ 5.74∗∗∗
+(2.62) (2.60) (9.37) (9.34)
+R2 (%) 1.6 1.1 2.6 1.4 0.9 2.0
+34
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 2: Predictability and ﬁnancial crisis
+Panels A and B of the table report the predictive regression r esults during the ﬁnancial crisis period
+from December 3, 2007, through June 30, 2009 and the periods e xcluding the crisis. Panels C and
+D report the results during the pre- and post-crisis periods . The returns are annualized and in
+percentage, and the regression coeﬃcients are scaled by 100 . Newey and West (1987) robust t-
+statistics are in parentheses, and signiﬁcance at the 1%, 5% , or 10% level is given by an ***, an **
+or an *, respectively. The sample period is from February 1, 1 993, through December 31, 2013.
+Predictor r1 r12 r1 and r12 r1 r12 r1 and r12
+Panel A Panel B
+Financial Crisis Excluding Financial Crisis
+Intercept 2.29 -1.66 1.36 -1.63 -1.25 -1.72
+(0.29) (-0.20) (0.17) (-1.25) (-0.97) (-1.31)
+βr1 13.6∗∗∗ 13.2∗∗∗ 4.45∗∗∗ 4.40∗∗∗
+(2.76) (2.88) (3.38) (3.36)
+βr12 21.1∗ 20.2∗∗ 6.32∗ 6.13∗
+(1.95) (1.99) (1.88) (1.83)
+R2 (%) 4.1 3.1 6.9 0.8 0.3 1.1
+Panel C Panel D
+Before Financial Crisis After Financial Crisis
+Intercept -0.91 -0.80 -0.96 0.27 0.40 0.25
+(-1.37) (-1.22) (-1.43) (0.31) (0.47) (0.28)
+r1 4.22** 4.16** 4.41** 4.39**
+(2.69) (2.65) (2.05) (2.07)
+r12 5.00 4.80 12.49 12.41
+(1.45) (1.38) (1.16) (1.18)
+R2(%) 0.6 0.2 0.8 1.2 1.0 2.1
+35
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 3: Impact of volatility and volume
+This table reports the predictive regressions under diﬀeren t levels of return volatility (Panel A) or
+trading volume (Panel B) of the ﬁrst half-hour. The ﬁrst half -hour volatility is estimated using
+one-minute returns, and then all the trading days are ranked into three terciles by their ﬁrst half-
+hour volatility: low, medium, and high. We also rank the trad ing days into low, medium, and
+high terciles by their ﬁrst half-hour trading volume year by year to take into account the increasing
+trading volume over time, and then combine each volume terci le across all years to form three
+volume groups. The returns are annualized and in percentage , and the regression coeﬃcients are
+scaled by 100. Newey and West (1987) robust t-statistics are in parentheses, and signiﬁcance at
+the 1%, 5%, or 10% level is given by an ***, an ** or an *, respect ively. The sample period is from
+February 1, 1993, through December 31, 2013.
+Panel A Panel B
+V olatility V olume
+Low Medium High Low Medium High
+Intercept -2.18 ∗ -3.07 0.26 -4.36 ∗∗∗ 1.22 -2.27
+(-1.76) (-1.51) (0.07) (-2.62) (0.58) (-0.66)
+βr1 2.34 5.40 ∗∗∗ 7.20∗∗∗ 4.32∗∗ 7.22∗∗∗ 7.08∗∗∗
+(1.03) (2.93) (3.76) (2.31) (3.32) (3.01)
+βr12 8.81∗∗ 8.39∗∗ 12.7∗∗ 10.1∗∗ 6.16 13.7 ∗∗
+(2.07) (2.29) (2.05) (2.11) (1.39) (2.05)
+R2 (%) 0.6 1.0 3.3 1.1 2.3 3.1
+36
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 4: Trade size and liquidity
+Panel A of the table reports the predictive regression on day s with small and large trade sizes,
+respectively. Panel B shows the regression results on value -weighted portfolios formed from stocks
+in the S&P 500 sorted by their Amihud illiquidity measure, wh ich is computed as the average daily
+ratio of the absolute stock return to the dollar trading volu me over the previous 5-day window.
+The returns are annualized and in percentage, and the regres sion coeﬃcients are scaled by 100.
+Newey and West (1987) robust t-statistics are in parentheses, and signiﬁcance at the 1%, 5 %, or
+10% level is given by an ***, an ** or an *, respectively. The sa mple period is from February 1,
+1993, through December 31, 2013.
+Panel A
+T rade Size
+Small Trade Size Days Large Trade Size Days
+Intercept 0.00 0.00 -0.01 cc 0.00 0.00 0.00
+(-0.62) (-0.61) (-0.71) (-0.57) (-0.24) (-0.58)
+r1 6.61*** 6.42*** 6.09*** 6.05***
+(2.75) (2.72) (4.05) (4.02)
+r12 11.13* 10.66* 10.48** 10.38**
+(1.69) (1.66) (2.53) (2.52)
+R2 (%) 1.4 1.0 2.2 1.3 0.9 2.2
+Panel B
+Portfolios Sorted on Amihud
+Low Amihud Stocks High Amihud stocks
+Intercept 0.00 0.00 0.00 0.01** 0.01* 0.01*
+(-0.46) (-0.11) (-0.62) (2.23) (1.92) (1.76)
+r1 7.29*** 7.15*** 7.74*** 7.56***
+(4.70) (4.69) (4.62) (4.81)
+r12 12.32*** 11.96*** 27.00*** 26.77***
+(2.59) (2.58) (5.40) (5.58)
+R2 (%) 1.8 1.2 2.9 2.3 5.9 8.1
+37
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 5: Institutional trading
+This table reports the relation between institutional trad ing activity and the predictability of the
+ﬁrst half-hour return on the last half-hour return. Panel A r eports the predictive regression results
+on low and high institutional holding stocks in the S&P 500. T he portfolios are sorted quarterly
+and value-weighted. Panel B reports the predictive regress ion results on low and high institutional
+order imbalance days. The order imbalance, a daily measure o n the SPY, is deﬁned as (buy volume
+− sell volume)/(buy volume + sell volume), where “buy volume” or “sell volume” is the total buy
+or sell volume across all ANcerno institutions on a given day . We then sort the trading days by
+this measure and run the predictive regressions separately on the low/high order imbalance days.
+The returns are annualized and in percentage, and the regres sion coeﬃcients are scaled by 100.
+Newey and West (1987) robust t-statistics are in parentheses, and signiﬁcance at the 1%, 5 %, or
+10% level is given by an ***, an ** or an *, respectively. The sa mple period is from February 1,
+1993, through December 31, 2013 for Panel A, and from October 1, 1998, through December 31,
+2013 for Panel B.
+Panel A
+Portfolios Sorted on Institutional Holding
+Low Holding Stocks High Holding Stocks
+Intercept -0.01 0.00 -0.01 0.01* 0.01* 0.01*
+(-1.28) (-0.73) (-1.35) (1.84) (1.82) (1.57)
+r1 9.68*** 9.59*** 6.31*** 6.17***
+(4.52) (4.61) (4.43) (4.50)
+r12 11.62** 11.24** 19.06*** 18.79***
+(2.23) (2.16) (3.74) (3.78)
+R2 (%) 3.3 1.0 4.2 2.0 3.2 5.1
+Panel B
+Impact of ANcerno Order Imbalance
+Low Imbalance Days High Imbalance Days
+Intercept 0.31 0.29 0.22 -1.11 -1.00 -1.12
+(0.34) (0.32) (0.24) (-1.29) (-1.17) (-1.33)
+r1 6.91*** 6.93*** 7.91*** 7.68***
+(2.77) (2.78) (3.41) (3.42)
+r12 10.09 10.15 15.02*** 14.46**
+(1.31) (1.36) (2.60) (2.45)
+R2 (%) 1.5 0.8 2.3 2.4 1.9 4.1
+38
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 6: Market timing
+This table reports the economic value of timing the last half -hour market return using r1, r12 or
+both. The timing strategy η(r1) (η(r12)) takes a long position in the market when the ﬁrst (twelfth)
+half-hour return is positive, and a short position when the r eturn is negative. The joint strategy
+η(r1, r12) trades only when both returns have the same sign – long when b oth are positive and short
+when both are negative. The benchmark Always Long is to invest in the market during the last
+half-hour on each trading day, and Buy-and-Hold is to buy and hold the market on a daily basis.
+For each strategy, we report the average return ( Avg Ret ), standard deviation ( Std Dev ), Sharpe
+ratio ( SRatio), skewness, kurtosis, and success rate ( Success). The returns are annualized and in
+percentage. Newey and West (1987) robust t-statistics are in parentheses, and signiﬁcance at the
+1%, 5%, or 10% level is given by an ***, an ** or an *, respective ly. The sample period is from
+February 1, 1993, through December 31, 2013.
+Timing Avg Ret(%) Std Dev(%) SRatio Skewness Kurtosis Succe ss(%)
+Panel A: Market Timing
+η(r1) 6.67 ∗∗∗ 6.19 1.08 0.90 15.65 54.37
+(4.36)
+η(r12) 1.77 6.20 0.29 0.38 15.73 50.93
+(1.16)
+η(r1, r12) 4.39 ∗∗∗ 4.49 0.98 1.87 34.10 77.05
+(3.96)
+Panel B: Benchmarks
+Always Long -1.11 6.21 -0.18 -0.46 15.73 50.42
+(-0.73)
+Buy-and-Hold 6.04 20.57 0.29 -0.16 6.61
+(1.19)
+39
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 7: Utility gains
+This table reports the economic value of recursively predic ting the last half-hour market return
+using the ﬁrst half-hour return or combining with the twelft h half-hour return. We use the predicted
+returns to form a constrained mean-variance optimal portfo lio for a mean-variance investor with a
+relative risk aversion of 5. Portfolio weights are restrict ed to a range between −0.5 and 1.5. For
+each strategy, we report the average return ( Avg Ret ), standard deviation ( Std Dev ), Sharpe ratio
+(SRatio), skewness, kurtosis, and the certainty equivalent gain of return, CER, calculated as the
+diﬀerence in the certainty equivalent rate of return between the optimal mean-variance strategy
+and benchmark using the historical average returns instead of the forecasted last half-hour returns.
+The returns are annualized and in percentage. Newey and West (1987) robust t-statistics are
+in parentheses, and signiﬁcance at the 1%, 5%, or 10% level is given by an ***, an ** or an *,
+respectively. The sample period is from February 1, 1993, th rough December 31, 2013.
+Predictor Avg Ret(%) Std Dev(%) SRatio Skewness Kurtosis CE R(%)
+¯r13 0.46 3.06 0.15 0.48 18.05
+(0.57)
+β1r1 6.51∗∗∗ 5.62 1.16 1.78 49.54 6.02
+(4.33)
+β1r1 + β2r12 6.68∗∗∗ 6.24 1.07 0.27 58.87 6.18
+(4.00)
+40
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 8: Impact of business cycles
+This table reports the impact of business cycles on the predi ctability of the last half-hour return
+by the ﬁrst half-hour return and the twelfth half-hour retur n. The predictive regression results
+are provided for NBER expansions and recessions, respectiv ely. The returns are annualized and
+in percentage, and the regression coeﬃcients are scaled by 1 00. Newey and West (1987) robust
+t-statistics are in parentheses, and signiﬁcance at the 1%, 5 %, or 10% level is given by an ***, an
+** or an *, respectively. The sample period is from February 1 , 1993, through December 31, 2013.
+Predictor r1 r12 r1 and r12 r1 r12 r1 and r12
+Expansion Recession
+Intercept -2.34 ∗ -1.81 -2.41 ∗ 5.42 2.11 4.79
+(-1.76) (-1.39) (-1.80) (0.89) (0.34) (0.78)
+βr1 4.83∗∗∗ 4.80∗∗∗ 11.4∗∗∗ 11.0∗∗∗
+(3.39) (3.39) (2.76) (2.87)
+βr12 4.50 4.32 22.4 ∗∗ 21.6∗∗
+(1.31) (1.26) (2.25) (2.30)
+R2 (%) 0.9 0.1 1.0 3.2 3.6 6.6
+41
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 9: Impact of macro news release
+This table reports the impact of macro news releases on the predict ability of the last half-hour market
+return. Panel A compares the predictive regression results on da ys with macro news releases and those
+without. Panel B reports the proﬁtability of the market timing stra tegies, described in Table 6, on the
+news days and other days. MCSI is the surveys of consumer conﬁd ence by University of Michigan released
+at 10:00am Eastern Time; GDP is the monthly GDP estimate released at 8:30am Eastern Time; CPI is
+the monthly CPI released at 8:30am Eastern Time; and FOMC is the Fed eral Open Market Committee
+minutes released at 2:15pm Eastern Time. The returns are annualize d and in percentage, and the regression
+coeﬃcients in Panel A are scaled by 100. Newey and West (1987) rob ust t-statistics are in parentheses, and
+signiﬁcance at the 1%, 5%, or 10% level is given by an ***, an ** or an * , respectively. The sample period
+is from February 1, 1993, through December 31, 2013.
+Panel A: Predictive Regression
+No-Release Release No-Release Release No-Release Release No-Rele ase Release
+MCSI GDP CPI FOMC
+Intercept -1.70 -7.16 -1.72 -6.75 -1.93 0.42 -1.49 -12.6
+(-1.15) (-1.21) (-1.17) (-0.94) (-1.31) (0.06) (-1.03) (-1.61)
+βr1 6.61∗∗∗ 14.4∗∗∗ 6.60∗∗∗ 11.7∗∗ 6.63∗∗∗ 10.4∗ 6.68∗∗∗ 14.4∗∗
+(3.90) (3.40) (3.90) (2.37) (3.90) (1.95) (3.98) (2.35)
+βr12 11.9∗∗∗ -5.51 12.0 ∗∗∗ -3.03 11.4 ∗∗ 11.7 10.9 ∗∗ 34.1∗
+(2.64) (-0.48) (2.64) (-0.24) (2.56) (0.78) (2.51) (1.69)
+R2 (%) 2.6 5.5 2.7 3.0 2.5 5.0 2.5 11.0
+Panel B: Timing Performance
+Macro News Avg Ret(%) Std Dev(%) SRatio Skewness Kurtosis
+Non-Release MCSI 6.05 ∗∗∗ 6.24 0.97 0.91 15.83
+(3.83)
+Release MCSI 19.09 ∗∗∗ 4.94 3.86 0.91 2.28
+(3.41)
+Non-Release GDP 6.28 ∗∗∗ 6.19 1.01 0.91 16.26
+(4.01)
+Release GDP 14.40 ∗∗ 6.14 2.35 0.83 3.41
+(2.08)
+Non-Release CPI 6.10 ∗∗∗ 6.21 0.98 0.91 16.11
+(3.88)
+Release CPI 18.03 ∗∗∗ 5.80 3.11 0.90 3.84
+(2.75)
+Non-Release FOMC 6.24 ∗∗∗ 6.20 1.01 0.90 15.88
+(4.01)
+Release FOMC 20.04 ∗∗ 5.84 3.43 1.07 7.22
+(2.46)
+42
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 10: Transaction costs
+This table reports the economic value of timing the last half -hour market return using the ﬁrst half-
+hour return or combining with the twelfth half-hour return, incorporating the transaction costs due
+to the bid–ask spread. The timing strategy is described in Ta ble 6. For each strategy, we report
+the average return ( Avg Ret ), standard deviation ( Std Dev ), Sharpe ratio ( SRatio), skewness, and
+kurtosis. Panel A is for the period after decimalization (af ter July 1, 2001), and Panel B is for the
+period when the spread is stabilized (after January 1, 2005) . The returns are annualized and in
+percentage. Newey and West (1987) robust t-statistics are in parentheses, and signiﬁcance at the
+1%, 5%, or 10% level is given by an ***, an ** or an *, respective ly.
+Timing Avg Ret(%) Std Dev(%) SRatio Skewness Kurtosis
+Panel A: After July 1, 2001
+η(r1) 4.46 ∗∗∗ 6.10 0.73 1.21 19.82
+(2.58)
+η(r1, r12) 4.30 ∗∗∗ 4.40 0.98 2.58 40.65
+(3.44)
+Always Long -0.74 6.12 -0.12 -0.53 20.06
+(-0.42)
+Buy-and-Hold 4.90 20.34 0.24 -0.17 8.07
+(0.85)
+Panel B: After January 1, 2005
+η(r1) 6.52 ∗∗∗ 6.51 1.00 1.42 20.48
+(3.00)
+η(r1, r12) 4.74 ∗∗∗ 4.72 1.00 2.89 41.10
+(3.01)
+Always Long -1.03 6.54 -0.16 -0.54 20.78
+(-0.47)
+Buy-and-Hold 6.75 20.72 0.33 -0.26 9.78
+(0.98)
+43
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 11: Summary of other ETFs
+This table describes the ten index ETFs to be used for the robu stness analysis in Table 12. These
+ETFs are the most heavily traded ETFs as measured by their ave rage daily trading volume from
+their inception dates to December 31, 2013.
+Symbol Name Inception
+QQQ Powershare NASDAQ 100 03/10/1999
+XLF Financial Select Sector SPDR 12/22/1998
+IWM iShares Russell 2000 ETF 05/26/2000
+DIA Dow Jones Industrial Average ETF 01/20/1998
+EEM iShares MSCI Emerging Markets ETF 04/11/2003
+FXI iShares China Large-Cap ETF 10/8/2004
+EF A iShares MSCI EAFE ETF 08/17/2001
+VWO Emerging Markets ETF 03/10/2005
+IYR iShares U.S. Real Estate ETF 06/19/2000
+TLT 20+ Year Treasury Bond ETF 07/26/2002
+44
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 12: Other ETFs
+This table reports the average return ( Avg Ret ), standard deviation ( Std Dev ), in-sample R2, out-of-sample R2 (R2OS ), and CER, with
+the same utility gains analysis as in Table 7, except replace s the market return by one of the ten ETFs. All quantities are i n percentage,
+and returns and standard deviations are annualized. Panel A reports the results using the ﬁrst half-hour return ( r1) to forecast, and Panel
+B reports the results using both r1 and r12 to forecast. Newey and West (1987) robust t-statistics are in parentheses, and signiﬁcance at
+the 1%, 5%, or 10% level is given by an ***, an ** or an *, respect ively. The sample period for each ETF is from its inception da te to
+December 31, 2013, excluding days with fewer than 100 trades .
+Fund Avg Ret(%) Std Dev(%) R2(%) R2OS (%) CER(%) Avg Ret(%) Std Dev(%) R2(%) R2OS (%) CER(%)
+Panel A: β1r1 Panel B: β1r1 + β2r12
+QQQ 7.75 ∗∗∗ 7.89 1.43 0.70 7.38 8.34 ∗∗∗ 8.08 2.26 0.50 7.96
+(3.65) (3.83)
+XLF 12.04 ∗∗∗ 9.95 3.64 3.55 12.44 8.73 ∗∗∗ 9.70 4.37 2.19 9.13
+(4.36) (3.24)
+IWM 11.72 ∗∗∗ 7.70 2.51 2.43 11.72 12.12 ∗∗∗ 9.26 4.53 3.81 12.09
+(5.18) (4.45)
+DIA 3.46 ∗∗ 5.69 1.16 1.03 4.16 4.63 ∗∗∗ 6.40 2.25 1.81 5.31
+(2.35) (2.79)
+EEM 14.76 ∗∗∗ 9.01 8.54 6.53 14.69 18.46 ∗∗∗ 9.20 13.27 10.43 18.38
+(4.91) (6.01)
+FXI 18.42 ∗∗∗ 10.17 7.80 5.90 17.71 15.98 ∗∗∗ 10.54 10.42 7.52 15.26
+(5.20) (4.35)
+EF A 7.45 ∗∗∗ 5.82 3.53 1.90 7.18 6.53 ∗∗∗ 5.76 4.79 1.43 6.27
+(4.16) (3.69)
+VWO 12.18 ∗∗∗ 8.72 5.72 4.39 12.12 13.61 ∗∗∗ 8.83 8.45 6.29 13.55
+(3.76) (4.15)
+IYR 24.22 ∗∗∗ 12.29 5.29 4.60 14.98 29.80 ∗∗∗ 13.78 11.77 9.82 20.52
+(5.86) (6.43)
+TLT 4.03 ∗∗∗ 2.89 1.77 1.65 2.26 4.50 ∗∗∗ 2.71 1.81 1.51 2.73
+(4.32) (5.14)
+45
+Electronic copy available at: https://ssrn.com/abstract=2440866
+
+Table 13: Predictability of the last half-hour returns: Multivariate regressio ns
+This table reports multivariate regression results of regr essing the last half-hour return, r13, on all of the ﬁrst 12 half-hour returns for
+SPY and 10 other most heavily traded ETFs. rk denotes the kth half-hour return of the day, where k = 1 , 2, · · · , 12. The returns are
+annualized and in percentage, and the coeﬃcients are scaled by 100. Newey and West (1987) robust t-statistics are in parentheses and
+signiﬁcance at the 1%, 5% , or 10% level is given by an ***, an ** or an *, respectively. The sample period for each ETF is from i ts
+inception date to December 31, 2013, excluding days with few er than 100 trades (500 for SPY).
+ETFs Intercept r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 R2(%)
+SPY -1.30 6.51*** 6.58* 6.72 1.22 8.67* 6.61 -10.00 -5.83 -2. 93 2.56 1.23 11.06** 4.10
+(-0.87) (4.35) (1.92) (1.51) (0.30) (1.88) (1.03) (-1.58) ( -1.12) (-0.49) (0.50) (0.27) (2.53)
+QQQ -2.51 5.67*** 1.69 8.46** 3.60 8.12** 3.79 -1.74 2.40 -2. 14 3.96 8.52** 9.76*** 3.90
+(-1.15) (3.79) (0.61) (2.30) (0.89) (2.10) (0.76) (-0.35) ( 0.63) (-0.47) (0.98) (2.25) (2.59)
+XLF 2.61 8.48*** 4.74 5.36 4.05 10.63** 14.62** -3.23 -0.30 - 4.82 2.19 10.53* 10.61* 6.70
+(1.07) (4.47) (1.13) (1.02) (0.87) (2.05) (2.02) (-0.49) (- 0.06) (-0.69) (0.36) (1.83) (1.85)
+IWM 1.41 8.38*** 6.41** 10.19** 2.05 12.56*** 10.43 -8.17 -0 .26 -2.71 6.27 2.87 18.83*** 6.80
+(0.65) (6.06) (2.02) (2.41) (0.51) (3.02) (1.64) (-1.13) (- 0.04) (-0.45) (1.06) (0.55) (4.03)
+DIA -0.47 6.01*** 6.37* 5.08 0.61 9.89** 5.83 -13.14* -8.88 - 0.74 3.43 1.74 11.47** 3.90
+(-0.32) (3.81) (1.73) (1.07) (0.14) (2.03) (0.93) (-1.89) ( -1.58) (-0.11) (0.60) (0.36) (2.18)
+EEM -1.71 9.59*** 5.23 9.31 -2.56 4.42 7.09 -19.21* 0.96 4.35 3.23 9.43 26.73*** 15.60
+(-0.74) (5.71) (1.02) (1.31) (-0.40) (0.67) (0.86) (-1.89) (0.09) (0.42) (0.43) (1.40) (4.08)
+FXI -1.70 8.55*** 6.63 6.52 1.74 5.03 7.21 -17.28 5.86 10.04 - 4.23 5.54 21.98*** 12.20
+(-0.61) (5.70) (1.15) (0.86) (0.24) (0.62) (0.71) (-1.56) ( 0.61) (0.93) (-0.43) (0.70) (2.95)
+EF A 1.42 5.46*** 2.82 5.97 -1.64 3.82 5.83 -16.08* -2.37 -5.3 6 7.72 5.41 12.21* 6.90
+(0.92) (4.32) (0.73) (1.04) (-0.39) (0.85) (0.77) (-1.79) ( -0.34) (-0.55) (1.13) (0.82) (1.78)
+VWO 0.96 7.29*** 4.24 8.49 0.67 7.68 4.89 -16.32* 3.10 -1.21 0 .07 3.83 18.60*** 10.20
+(0.37) (4.31) (0.78) (1.23) (0.11) (1.23) (0.58) (-1.72) (0 .34) (-0.11) (0.01) (0.57) (2.79)
+IYR 12.93*** 13.94*** 1.99 6.54 -1.02 5.92 19.84** -15.86 -1 0.19 -2.18 16.54* 1.53 35.01*** 14.30
+(3.91) (4.17) (0.34) (0.80) (-0.13) (0.66) (2.08) (-1.49) ( -1.10) (-0.24) (1.92) (0.18) (3.93)
+TLT 1.40** 2.96*** 1.94 5.00** 1.56 -1.43 0.37 -0.32 0.59 0.2 0 1.75 -0.62 -3.72 2.20
+(2.06) (4.60) (1.28) (2.16) (0.68) (-0.56) (0.15) (-0.14) ( 0.31) (0.07) (0.84) (-0.14) (-1.10)
+46
+Electronic copy available at: https://ssrn.com/abstract=2440866

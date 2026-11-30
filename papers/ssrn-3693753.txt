@@ -1,0 +1,1586 @@
+
+Short-term Trading strategy on G10 Currencies
+
+Dhruv Agrawal*, Man Sing Ho**, Sergey Chigrinov***, Ritabrata Bhattacharyya****
+* WorldQuant University, dhruva1@stanfordalumni.org (D. Agrawal)
+** WorldQuant University, mshoalbert@gmail.com (M.S. Ho),
+*** WorldQuant University,  chigrinov.s.88@gmail.com (S. Chigrinov)
+**** WorldQuant University, ritabrata.bhattacharyya@wqu.org (R. Bhattacharyya)
+
+Abstract
+
+This paper presents research on a profitable trading strategy for G10 currencies.
+We will devise trading strategies by considering realistic trading scenarios, analyze the
+performance of such strategies on out of sample data, identify the risks of these trading
+strategies, explain why the trading strategy works, and summarize and draw conclusions.
+We will use technical indicators like Moving average (MA), Exponentially -weighted
+moving average, Ichimoku, Relative strength index, stochastic oscillators, Williams %R,
+Commodity Channel Index, and Bollinger bands. We will also use fundamental indicators
+like interest rate differentials from one currency to another.
+We will build a machine learning based model as it would b e better equipped to build
+dynamic trading rules to capture profitable trading opportunities. We used an ensemble
+of machine learning algorithms - logistic regression with four principal components, and
+a voter classifier with random forest, extremely randomized trees, logistic regression with
+4 principal components from the features, and support vector machine with 4 principal
+components from the features, giving 27% and 27% annualized returns, and 1.47 and
+1.60 Sharpe ratio respectively.
+
+Keywords: Moving average (MA), exponentially-weighted moving average, Ichimoku,
+relative strength index, stochastic oscillators, Williams %R, Money Flow Index, Bollinger
+bands, support vector machine, Naïve Bayes, extreme Gradient Boosting, Light Gradient
+Boosted Machine, Adaptive Boosting, random forest, extremely randomized trees, logistic
+regression, principal component analysis, voting classifier.
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+2
+
+1 Introduction
+The G10 currencies are a group of currencies that are among the most used and traded
+currencies in the world. The G10 currencies list is as follows:
+  United States dollar (USD)
+  Canadian dollar (CAD)
+  Japanese yen (JPY)
+  Australian dollar (AUD)
+  New Zealand dollar (NZD)
+  Euro (EUR)
+  Pound sterling (GBP)
+  Swiss franc (CHF)
+  Norwegian krone (NOK)
+  Swedish krona (SEK)
+The benefits of trading G10 currencies compared with counterparts in emerging markets
+(EM currencies) is that:
+1. G10 currencies have freely floating exchange rates and the prices are determined by
+market forces of demand and supply.
+2. G10 currencies account for the majority of daily turnover in the foreign exchange
+(FX) market, which suggests trading liquidity.
+3. G10 currencies are the currencies used by the largest industrialized countries. These
+currencies’ volatility should be relatively lower than most currency pairs outside of
+G10 which could be subject to larger political and policy risk.
+A major drawback of trading G10 currencies is that every “evident” market inefficiency
+gets exploited very quickly due to the high number of market participants. Therefore, it is
+very hard to create a long-lasting strategy relying on a fixed set of rules. Machine learning
+offers a dynamic way of managing trading rules, therefore, it may be used for this
+purpose.
+So in this paper, we are going to use machine learning techniques on technical and
+fundamental indicators to come up with a profitable trading strategy for G10 currencies.
+2 Theoretical Framework
+We are going to rely on the following framework:
+1. Technical analysis
+2. Fundamental analysis
+3. Overall research on G10 currencies
+We would start with technical analysis, which should be the most relevant to short -term
+trading.
+2.1 Technical analysis
+In finance, technical analysis is a technique for forecasting the direction of prices through
+the study of past market data, primarily price and volume, assuming that the market is
+weak-form efficient under efficient market hypothesis. Technical analysis has long been a
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+3
+
+part of the finance practice and has been studied in academic finance literature too.
+Technical analysis is based on the following philosophy, as Neely and Weller (2011)1
+suggested that:
+1. Market actions discount everything, such that price history incorporates all
+relevant information in the current price.
+2. Assets prices move in a trend where people buy (sell) assets when the price is
+rising (falling), in anticipation of higher (lower) prices in the future.
+3. History repeats itself.
+Technical indicators can be categorized into various types accordingly to Technical
+Analysis by Hobson in 20112.
+1. Trend indicators
+Moving averages (MA)
+The simple moving average is called a rolling average to smooth out short -term
+fluctuations and show longer-term trends and cycles.
+N-period movement average is suggested as follows:
+MA!=
+Closing price!!!! !!!
+n
+Some of the popular selections for period n would be 5, 20, and 50, 200 as the gold cross
+and death cross.
+Pukthuanthong-Le, Levich, and Thomas III3 in 2006 employed three types of moving
+average comparisons to generate a trading signal (comparing 5-day moving average with
+the 20-day moving average, 1-day moving average with the 5-day moving average, and
+20-day moving average to the 200-day moving average). They bought when the short
+term average is greater than the long term average and hold the po sition until the signal
+changes.They suggested that there were oppo rtunities to use such technical trend -
+following rules but profits were substantially reduced in recent days.
+Exponentially-weighted moving average
+Another option is to allocate specific weights to historical prices. A common example is
+the exponentially-weighted moving average.
+
+1 Neely, Christopher J. & Weller, Paul A. (2011). Technical Analysis in the Foreign Exchange Market.
+Working Paper 2011-001B, Research Division, Federal Reserve Bank of St. Louis.
+http://research.stlouisfed.org/wp/2011/2011-001.pdf
+2 Hobson, M.P. (2011). Technical Analysis. Cavendish Astrophysics, University of Cambridge.
+http://www.mrao.cam.ac.uk/~mph/Technical_Analysis.pdf
+3 Pukthuanthong-Le, K., Levich, R.M. & Thomas III, Lee.R. (2006). Do Foreign Exchange Markets Still
+Trend? The Journal of Portfolio Management 34(1). http://people.stern.nyu.edu/rlevich/wp/PLT1.pdf
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+4
+
+The change of the trend is assumed to happen when a “faster” MA (the one with a smaller
+number of days included) intersects with a “slower” MA. This is to add weight for each of
+the data points that decreases exponentially.
+EWMA!=weight (Closing price!)+(1− weight) (EWMA!!!)
+Ichimoku
+Ichimoku, developed by Goichi Hosoda, measures moving averages for present and future
+market conditions. Ichimoku has been used widely after Nicole Elliott further discussed in
+her 2007 book Ichimoku Charts (Twomey, 2012)4. The methodologies of Ichimoku is
+further discussed in the Summer 2008 Journal of Technical Analysis5 with an application
+focus in Japanese equity markets.
+There are five key components of the Ichimoku indicator:
+I. Tenkan-sen - Known as Conversion Line. It is the average of the highest and
+lowest prices of an asset over the last nine periods:
+TS=maxs9 +mins9 2
+II. Kijun-sen - Known as Base Line. It is the average of the highest and lowest
+prices of an asset over the last 26 periods:
+KS=maxs26+min(s26) 2
+III. Senkou Span A - Known as Leading span A. It is one of the two Cloud
+boundaries and it’s the midpoint between Tenkan-sen as the Conversion Line
+and Kijun-sen as the Base Line with the formula below:
+SSA=TS+KS 2
+IV. Senkou Span B - Known as Leading Span B. It is given by half of the
+difference between the last 52 periods high and the last 52 periods low using
+the formula below:
+SSB=max(s52)−min(s52) 2
+V. Chikou Span - known as the "lagging span". It is created by using closing
+prices 26 periods behind the latest closing price of an asset.
+
+4 Towmey, B. (2012). Inside the Currency Market – Mechanics, Valuation, and Strategies, P.289-290. John
+Wiley & Sons, Inc, ISBN 978-0-470-95275-7 (hardback); ISBN 978-1-118-14933-1 (ebk); ISBN 978-
+1-118-14934-8 (ebk); ISBN 978-1-118-14935-5 (ebk).
+5 Lashinski, V. (2008). Ichimoku Kinko Hyo, P.42 to 49. Journal of Technical Analysis 2008 Summer / Fall,
+Issue 65. Market Technicians Association, Inc..
+https://www.yumpu.com/en/document/read/11279567/journal-of-technical-analysis-market-
+technicians-association
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+5
+
+To add to the 2008 paper in the Journal of Technical Analysis which has been focusing on
+the Japanese equity market, Deng and Sakurai in 20146 designed two trading strategies
+based on the support/resistance level of Ichimoku and conducted simulated trading on
+short-term foreign exchange rates. Their trading strategies are applied to five currency
+pairs: USDJPY, EURUSD, GBPUSD, USDCHF , and AUDUSD which are highly
+relevant to our G10 currencies topic. Their research results showed that the average return
+of one trading strategy that is based on Ichimoku could be better than other baseline
+strategies, which builds the ground of our short-term G10 currencies trading strategies.
+2. Momentum Oscillators
+Momentum is a trend-following strategy, where the strategy buys the assets which have
+performed well in the past and sells the assets which have performed badly. Okunev and
+White (2001)7 used moving average rule and concluded that there was potential to
+generate excess returns in foreign exchange markets by adopting a momentum strategy
+and suggested not all foreig n exchange markets operate efficiently . However,
+Pukthuanthong-Le and Thomas (2008) found that the profitability of trend following
+eroded for major currencies and their associated cross exchange rates around the mid -
+1990s8. Rohrbach, Suremann, and Osterrieder (2017)9 also suggested momentum trading
+strategies for G10 worked well until the 2008 global financial crisis and are no longer
+profitable.
+The Relative strength index is a momentum oscillator created by J. Welles Wilder which
+measures the price movements’ speed and change. RSI with n-day lookback period is
+calculated as follows:
+RSI= 100 – 100
+(1+Average of Upward Price Change in n−day periodAverage of Downward Price Change in n−day period)
+RSI oscillates between zero and 100 and traditionally the RSI suggests an overbought
+signal when above 70 and oversold signal when below 30.
+
+6 Deng, S. & Sakurai, A. (2014). Short-term foreign exchange rate trading based on the support/resistance
+level of Ichimoku Kinkohyo. Institute of Electrical and Electronics Engineers.
+https://ieeexplore.ieee.org/abstract/document/6948127
+7 Okunev, J. & White, Derek (2001). Do Momentum Based Strategies Still Work In Foreign Currency
+Markets?. http://wwwdocs.fce.unsw.edu.au/banking/workpap/currency.pdf
+8 Pukthuanthong, K. and Thomas III (2008), Lee R. Weak-Form Efficiency in Currency Markets., Financial
+Analysts Journal 64(3). https://www.researchgate.net/publication/228258482_Weak-
+Form_Efficiency_in_Currency_Markets
+9 Rohrbach, J., Suremann, S. & Osterrieder, J. (2017). Momentum and Trend Following Trading Strategies
+for Currencies Revisited - Combining Academia and Industry. Zurich University of Applied Sciences.
+https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2949379
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+6
+
+Anderson and Li (Anderson and Li, 2015)10 reviewed whether the standard configuration
+of RSI below 30 and RSI above 70 as buy or sell threshold would ge nerate any trading
+profits, and also any recalibration of the threshold would lead to trading profits by trading
+USDCHF. They found that changing the buying and selling threshold could still give
+profits and suggested the market is neither in strong -form efficiency (all information
+including public information and private information, is accounted for in current asset
+prices, and no information can give an investor an advantage on the market) nor semi -
+strong form efficiency (public information is part of a assets current price, investors
+cannot utilize either technical or fundamental analysis, though information not available
+to the public can help investors).
+Stochastic (%K %D) is also another well-known indicator popularized by George Lane
+in the 1950s, which is a method based on the observation that as price decreases, the daily
+close prices tend to accumulate ever closer to their extreme lows of the daily range.
+Conversely, as price increases, the daily close prices tend to accumulate ever closer to the
+extreme highs of the daily range11. Stochastic is widely used in technical analysis and
+included in some of the key technical analysis textbooks including Murphy (1999)12.
+There are three components for %K%D:
+1. Fast Stochastic oscillating %K with n day lookbac k period
+
+A stochastic oscillator is a momentum indicator comparing a particular
+closing price of a security to a range of its prices over n days as follows:
+
+%K= Closing price!−Lowest price within n day periodHighest price within n day period− Lowest price within n day period
+This measures on a percentage basis of 0 to 100 where the closing price is in
+relation to the total price range for the n-day period.
+2. 3-period moving average of %K (%D) as a 3-period moving average of
+%K with formula as follows:
+
+%D!= %K!+%K!!!+%K!!!3
+
+10 Anderson, B. & Li, S. (2015). An investigation of the relative strength index. Banks and Bank Systems,
+Volume 10, Issue 1, 2015.
+https://www.researchgate.net/publication/283691105_An_investigation_of_the_relative_strength_inde
+x
+11 Lane, George C. (1990). Lane’s Stochastics. Stocks & Commodities V. 2:3 (87-90).
+https://www.forexfactory.com/attachment.php/1410270?attachmentid=1410270&d=1397915452
+12 Murphy, John J. (1999). Technical analysis of the financial markets. Larry Williams % R, Point and Figure
+Charting, ISBN 0-7352-0066-1.
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+7
+
+3. 3-period slow stochastic oscillating %D as 3-period of moving average of
+%K with formula as follows:
+%Slow D!= %D!+%D!!!+%D!!!3
+These formulas produce two lines oscillating between 0 and 100. The D line is a slower
+line and the K line is a faster line and the signal to watch is a divergence between the
+price of the underlying market and the D line when the D line is in an oversold or
+overbought area.
+There is a prior study (Bhavani and Pichai, 2016)13 of trading EUR and USD as one of the
+G10 currency pairs in the foreign exchange market using technical analysis tools,
+including Stochastic Oscillator, Relative Strength Index (RSI), Bollinger Bands, and
+Parabolic Stop and Reversal (PSAR) and suggests the benefits of algorithmic trading to
+overcome mental concentration issues.
+When talking about oscillators, one of the well-known ones is called William percentage
+range (William %R). William % R was developed by Larry William to see where today’s
+close was in Relationship to the Ra nge of the last “X” time period. This was  first
+mentioned in Larry’s book, “How to Select Stocks for Immediate & Substantial Gains” in
+196714. By then the William % R had been used widely in technical analysis and included
+in some of the key technical analysis textbooks including Murphy (1999)15.
+Williams %R is calculated as follows:
+WR=HighestHigh−CurrentClose HighestHigh−LowestLow ∗100
+The indicator oscillates between 0 and 100. This is used as a buying sign when %R is
+closer to 100 or conversely to sell when %R is close to 0.
+There is another indicator called the Commodity Channel Index (CCI). It is an
+oscillator created by Donald Lambert in 1980 for the commodities market to identify the
+oversold and overbought position, similar to what RSI intends to provide. Commodity
+Channel Index with 20-day lookback period definition is as follows
+1. First, the day's Typical Price is calculated:
+
+13 Bhavani, N. Ganga & Pichai, A. (2016). A Study of the Euro and U.S Dollar in the foreign exchange
+market using technical analysis tools. Innovative Journal of Business and Management 5:5, November
+–December (2016) 116 – 101.,
+https://www.researchgate.net/publication/312623592_A_STUDY_OF_THE_EURO_AND_US_DOL
+LAR_IN_THE_FOREIGN_EXCHANGE_MARKET_USING_TECHNICAL_ANALYSIS_TOOLS
+14 William, L. (2011). Williams Percent R Indicator (%R). Larry Williams CTI Publishing, 2011.
+http://williamspercentr.com/
+15 “Technical analysis of the financial markets”, Larry Williams % R, Point and Figure Charting, ISBN 0-
+7352-0066-1 John J. Murphy, 1999.
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+8
+
+Typical Price= High price+Low price+Close price3
+  2.  Calculate mean absolute deviation of price
+Mean Deivation
+= |Typical Price−20−period moving average of Typical Price| !"!!!
+20
+          3. Calculate Commodity Channel Index
+Commodity Channel Index
+=Typical Price−20−period moving average of Typical Price0.015 x Mean Deviation
+We typically use the 20-day period to calculate the typical price and mean
+absolute deviation.
+With the constant of 0.015, the majority of the Commodity Channel Index would fall
+between -100 and 100 and work similarly to the RSI.  CCI over 100 suggests a strong
+uptrend and trade should be closed when reverting below 100. Similarly, CCI below -100
+suggests a strong downward trend and short sell should be covered when this above -100
+level.
+Maitah, Prochazka, Cermak, and Šrédl16 researched on CCI and concluded that this rule is
+profitable in capturing volatility using mean deviation during a volatile period. Roudgar17
+also used CCI as one of the technical indicators among other technical indicators ,
+including simple moving average, moving average convergence divergence,  stochastic
+oscillator, and RSI. His results showed over 60% of the trades as profitable.
+Volume Indicators
+The Money Flow Index (MFI) is a momentum indicator measuring the money flow into
+and out of a security  over a specified period of time . The MFI is calculated by
+accumulating positive and negative Money Flow values and normalized it into the MFI
+oscillator form. Since this momentum indicator is adding up the trading volume to the RSI
+(Relative Strength Index), it is also known as the volume-weighted RSI.
+Money Flow Index definition is as follows:
+1. First, the day's Typical Price is calculated:
+Typical Price= High price+Low price+Close price3
+
+16 Maitah, M., Prochazka, P., Cermak, M. & Šrédl, K. (2016). Commodity Channel Index: Evaluation of
+Trading Rule of Agricultural Commodities. International Journal of Economics and Financial Issues,
+2016, 6(1), 176-178.  http://www.econjournals.com/index.php/ijefi/article/download/1648/pdf
+17 Roudgar, E. (2012). Forecasting Foreign Exchange Market Trends: Is Technical Analysis Perspective
+Successful?. Institute of Graduate Studies and Research,  Eastern Mediterranean University.
+http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.938.1143&rep=rep1&type=pdf
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+9
+
+2. Next, Money Flow is calculated by multiplying the period's Typical Price by
+the volume.
+Money Flow=Typical Price ×Volume
+3. If today's Typical Price is greater than yesterday's Typical Price, it is
+considered Positive Money Flow. If today's price is less, it is considered
+Negative Money Flow.
+4. Calculate the Money Flow Ratio by adding up all the positive money flows
+over the last 14 periods and dividing it by the negative money flows for the
+last 14 periods.
+5. Money Flow Index is calculated as follows:
+Money Flow Index = 100 − 1001+ Money Flow Ratio
+Marek and Markova (2020)18 discussed using the S&P 500 that MFI may be more
+profitable than a buy-and-hold strategy with the caveat that parameters of MFI need to be
+optimized. MFI is also referred to in various papers researching the foreign exchange
+market, such as Bartkus (2018)19 and Ilic and Brtka (2011)20. However, we noted that the
+foreign exchange market is made on an over-the-counter (OTC) basis where volume data
+is usually only available daily from reports produced by market infrastructure providers
+such as Depository Trust & Clearing Corporation. Intraday volume data is usually not
+available.
+3. Volatility Indicators
+Bollinger bands
+Bollinger bands were created by John Bollinger in the 1980s. The logic for this indicator
+is simple yet efficient. If the price is 2 -standard deviations away from its mean, most
+likely it will revert. This is an indicator designed for trading in a volatile market when the
+direction of whether the asset’s price moves up or down is uncertain. However, it fails
+when there is a strong trend. Bollinger bands with n-period and 2 standard deviations are
+as follows:
+Upper band: UB = n−period MA + 2 ∗ Std(price!)
+
+18 Marek, P. & Markova, V. (2020). Optimization and Testing of Money Flow Index. 19th Conference of
+Applied Mathematics.
+https://www.researchgate.net/publication/339029303_Optimization_and_Testing_of_Money_Flow_In
+dex
+19 Bartkus, C. (2018). Using the relative strength index for active investments in the foreign exchange
+market. http://doi.prz.edu.pl/pl/pdf/zim/358
+20 Ilic, V. & Brtka, V. (2011). Evaluation of algorithmic strategies for trading on foreign exchange market.
+Information and Communication Technologies for Small and Medium Enterprises (ICT-SME’s2011).
+https://www.researchgate.net/publication/299287406_Evaluation_of_algorithmic_strategies_for_tradi
+ng_on_foreign_exchange_market
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+10
+
+Lower band: LB = n−period MA − 2 ∗ Std(price!)
+Lento, Gradojevic, and Wright (2017) performed an analysis using Bollinger Bands.
+Apart from the traditional setup of a 20-day moving average with 2 standard derivations,
+they also introduced variants of the 30-day moving average with 2 standard derivations,
+20-day moving average with 1 standard derivation. One of the interesting observations
+from their analysis is that they cou ld generate better returns than the buy-and-hold
+strategy in the CADUSD pair which is highly relevant to our study in G10 currency
+training.
+2.2 Fundamental analysis
+Other than technical indicators, a currency’s value would be determined by the demand
+and supply in the foreign exchange market. This could be one of the modeling factors that
+explain the trend of the prices, rather than only historical prices. Per Reserve Bank of
+Australia21, with an example of the Australian dollar, the fundamental factors affecting
+currencies spot price include:
+1. International trade in goods and services - Demand for a country’s
+currency will increase if its’ exports increase and it will decrease if its’
+imports increase.
+2. Capital flows - Interest rate differentials can affect capital flows and
+influence the exchange rate in the medium term. One of the well -known
+strategies related to interest rate differentials is called the carry trade, which is
+to invest and fund a higher yield currency with a lower yield curren cy to
+capture the profits arising from interest rate differentials.
+3. Terms of trade – This is the ratio of an index of a country's export prices to
+an index of its import prices .  Deteriorating (improving) terms of trade
+translate into a weaker (stronger) currency since the country has to spend
+more to import the same amount of products.
+4. Purchasing power parity and relative inflation rates - The purchasing
+power parity theory suggests the exchange rate is affected by relative rates of
+inflation between countries in the long run. Inflation would be included in the
+nominal interest rates and thus the exchange rate. Countries with higher
+inflation would see their currencies fall in value.
+The major drawback of fundamental data is that it is too low frequency for short term
+trading. However, if the release results are not as expected by investors, it may lead to
+instantaneous shocks at the moment when the data gets published.
+2.3 General G10 currency research
+
+21 Hamilton, A. (2018). Understanding Exchange Rates and Why They Are Important. Bulletin -December
+2018 | Finance. https://www.rba.gov.au/publications/bulletin/2018/dec/understanding-exchange-rates-
+and-why-they-are-important.html
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+11
+
+It is interesting to note that G10 currencies also showed some connectedness among them
+(Betendorf and Heinlein, 2019) 22. They can be classified as commodity currencies (the
+Australian dollar, the Canadian dollar, and the New Zealand dollar), European currencies
+(the Euro,the Norwegian krone, the Swedish krona), and safe haven/carry trade financing
+currencies (the Swiss franc, the US dollar, and the Japanese Yen). Rohrbach, Suremann,
+and Osterrieder (2017)23 also showed similar return clusters for using momentum and
+trend following strategies and suggested momentum trading strategies for G10 worked
+well until the 2008 global financial crisis but are no longer profitable.
+The following research gives useful context to our work:
+▪ In 2000 Nasution and Agah24 explored the use of neural networks to forecast
+currency exchange rates by experimenting with USDJPY in the early days of 2000
+when neural network was not popular due to limited computing power. They
+compared their results with linear prediction using mean and median of the past five
+previous days as the forecasts. The neural network approach gave a smaller tracking
+error.
+▪ In the same year, Yao and Tan25 studied the use of moving average feeding into
+neural networks with USDPY, USDEUR, USDGBP, USDCHF, and AUDUSD and
+suggested profitability with simple technical indicators in the out sample and paper
+portfolio.
+▪ In 2004, Hryshko and Downs26 presented trading strategies based on the machine
+learning methods of genetic algorithms and reinforcement learning.
+▪ In 2017, Carapuco27 explored reinforcement learning in the EURUSD market and
+generated a yearly profit of 16.3%.
+
+22 Bettendorf, T. & Heinlein, R. (2019). Connectedness between G10 Currencies: Searching for the Causal
+Structure. Discussion Paper Deutsche Bundesbank No 06/2019.
+https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3337431
+23 Rohrbach, J., Suremann, S. & Osterrieder, J. (2017). Momentum and Trend Following Trading Strategies
+for Currencies Revisited - Combining Academia and Industry.
+https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2949379
+24 Nasution, Bona P., & Agah, A. (2000). Currency Exchange Rate Forecasting with Neural Networks.
+Journal of Intelligent Systems 10.3. https://www.degruyter.com/view/journals/jisys/10/3/article-
+p219.xml
+25 Yao, J. & Tan, C.L. (2000). A case study on using neural networks to perform technical forecasting of
+forex. Neurocomputing 34(1-4):79-98.
+https://www.researchgate.net/publication/222517139_A_case_study_on_using_neural_networks_to_p
+erform_technical_forecasting_of_forex
+26 Hryshko, A. & Downs, T. (2004). System for foreign exchange trading using genetic algorithms and
+reinforcement learning. International Journal of Systems Science 35(13).
+https://www.researchgate.net/publication/43447963_System_for_foreign_exchange_trading_using_ge
+netic_algorithms_and_reinforcement_learning
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+12
+
+▪ Song (2017)28 using evolutionary reinforcement learning fitting with various
+neurons and suggested using Genetic Algorithms in the optimization under
+Recurrent Reinforcement Learning suggested potential profitability on EURUSD.
+▪ In the same year, Baasher and Fakhr 29 used classification and machine learning
+techniques to predict the foreign exchange market. Technique s used included
+support vector machines, bagging trees, maximally coll apsing metric learning,
+neighborhood component analysis, class-based principal component analysis, and
+cluster-class-based and cluster-cluster based linear discriminant analysis.
+▪ In 2019, Tsai and Wang30 used deep reinforcement learning for trading foreign
+currencies and suggested profitability with the right choice of reward selection.
+▪ In the same year Chihab, Bousbaa, Chihab and Bencharef 31 reviewed various
+algorithmic trading strategies including artificial neural networks, genetic
+algorithms, support vector machine, random forest. They focused their research on
+random forest and probit regression and proved that such machine learning
+techniques could be effective in improving prediction accuracy.
+3 Methodology
+3.1 Approach
+We take a currency pair, sample the data based on ticks, use  the triple barrier labeling
+method for the returns data, get technical indicators from the tick price and economic
+indicators and use their fractional differentiation for input into machine learning
+algorithms such as random forest and SVM.
+We analyze the results, use an ensemble of the machine learning algorithms for
+prediction, and reiterate the process for the next currency pair.
+3.2 Methodology
+
+27 Carapuco, J.M.B (2017). Reinforcement Learning Applied to Forex Trading. Técnico Lisboa.
+https://www.sciencedirect.com/science/article/abs/pii/S1568494618305349
+28 Song, Y. (2017). A Forex Trading System Using Evolutionary Reinforcement Learning. Worcester
+Polytechnic Institute. https://web.wpi.edu/Pubs/ETD/Available/etd-050117-
+071501/unrestricted/ysong.pdf
+29 Baasher, A.A. and Fakhr, M.W. (2017). FOREX Trend Classification using Machine Learning Techniques.
+Computer Science Department, Arab Academy for Science and Technology Cairo.
+https://www.researchgate.net/publication/303080330_Forex_trend_classification_using_machine_lear
+ning_techniques
+30 Tsai, Y.C & Wang, C.C. (2018). Deep Reinforcement Learning for Foreign Exchange Trading.
+https://arxiv.org/abs/1908.08036
+31 Chihab, Y., Bousbaa, Z., Chihab, M., Bencharef, O. & Ziti, S. (2019). Algo-Trading Strategy for Intraweek
+Foreign Exchange Speculation Based on Random Forest and Probit Regression.
+https://www.hindawi.com/journals/acisc/2019/8342461/
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+13
+
+Our overall methodology is defined by the underlying methodologies in each step. This
+includes:
+• Overall machine learning flow – as the overall program on training machine
+learning models.
+• Data preparation methodology – Where do we get the data, h ow our data is
+prepared, and what kinds of data transformation techniques are adopted during the
+data preparation stage.
+• Machine learning methodology – What kinds of machine learning methodologies
+are adopted.
+ Overall machine learning flow 3.2.1
+To build our machine learning algorithm, we would like to go through the following steps
+according to Google Machine Learning32 This includes:
+Step 1: Gather Data
+Step 2: Explore Your Data
+Step 2.5: Choose a Model
+Step 3: Prepare Your Data
+Step 4: Build, Train, and Evaluate Your Model. We are going to split our data set into
+50%, 25%, and the remaining 25% for training, validation, and testing purposes
+respectively. Then we will perform cross-validation for our training set data.
+Step 5: Tune Hyperparameters
+Step 6: Deploy Your Model
+ Data preparation methodology 3.2.2
+ Source of data and data transformation 3.2.2.1
+There are two types of data included in this research. These are foreign exchange spot
+data and the interest rate data.
+For foreign exchange, we obtain the spot data from Forex Capital Markets (FXCM),
+between 22nd June 2014 to 22nd June 2020 with an interval of every two hours by
+Coordinated Universal Time (UTC). The following are the foreign currency pairs
+downloaded:
+• AUDUSD
+• AUDCAD
+
+32 Machine Learning Guide (2018). Google. https://developers.google.com/machine-learning/guides/text-
+classification
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+14
+
+• AUDJPY
+• EURUSD
+• GBPUSD
+• NZDUSD
+• USDCAD
+• USDJPY
+For interest-rate data, considering that the cross-currency swap market is priced based on
+a 3-month floating rate index as the market convention, we obtained the following
+interbank 3-month interest rate below.
+Table 1 Currency Fixing Time
+Currency Interbank 3-month rate selected Daily Fixing Time Data Source
+AUD Bank Bill Swap Rate 3-month
+(BBSW)
+Australian Eastern
+Standard Time 10:30am
+Reserve Bank of Australia Daily
+Interest Rate data33
+NZD Bank Bill yield 3-month
+(BKBM)
+New Zealand Standard
+Time 10:30am
+Reserve Bank of New Zealand
+Wholesale interest rates - B234
+USD London Interbank Offer Rate
+(LIBOR) 3-month
+London Time 11:55am Economic Research, Federal
+Reserve Bank of St. Louis 35
+JPY London Interbank Offer Rate
+(LIBOR) 3-month
+London Time 11:55am Economic Research, Federal
+Reserve Bank of St. Louis 36
+GBP London Interbank Offer Rate
+(LIBOR) 3-month
+London Time 11:55am Economic Research, Federal
+Reserve Bank of St. Louis 37
+EUR London Interbank Offer Rate
+(LIBOR) 3-month
+London Time 11:55am Economic Research, Federal
+Reserve Bank of St. Louis 38
+CAD Canadian Dollar Offered Rate
+(CDOR) 3-month, known as
+Banker Acceptance 3-month
+rate
+Eastern Time 10:15am 2014 to 2018: Bank of Canada39
+2018 and beyond: Investment
+Industry Regulatory Organization
+of Canada40
+
+33 Statistical Tables - Interest Rates - Interest Rates and Yields – Money Market – Daily – F1. Reserve Bank
+of Australia. https://rba.gov.au/statistics/tables/#interest-rates . .
+34 Wholesale interest rates - B2. Reserve Bank of New Zealand. https://www.rbnz.govt.nz/statistics/b2
+35 3-Month London Interbank Offered Rate (LIBOR), based on U.S. Dollar (USD3MTD156N). Economic
+Research, Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/USD3MTD156N
+36 3-Month London Interbank Offered Rate (LIBOR), based on Japanese Yen (JPY3MTD156N). Economic
+Research, Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/JPY3MTD156N
+37  3-Month London Interbank Offered Rate (LIBOR), based on British Pound (GBP3MTD156N). Economic
+Research, Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/GBP3MTD156N
+38 3-Month London Interbank Offered Rate (LIBOR), based on Euro (EUR3MTD156N)Economic Research,
+Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/EUR3MTD156N
+39 Canadian Interest Rates and Monetary Policy Variables: 10-Year Lookup. Bank of Canada.
+https://www.bankofcanada.ca/rates/interest-rates/canadian-interest-rates/
+40 Canadian Bankers’ Acceptance (BA) Rates. Investment Industry Regulatory Organization of Canada.
+https://www.iiroc.ca/industry/marketmonitoringanalysis/Pages/BA-Rate.aspx
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+15
+
+Given the spot data is available every two hours while the interbank interest rate data is
+available daily, we need to join the data by standardizing everything into UTC first. The
+following is the hours between the local time and UTC with the consideration of daily
+light saving in individual regions
+Table 2 Hours ahead / behind UTC with and without daylight saving
+Time zone Hours ahead / behind UTC at start of daylight saving Hours ahead / behind UTC at end of daylight saving
+Australian Eastern Standard Time +11 +10
+New Zealand Standard Time +13 +12
+London Time +1 0
+Eastern Time  -4 -5
+
+Then the interest rate r! would be equal to the fixing rate where previous fixing time≤
+𝑡<next fixing time. If the fixing rate is not available on a particular day, it is assumed
+that there is no change from the previous fixing rate.
+  Data differential methodology 3.2.2.2
+In differentiation methodology, we try to implement fractional differentiation rather than
+the usual integer differentiation which allows us to make the data stationary while
+retaining some memory. Fractional differentiation is discussed by Prado 41 in 2018.
+The following is the methodology for the fractional differential:
+Let the backshift operator 𝐵 applied to an observation 𝑋!, where 𝐵!𝑋! = 𝑋!!! for any
+integer 𝑘≥0.
+For a backshift model, we are modelling the (1−𝐵)!= (!!!)!!!!
+!! (−B)!!!!!
+= (−B)! 𝑑−𝑖𝑘−𝑖!!!
+!!!
+!
+!!!
+=1−𝑑𝐵+𝑑(𝑑−1)2! B!−𝑑𝑑−1𝑑−23! B!+⋯
+ Data labeling methodology 3.2.2.3
+In data labeling methodology, we implement the triple-barrier method discussed by Prado 42 in 2018. It labels an observation using the first barrier touched out of three barriers. The
+following are the steps for labeling :
+1. Set two horizontal barriers and one vertical barrier. Horizontal barriers are defined
+by profit-taking and stop-loss limits as a function of the estimated volatility.
+
+41 Prado, M. L. D. (2018). Section 5 Fractionally Differentiated Features. Advances in Financial Machine
+Learning. ISBN 978-1-119-48211-6
+42 Prado, M. L. D. (2018). Section 3.4 The Triple-Barrier Method. Advances in Financial Machine Learning.
+ISBN 978-1-119-48211-6
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+16
+
+2. The third barrier is the number of bars elapsed since the position was taken as the
+limit for expiration.
+
+3. Then:
+
+a). If the upper barrier is hit first, the observation is labeled as 1.
+b). If the vertical barrier is hit first the observation is labeled as the sign of the
+return, or 0.
+c). If the lower barrier is hit first, the observation is labeled as -1.
+
+The feature of the triple-barrier method is that it  is path-dependent. To label an
+observation, we need to look back at the previous observations in the vertical barrier. The
+following is the graphical illustration by Prado43.
+Figure 1 The Triple-barrier Method Illustration by Prado.
+
+We are implementing the three barriers labeling as follows:
+1. We first set the horizonal barrier as 70% of the mean of the estimated daily volatility.
+
+We would calculate the one-period return using the previous bid against the current
+ask as the short position return, and using the previous ask against the current bid as
+the long position return. Once the cumulative long position or short position goes
+above or below the mean daily volatility, we would label this as an event.
+
+43 Prado, M.L.d (2018). The 10 Reasons Most Machine Learning Funds Fail. http://www.smallake.kr/wp-
+content/uploads/2018/07/SSRN-id3104816.pdf
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+17
+
+2. Once we have an event, we take the third barrier as the 3 days after the time of the
+event.
+
+3. Then:
+
+a). If the upper barrier at 70% of the daily volatility is hit first, the observation is
+labeled as 1.
+b). If the vertical barrier as the 3-day period is hit first the observation is labeled as
+the sign of the return, or 0.
+c). If the lower barrier at -1 x 70% of the daily volatility is hit first, the
+observation is labeled as -1.
+
+ Technical indicators 3.2.2.4
+For technical indicators, we select the following technical indicators:
+1. The Exponential moving average (EMA) - We will be taking the 3-period
+exponential moving average as fast MA and 7-period exponential moving average as
+slow MA.
+2. Bollinger bands - We will be using the 20-period interval with 2 standard deviations
+as the standard configuration of Bollinger bands.
+3. Commodity Channel Index - Here we perform a modification on the typical price
+where we replace this with the close price.
+4. Stochastics –We will be using the 14-period interval for %K and %D as the standard
+configuration of stochastics.
+5. Williams %R - We will be using 14-period interval as the lookback period.
+6. Ichimoku - We will be using the standard configurations mentioned above.
+7. Relative Strength Index (RSI) - As the well-known technical indicators and prior
+research suggested RSI could still be a profitable indicator with some twists in
+parameters. We will be using the 14-day period, a value of 70 as the overbought
+signal, and a value of 30 as the oversold signal.
+ Feature engineering 3.2.2.5
+From the above, we are going to derive four sets of features as our trading signals to apply
+machine learning on.
+Features where fractional differencing is applied: These include
+• Price: price_frdif
+• Exponential moving average: slow_frdif, fast_frdif,
+• Bollinger bands: average_frdif, lower_band_frdif, upper_band_frdif,
+• Ichimoku: kijun_sen_frdif, tenka_sen_frdif, senkou_span_b_frdif,
+senkou_span_a_frdif
+
+1. Features where fractional differencing is not applied: These include
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+18
+
+• Price: price
+• Exponential moving average: fast, slow, ema_side,
+• Bollinger bands: average, upper_band, lower_band, standard_deviation,
+bb_side
+• Stochastics: %K, %D, so_side
+• Commodity Channel Index: CCI
+• Williams %R : wr, wr_side
+• Ichimoku: tenka_sen, kijun_sen, senkou_span_a, senkou_span_b,
+chikou_span. ic_side
+• Relative Strength Index: RSI, rsi_side
+• Lagged price: T-1, T-2, T-12
+• Auto correlation: Autocor_1_lag, Autocor_2_lag, Autocor_4_lag,
+Autocor_6_lag
+• Lagged 1-period return: T-1_1per_rtn, T-2_1per_rtn, T-12_1per_rtn
+• Lagged period returns: T-1_rtn, T-2_rtn, T-12_rtn,
+• Interest rate differentials: between currencies: ir_d1
+• Day of week indicators: Monday, Tuesday, Wednesday Thursday, Friday,
+Sunday,
+• Month indicators: January, February, March, April, May, June, July,
+August, September, October, November, December
+• End of month indicator: EOM
+
+2. Full set of features as the union set of (1.) and (2.) above.
+3. Features pre-selected by a random forest with 5-split cross-validation in the
+training set. The pre-selection will be based on the full set of features.
+3.3 Dimension reduction with Principal Component Analysis (PCA)
+PCA is a dimensionality-reduction method that is used to reduce the dimensionality of
+large data sets, by transforming a large set of variables into a smaller one while preserving
+as much information as possible44.
+
+Let X=(X!,X!,…X!)! be an n-dimensional random vector.
+Let Σ=E[XX!] is the variance-covariance matrix of X.
+Let Y=AX where A 𝜖 ℝ!×! is the matrix to be determined where CovY=AΣA!.
+
+To find Y, we will use the spectral decomposition technique where we let Σ=
+ VΛV!where Λ is a diagonal matrix diag {λ!,λ!,…,λ!}are the eigenvalues of Σ. V is an
+orthogonal matrix with the i-th column V!  𝜖 ℝ! being the i-th standardized eigenvector of
+Σ.
+
+Let Σ= VΛV! be the spectral decomposition of Σ and also let Y=V!X.   The covariance
+matrix of Y is Cov(Y) = V!ΣV=V!VΛV!V=Λ. Given Λ is a diagonal matrix, the
+
+44 Jaadi, Z. (2020). A Step by Step Explanation of Principal Component Analysis. https://builtin.com/data-
+science/step-step-explanation-principal-component-analysis
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+19
+
+components of Y are uncorrelated and Y is then called the principal component matrix of
+X. We could see Var(Y!)= λ!.
+
+Then we could consider how principal component Y vectors could capture the variance of
+X.  𝑉𝑎𝑟(Y!)!!!! = λ!=𝑡𝑟𝑎𝑐𝑒Λ=𝑡𝑟𝑎𝑐𝑒V!ΣV!!!! =𝑡𝑟𝑎𝑐𝑒VV!Σ=𝑡𝑟𝑎𝑐𝑒Σ=
+𝑉𝑎𝑟(X!)!!!!  to restore the variance of X.
+
+Given we are using the intraday data with a 5-year observation period, we try to adopt
+principal component analysis to reduce the data dimension where we train models with
+the following principal component analysis application:
+
+• Random Forest with 4 principal components of the features,
+• Support Vector Machine with 4 principal components of the features,
+• Support Vector Machine with 20 principal components of the features
+• Naive Bayes classifier with 6 principal components of the features.
+
+ Machine learning methodology for classification. 3.3.1
+We look at the below supervised machine learning classification models.
+ Logistic Regression 3.3.1.1
+It is used to classify the dependent variable based on a sigmoid function applied to a
+linear combination of independent variables and a decision boundary to the output of this
+function. Logistic regression looks similar to the multivariable linear regressio n, with
+dependent variable Y replaced by the log-odds. The following is the logistic regression
+formulations for n independent variables:
+𝑙𝑜𝑔!!!!=𝛽!+𝛽!𝑥!+𝛽!𝑥!+⋯+𝛽!𝑥!, where 𝑝=𝑃(𝑌=𝑘)
+The log-odds could be converted into odds by taking exponential on both sides.
+𝑝
+1−𝑝=𝑒!!!!!!!!!!!!!⋯!!!!!
+By putting the term into the same side, we could get
+𝑝=!!!!!!!!!!!!!!⋯!!!!!
+!!!!!!!!!!!!!!⋯!!!!!!!= !!!!!(!!!!!!!!!!!!!⋯!!!!!), which is the sigmoid
+function giving 0≤𝑝≤1. Given the probability is found in the form of dependent
+variable Xs, the beta coefficients can be estimated by using various techniques, such as
+ordinary least squares and maximum likelihood estimation.
+ Naive Bayes 3.3.1.2
+It is used to classify the output variable based on the input variables using Bayes theorem
+and the assumption that given the value of the output variable , the input variables are
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+20
+
+independent of each other45. This is based on the conditional probability of the probability
+of a particular category depending on its independent variables 𝒙, i.e. 𝑝𝐶! 𝒙=
+𝑥!,𝑥!,…,𝑥!).
+Using Bayes’ theorem the conditional probability is 𝑝𝐶! 𝒙)= !!!!𝒙!!)!(𝒙) . Here we
+could find the joint distribution of the category and independent variables 𝒙 using the
+chain rule of conditional probability.
+𝑝(𝐶!,𝑥!,𝑥!,…,𝑥!) =
+𝑝 𝑥!,𝑥!,…,𝑥!,𝐶!=𝑝 𝑥!𝑥!,…,𝑥!,𝐶!) 𝑝(𝑥!,…,𝑥!,𝐶!)=
+𝑝 𝑥!𝑥!,…,𝑥!,𝐶!) 𝑝(𝑥!| 𝑥!,…,𝑥!,𝐶!)𝑝(𝑥!,…,𝑥!,𝐶!)=
+𝑝 𝑥!𝑥!,…,𝑥!,𝐶!) 𝑝(𝑥!| 𝑥!,…,𝑥!,𝐶!)….𝑝(𝑥!| 𝐶!)𝑝(𝐶!)
+Assuming conditional independence where all features in 𝒙 are mutually independent,
+conditional on the category 𝐶! as 𝒙 are the independent variables, we could see
+𝑝 𝑥!𝑥!!!,…,𝑥!,𝐶!) = 𝑝 𝑥!𝐶!).
+Therefore we could see 𝑝𝐶! 𝒙)∝ 𝑝(𝐶𝑘)𝑝(𝑥1| 𝐶𝑘)𝑝(𝑥2 𝐶𝑘…𝑝(𝑥𝑛| 𝐶𝑘)=
+𝑝(𝐶𝑘) 𝑝(𝑥𝑖| 𝐶𝑘)𝑛𝑖=1
+Back to our conditional probability 𝑝𝐶! 𝒙)= !!!!𝒙!!)!(𝒙) , we could see 𝑝𝐶! 𝒙)=
+ 𝑝(𝐶𝑘) 𝑝(𝑥𝑖| 𝐶𝑘)𝑛𝑖=1!(𝒙) =𝑝(𝐶𝑘) 𝑝(𝑥𝑖| 𝐶𝑘)𝑛𝑖=1!(𝐶𝑘)𝑝𝒙!!)!
+The corresponding Bayes classifier would be y=argmax 𝑝𝐶𝑘 𝑝(𝑥𝑖| 𝐶𝑘)𝑛𝑖=1 .
+ Overview of Decision tree 3.3.1.3
+We would like to first discuss decision trees below following Wahlstorm lecture on Tree-
+based methods, Bagging and Random Forest46.
+Decision trees can be applied to both regression and classification.
+Regression trees look at the mean of training data within a given  region after they
+partition the data into L regions, R!,R!,R!,...,R! .
+The prediction model is 𝑦∗= 𝑦!!!!! 𝕀𝑥∗∈𝑅! where 𝕀𝑥∗∈𝑅! is the indicator
+function
+
+45 Gandhi, Rohith (2018). Naive Bayes Classifier. https://towardsdatascience.com/naive-bayes-classifier-
+81d512f50a7c
+46 Wahlstrom, N. (2020). Lecture 6 – Tree-based methods, Bagging and Random Forests, Statistical Machine
+Learning, Division of Systems and Control, Department of Information Technology, Uppsala
+University. http://www.it.uu.se/edu/course/homepage/sml/lectures/Lecture6_handout.pdf
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+21
+
+𝕀x∗∈R!=1,if x ∈R!0,if x ∉R!
+and
+  is a constant prediction within each region. For regressio n tree
+𝑦! = 𝑎𝑣𝑒𝑟𝑎𝑔𝑒 𝑦!:𝑥∗∈𝑅!.
+For each decision tree, we select a random subset of features at each node to decide the
+optimal split.
+Classification trees are similar to regression trees with two differences:
+First, the class prediction for each region is based on the proportion of data points for each
+class in the region where.
+z!"=1nl 𝕀y!∈m!∶!!∈!!
+The above defines the proportion of training observations in the i-th region that belong to
+the m-th class. Then the probability can be appropriated by
+p(y=m | x)≈L z!"𝕀x∈R!
+! ! !
+
+Here we would be using the following classifier:
+3.3.1.3.1 Extreme Gradient Boosting
+Extreme Gradient Boosting, known as XGBoost, as a training algorithm implementing
+gradient boosting decision tree algorithm47. Gradient boosting produces a prediction
+model in the form of an ensemble of decision trees where data points for which model is
+weaker are more likely to be included in building subsequent decision trees. XGBoost is
+an implementation of gradient boosting that uses a regularized model formalization to
+control over-fitting and utilizes parallel computation on a single machine48.
+3.3.1.3.2 Light Gradient Boosted Machine
+Light Gradient Boosted Machine, known as LightGBM is a training algorithm on decision
+trees that increases the efficiency of the model and reduces memory usage49. It splits the
+tree leaf wise unlike other algorithms which split the tree level wise. The leaf-wise
+
+47 Khandelwal, P.(2017). Which algorithm takes the crown: Light GBM vs XGBOOST?
+https://www.analyticsvidhya.com/blog/2017/06/which-algorithm-takes-the-crown-light-gbm-vs-
+xgboost/
+48 Nishida, K. (2017). Introduction to Extreme Gradient Boosting in Exploratory.
+https://blog.exploratory.io/introduction-to-extreme-gradient-boosting-in-exploratory-7bbec554ac7
+49 Khandelwal, P.(2017). Which algorithm takes the crown: Light GBM vs XGBOOST?
+https://www.analyticsvidhya.com/blog/2017/06/which-algorithm-takes-the-crown-light-gbm-vs-
+xgboost/
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+22
+
+algorithm (growing on the same leaf) can reduce more loss than the level-wise algorithm
+and results in much better accuracy. It is very fast so it is called “Light”.
+3.3.1.3.3 Adaptive Boosting
+Adaptive Boosting (AdaBoost) first builds a model on a subset of the data with all
+observations being given equal weights50. Errors are calculated based on the predictions
+made on the whole dataset (from the actual values).  Higher weights are given to the
+datapoints predicted incorrectly and a new model is calculated. This process is repeated
+until the error function converges or the maximum limit for the number of estimators is
+reached.
+3.3.1.3.4 Random Forest
+Random forest fits decision trees on different bootstrap random samples.
+
+One of the decision tree problems would be when to stop the split. The problem of too
+many steps of splitting would lead to a model with too many leaves but with large
+variance and overfitting to a training set which results in less predictive power with the
+test or production data. Therefore random forests correct for overfitting of decision trees.
+Random forests use the bagging technique where we train a separate deep tree 𝑦!(𝑥) for
+each independent data 1, 2, 3, …, 𝐵
+y!"#(x)=1B y!(x)!
+!!!
+
+We could see the variance is reduced by the factor 𝐵 by averaging.
+Random forest is constructed by bagging and for each split, in each tree only a random
+subset q≤p inputs are considered as splitting variables.
+3.3.1.3.5 Extremely Randomized T rees
+Extremely Randomized Trees, known as Extra trees, work similar to random forests with
+two key differences51. It consists of randomizing strongly both attribute and cut -point
+choice while splitting a tree node52.
+ Support Vector Machine 3.3.1.4
+
+50 Albert, S. (2018). Boosting with AdaBoost and Gradient Boosting. https://medium.com/diogo-menezes-
+borges/boosting-with-adaboost-and-gradient-boosting-
+9cbab2a1af81#:~:text=Boosting%20with%20AdaBoost%20and%20Gradient%20Boosting%201%20
+Adaptive,is%20an%20advanced%20implementation%20of%20the%20Gradient%20Boosting.
+51 Bhandari (2018), ExtraTreesClassifier. Medium.com.
+https://medium.com/@namanbhandari/extratreesclassifier-8e7fc0502c7
+52 Ernst, D.  Geurts, P. & Wehenkel, L. (2006). Extremely randomized trees.
+https://link.springer.com/content/pdf/10.1007/s10994-006-6226-1.pdf
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+23
+
+Following Berwick Lectures in Artificial Intelligence in 201153, Support Vector Machine
+(SVM) is a supervised learning algorithm that is used to learn a hyperplane that can solve
+the binary classification problem. Support vectors are the data points that lie closest to the
+decision surface as the data points most difficult to classify. SVM maximizes the margin
+between the classes by defining the decision surface in the form of:
+𝐰!𝐱 + 𝑏 = 0,where
+𝐰 is a weight vector,𝐱 is input vectors, 𝐛 is bias.
+Therefore the margin of separation 𝑑 as the separation between the hyperplane and the
+closest data point for a given weight vector 𝐰 and bias 𝐛 where
+𝐰!𝐱 + 𝑏≥0 𝑓𝑜𝑟 𝑑!=1
+𝐰!𝐱 + 𝑏≤0 𝑓𝑜𝑟 𝑑!=−1
+The following is an illustration of how the support vectors look like in a 2-dimensional
+space.
+Figure 2 Support Vector Illustration in 2-dimensional space
+
+In order to maximize the margin 𝑑 we could alternatively minimize || 𝐰 || with the
+condition that there are no data points between hyperplane 1 and hyperplane 2. This
+becomes a quadratic programming problem to minimize !!||𝐰|| for 𝐲𝒊(𝐰!𝐱𝒊) − 𝑏 −
+1 =0 as a constrained optimization problem.
+ Voting  3.3.1.5
+
+53 Berwick, B. (2011), An Idiot’s guide to Support vector machines (SVMs), 6.034 Artificial Intelligence.
+Department of Electrical Engineering and Computer Science, Massachusetts Institute of Technology.
+http://web.mit.edu/6.034/wwwbob/svm-notes-long-08.pdf
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+24
+
+Voting classifier takes the input predicted by various classifiers and assigns a class
+probability for each of the class region. Then the voting classifier would take the average
+of the class probabilities as the final class probability.
+The following is a graphical illustration on scikit-learn website54 for using three classifiers
+- decision tree with depth 4, k-nearest neighbors with number of neighbors being 7, kernel
+support vector machine, and how a soft voting result looks like with the three classifiers
+as the input.
+Figure 3 Voting Classifier Illustration from scikit-learn
+
+ List of Machine Learning used 3.3.1.6
+We are going to apply the following machine learning models:
+1. Light gradient boosted machine
+2. Extreme gradient boosting
+3. Random forest
+
+54 Scikit learn. Plot the decision boundaries of a VotingClassifier. https://scikit-
+learn.org/stable/auto_examples/ensemble/plot_voting_decision_regions.html#sphx-glr-auto-examples-
+ensemble-plot-voting-decision-regions-py
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+25
+
+4. Random forest with features pre-selected by another Random Forest
+5. Random forest with 4 principal components from the features
+6. Extremely randomized trees
+7. Adaptive boosting
+8. Logistic regression with 4 principal components from the features
+9. Support vector machine
+10. Support vector machine with 4 principal components from the features
+11. Support vector machine with 20 principal components from the features
+12. Naïve Bayes
+13. Naïve Bayes with 6 principal components from the features
+14. Soft voting with (3), (6), (8), and (10) above.
+3.4 Desired outcomes
+The desired outcome for this paper is to identify a profitable trading strategy in G10
+currencies. The following is the way in which we select our machine learning model for
+training phase, validation phase, and testing phase.
+ Training phase 3.4.1
+In the training set we are going to identify the models with relatively high accuracy under
+cross-validation, together with higher returns, lower volatilities, and higher Sharpe ratio.
+ Testing phase 3.4.2
+In the testing set we are going to again look at trained model performance using validation
+set data with the model identified in the validation stage and examined by testing set data
+by using returns, volatilities, and Sharpe ratio to see if the performance persists in out-
+sample testing.
+3.5 Intended working plan
+We are going to split our work within the three weeks of developing our methodology as
+follows:
+Step 1: Gather Data – Week 1
+Step 2: Explore Your Data – Week 1
+Step 2.5: Choose a Model – Week 1
+Step 3: Prepare Your Data – Week 1
+Step 4: Build, Train and Evaluate Your Model – Week 2/3
+Step 5: Tune Hyperparameters – Week 2/3
+Step 6: Deploy Your Model – Week 3
+The below diagram outlines how we conducted our research study:
+
+Figure 4 Development Plan
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+26
+
+4 Results
+The following are our results:
+
+ Training phase 4.1.1
+The following are the testing phase results with 75% of the data with 5-split cross-
+validation.
+
+Getting	and	cleaning	the	data
+Currency	Price	Data
+Sampling	(based	on	ticks)
+Technical	indicators	as	our
+independent	variables
+Labeling	(triple	barrier)	as
+our	dependent	variables
+Cross	Validation	of	Machine	learning	algorithms	on	Training	set
+Random	Forest,	SVM,	LogReg,	….	->	choose	the	best	model
+Fitting	the	chosen	model	to	the	Training	set
+Predicting	outcomes	of	the	Testing	set
+FracDiff
+Analysis	of	the	results
+Split	data	into	training	(75%)	and	testing	(25%)	set
+Develop:	Week	1
+Develop:	Week	2
+Develop:	Week	3
+Economic	Data	as	our
+independent	variables
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+27
+
+Figure 5 Average Accuracy under 5-split cross-validation for the training set
+
+For accuracy:
+- From a model perspective, it is observed that most models have a similar accuracy score
+with the exception of Naive Bayes classification.
+- From a features perspective, we do not see a significant difference for one feature set
+against the others.
+Figure 6 Average returns across currency pairs for the training set
+
+For return across currency pairs:
+- From a model perspective, it is observed that extra trees, logistic regression with 4
+principal components, support vector machine with 4 principal components , support
+vector machine with 20 principal components, and voting classifier performs relatively
+better than other algorithms.
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+28
+
+- From a feature perspective, it is observed that models with features without undergoing
+fractional differencing performs better than other feature sets.
+Figure 7 Average volatilities across currency pairs for the training set
+
+For standard deviations across currency pairs:
+- From a model perspective, it is observed that the Naive Bayes model gives minimal
+standard deviations while other models give similar level of volatility.
+- From a features perspective, we do not observe significant differences across features
+with the exception of the feature set with Naïve Bayes model.
+Figure 8 Sharpe ratios across currency pair for training set
+
+For Sharpe Ratio across currency pairs:
+- From a model perspective, given the volatility is largely consistent across features,
+similar to the observations we see from the return, extra trees, logistic regression with 4
+principal components, and voting classifier perform relatively better, followed by support
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+29
+
+vector machine with 20 principal components , and support vector machine with 4
+principal components than other algorithms.
+- From a features perspective, given the volatility is largely consistent across features, it is
+observed that models with features without fractional differencing perform better than
+other feature sets.
+ Testing set phase 4.1.2
+Figure 9 Average returns across currency pairs for the testing set
+
+For returns across currency pairs:
+- From a model perspective, it is observed that voting classifier, logistic regression with 4
+principal components, and extra trees as our candidate model perform well, with Voting
+classifier working the best, followed by logistic regression with 4 principal components,
+and extra trees. Support vector machine with 4 principal components  still gives fair
+prediction results while support vector machine with 20 principal components performs
+poorly, suggesting potential overfitting and data mining bias with 20 principal
+components.
+- From a features perspective, we could see models with features not undergoing
+fractional differencing perform fairly with other feature sets.
+Figure 10 Average volatilities across currency pairs for the testing set
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+30
+
+For standard deviations across currency pairs:
+- From a model perspective, similar to cross-validation results, it is observed that the
+Naive Bayes model gives minimal standard deviations while other models give similar
+levels of volatility.
+- From a features perspective, similar to cross-validation results, we do not observe
+significant differences across features with the exception of the feature set with the Naïve
+Bayes model.
+Figure 11 Average Sharpe ratio across currency pairs for the testing set
+
+For Sharpe Ratio across currency pairs:
+- From a model perspective, given that the volatility is largely consistent across features,
+it is observed that voting classifier, logistic regression with 4 principal components and
+extra trees as our candidate models perform well. Here voting classifier works best,
+followed by logistic regression with 4 principal components, and then extra trees. Support
+vector machine with 4 principal components gives below-average prediction results while
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+31
+
+support vector machine with 20 principal components performs poorly, suggesting
+potential overfitting and data mining bias with 20 principal components.
+- From a feature perspective, we could see models with features not undergoing fractional
+differencing perform fairly with other feature sets.
+The above reinforced our observations in the cross-validation during this out-of-sample
+testing. It is concluded the voting classifier, logistic regression with 4 principal
+components as our candidate models performs best while extra trees performs well in the
+out-sample testing, among the same set of features without undergoing fractional
+differencing.
+Considering the consistency of model performance between the validation and out-sample
+testing phase, we will be using the voting classifier, logistic regression with 4 principal
+components with features without undergoing fractional differencing.
+5 Discussion
+Here we are going to drill into how the model performs for individual currency pairs form
+our backtesting results. We are leveraging the existing pyfolio package to produce the
+backtesting results for us, which may have deviation between our imple mentation for
+annualized return, annualized volatility, and Sharpe ratio presented above. It is noted that
+our backtesting period covers the COVID-19 market crash in March, which could be one
+way to look at the model robustness in handling crisis scenarios which the model may not
+be trained specifically for.
+ Logistic regressions with 4 principal components with features 5.1.1
+not applied for fractional differencing
+The following is the backtesting results across currencies from logistic regressions with 4
+principal components with top features pre-selected by random forest.
+
+AUD/USD AUD/CAD AUD/JPY EUR/USD GBP/USD NZD/USD USD/CAD USD/JPY Average
+Annual
+return 40% 1% -4% 7% 45% 40% 23% 61% 27%
+Cumulative
+returns 33% 1% -3% 5% 40% 33% 19% 44% 22%
+Annual
+volatility 23% 17% 21% 12% 16% 20% 11% 14% 17%
+Sharpe
+ratio 1.59 0.17 -0.07 0.66 2.37 1.78 1.88 3.37 1.47
+Calmar
+ratio 1.35 0.06 -0.09 0.78 3.54 2.12 1.85 6.93 2.07
+Stability 0.52 0.03 0.14 0.47 0.89 0.50 0.48 0.78 0.48
+Max
+drawdown -0.30 -0.26 -0.40 -0.09 -0.13 -0.19 -0.13 -0.09 -0.20
+Omega
+ratio 1.26 1.03 0.99 1.10 1.43 1.30 1.31 1.66 1.26
+Sortino
+ratio 2.49 0.24 -0.10 1.00 3.80 2.80 2.95 5.79 2.37
+Skew 0.09 -0.09 -0.05 0.17 -0.05 0.00 0.02 0.06 0.02
+Kurtosis -0.66 -0.23 -0.68 -1.06 -0.26 -0.61 -1.05 -0.57 -0.64
+Tail ratio 1.24 0.98 0.93 1.09 1.22 1.19 1.26 1.32 1.15
+Daily value
+at risk -3% -2% -3% -1% -2% -2% -1% -2% -2%
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+32
+
+From the above summary, we could observe that all USD cross pair performs quite well
+while EUR/USD would be the worst among them. Non-USD cross pair performs badly.
+When looking into the cumulative return time series graphs in the Reference section, it is
+observed that:
+1. A consistent pattern during the COVID market crash where all the currency pair
+returns shedded during March. This is suggested the model does not perform
+during the market crash, which is expected with our validation data for training is
+more on business-as-usual trading days.
+2. A strong return for most currency pairs in the post-COVID period. This is
+because the economic conditions and the foreseeable economic recovery gives the
+investor directions to invest in the foreign market, driving clear trends in the spot
+price movement where our model can detect the technical signals from the model
+training.
+3. JPY pairs (USDJPY and AUDJPY) perform consistently in the pre-COVID crisis
+and generates positive returns. However, AUDJPY performs badly in the COVID
+market crash and was not able to recover to positive cumulative returns in the
+backtesting period.
+From the above, we could further analyze and test on trading the USDJPY pair given it
+consistency performance between pre-COVID and post-COVID period.
+ Voting Classifier 5.1.2
+ AUD/USD AUD/CAD AUD/JPY EUR/USD GBP/USD NZD/USD USD/CAD USD/JPY Average
+Annual
+return 38% 7% -5% 19% 45% 29% 42% 42% 27%
+Cumulative
+returns 32% 6% -4% 14% 40% 24% 34% 31% 22%
+Annual
+volatility 23% 17% 23% 11% 17% 21% 11% 14% 17%
+Sharpe
+ratio 1.53 0.46 -0.09 1.61 2.31 1.33 3.12 2.50 1.60
+Calmar
+ratio 1.29 0.26 -0.11 2.77 3.66 1.64 6.97 4.21 2.59
+Stability 0.52 0.00 0.15 0.66 0.69 0.50 0.84 0.51 0.48
+Max
+drawdown -0.30 -0.26 -0.40 -0.07 -0.12 -0.18 -0.06 -0.10 -0.19
+Omega
+ratio 1.25 1.07 0.99 1.25 1.41 1.22 1.56 1.46 1.28
+Sortino
+ratio 2.40 0.67 -0.13 2.60 3.80 2.03 5.02 4.29 2.59
+Skew 0.10 -0.05 -0.05 0.20 0.08 0.02 -0.15 0.25 0.05
+Kurtosis -0.66 -0.23 -0.88 -1.08 -0.46 -0.51 -0.97 -0.62 -0.68
+Tail ratio 1.24 0.99 1.06 1.15 1.34 1.14 1.26 1.35 1.19
+Daily value
+at risk -3% -2% -3% -1% -2% -2% -1% -2% -2%
+
+From the above summary, we could observe that there is an improvement for annualized
+return for AUD/CAD, EUR/USD and USD/CAD while deterioration in other currency
+pairs.
+1. Similar to what was observed in the logistic regression model, a consistent pattern
+during the COVID market crash where all the currency pai r returns shedded
+during March. This is suggested the model does not perform during the market
+crash, which is expected with our validation data for training is more on business-
+as-usual trading days.
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+33
+
+2. Similar to what was observed in the logistic regression model, a strong return for
+most currency pairs in the post-COVID period. This is because the economic
+conditions and the foreseeable economic recovery gives the investor directions to
+invest in the foreign market, driving clear trends in the spot price mo vement
+where our model can detect the technical signals from the model training.
+3. Comparing between the logistic regression model and voting classifier, it is
+observed the cumulative return has a similar pattern within each currency.
+Recalling the voting classifier is getting the average class probability from the
+four selected classified of which logistic regression model is one of them, this is
+suggested that the logistic regression model has a core effect on the voting
+classifier while the model improves the prediction results by three other models
+reinforcing the signals.
+4. USDJPY pair also consistently performs in the pre-COVID crisis under the voting
+classifier.
+6 Conclusion
+We trained various machine learning models with technical indicators and also inte rest
+rate differentials as our fundamental data as our independent variables, to classify trading
+signals which help generate positive returns. For our independent variables, we also made
+use of various approaches, including fractional differencing, its cou nterpart, and also
+features pre-selected by a random forest to see if such an ensemble of machine learning
+models would improve the prediction results.
+From our machine learning model flow, we successfully identified models with relatively
+good, and also most importantly consistent performance in the training phase with cross-
+validation and out-sample testing. Models selected after the out-sample testing phase,
+which are logistic regression with 4 principal components, and voting classifier with
+selected 4 models have 27% annualized average return each across currency pairs, and
+average Sharpe ratio of 1.47 and 1.6 across currency pairs respectively.
+We also performed model backtesting for each of the currency pairs to look at the model
+performance with explicit consideration of the model performance for the pre-COVID
+market crash as business-as-usual trading days and the COVID market-crash as our out-
+sample testing period to examine for model robustness. We observed that both model s
+selected did not perform during the COVID market-crash as expected where our training
+data for the model covers business -as-usual trading days. Both models could be
+performing by examining the pre-COVID and post-COVID market crashes with USDJPY
+currency pairs to enhance the average returns and Sharpe ratio across selected currency
+pairs as future works.
+Disclaimer
+This paper was created as part of a WorldQuant University degree program towards an
+MSc in Financial Engineering. This paper is reproduced with the consent and permission
+of WorldQuant University. All rights reserved.
+
+7 References
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+34
+
+3-Month London Interbank Offered Rate (LIBOR), based on British Pound
+(GBP3MTD156N). Economic Research, Federal Reserve Bank of St. Louis.
+https://fred.stlouisfed.org/series/GBP3MTD156N
+3-Month London Interbank Offered Rate (LIBOR), based on Euro (EUR3MTD156N).
+Economic Research, Federal Reserve Bank of St. Louis.
+https://fred.stlouisfed.org/series/EUR3MTD156N
+3-Month London Interbank Offered Rate (LIBOR), based on Japanese Yen
+(JPY3MTD156N). Economic Research, Federal Reserve Bank of St. Louis.
+https://fred.stlouisfed.org/series/JPY3MTD156N
+3-Month London Interbank Offered Rate (LIBOR), based on U.S. Dollar
+(USD3MTD156N). Economic Research, Federal Reserve Bank of St. Louis.
+https://fred.stlouisfed.org/series/USD3MTD156N
+Albert, S. (2018). Boosting with AdaBoost and Gradient Boosting.
+https://medium.com/diogo-menezes-borges/boosting-with-adaboost-and-gradient-
+boosting-
+9cbab2a1af81#:~:text=Boosting%20with%20AdaBoost%20and%20Gradient%20B
+oosting%201%20Adaptive,is%20an%20advanced%20implementation%20of%20th
+e%20Gradient%20Boosting.
+Anderson, B. & Li, S. (2015). An investigation of the relative strength index. Banks and
+Bank Systems, Volume 10, Issue 1, 2015.
+https://www.researchgate.net/publication/283691105_An_investigation_of_the_rel
+ative_strength_index
+Baasher, A.A. and Fakhr, M.W. (2017). FOREX Trend Classification using Machine
+Learning Techniques. Computer Science Department, Arab Academy for Science
+and Technology Cairo.
+https://www.researchgate.net/publication/303080330_Forex_trend_classification_u
+sing_machine_learning_techniques
+Bartkus, C. (2018). Using the relative strength index for active investments in the foreign
+exchange market. http://doi.prz.edu.pl/pl/pdf/zim/358
+Berwick, B. (2011), An Idiot’s guide to Support vector machines (SVMs), 6.034 Artificial
+Intelligence. Department of Electrical Engineering and Computer Science,
+Massachusetts Institute of Technology.  http://web.mit.edu/6.034/wwwbob/svm-
+notes-long-08.pdf
+Bettendorf, T. & Heinlein, R. (2019). Connectedness between G10 Currencies: Searching
+for the Causal Structure. Discussion Paper Deutsche Bundesbank No 06/2019.
+https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3337431
+Bhandari (2018), ExtraTreesClassifier. Medium.com.
+https://medium.com/@namanbhandari/extratreesclassifier-8e7fc0502c7
+Bhavani, N. Ganga & Pichai, A. (2016). A Study of the Euro and U.S Dollar in the
+foreign exchange market using technical analysis tools. Innovative Journal of
+Business and Management 5:5, November –December (2016) 116 – 101.,
+https://www.researchgate.net/publication/312623592_A_STUDY_OF_THE_EUR
+O_AND_US_DOLLAR_IN_THE_FOREIGN_EXCHANGE_MARKET_USING_
+TECHNICAL_ANALYSIS_TOOLS
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+35
+
+Canadian Bankers’ Acceptance (BA) Rates. Investment Industry Regulatory Organization
+of Canada. https://www.iiroc.ca/industry/marketmonitoringanalysis/Pages/BA-
+Rate.aspx
+Canadian Interest Rates and Monetary Policy Variables: 10-Year Lookup. Bank of
+Canada. https://www.bankofcanada.ca/rates/interest-rates/canadian-interest-rates/
+Carapuco, J.M.B (2017). Reinforcement Learning Applied to Forex Trading. Técnico
+Lisboa. https://www.sciencedirect.com/science/article/abs/pii/S1568494618305349
+Chihab, Y., Bousbaa, Z., Chihab, M., Bencharef, O. & Ziti, S. (2019). Algo-Trading
+Strategy for Intraweek Foreign Exchange Speculation Based on Random Forest and
+Probit Regression. https://www.hindawi.com/journals/acisc/2019/8342461/
+Deng, S. & Sakurai, A. (2014). Short-term foreign exchange rate trading based on the
+support/resistance level of Ichimoku Kinkohyo. Institute of Electrical and
+Electronics Engineers. https://ieeexplore.ieee.org/abstract/document/6948127
+Ernst, D.  Geurts, P. & Wehenkel, L. (2006). Extremely randomized trees.
+https://link.springer.com/content/pdf/10.1007/s10994-006-6226-1.pdf
+Gandhi, Rohith (2018). Naive Bayes Classifier. https://towardsdatascience.com/naive-
+bayes-classifier-81d512f50a7c
+Hamilton, A. (2018). Understanding Exchange Rates and Why They Are Important.
+Bulletin -December 2018 | Finance.
+https://www.rba.gov.au/publications/bulletin/2018/dec/understanding-exchange-
+rates-and-why-they-are-important.html
+Hobson, M.P. (2011). Technical Analysis. Cavendish Astrophysics, University of
+Cambridge. http://www.mrao.cam.ac.uk/~mph/Technical_Analysis.pdf
+Hryshko, A. & Downs, T. (2004). System for foreign exchange trading using genetic
+algorithms and reinforcement learning. International Journal of Systems Science
+35(13).
+https://www.researchgate.net/publication/43447963_System_for_foreign_exchange
+_trading_using_genetic_algorithms_and_reinforcement_learning
+Jaadi, Z. (2020). A Step by Step Explanation of Principal Component Analysis.
+https://builtin.com/data-science/step-step-explanation-principal-component-analysis
+Ilic, V. & Brtka, V. (2011). Evaluation of algorithmic strategies for trading on foreign
+exchange market. Information and Communication Technologies for Small and
+Medium Enterprises (ICT-SME’s2011).
+https://www.researchgate.net/publication/299287406_Evaluation_of_algorithmic_s
+trategies_for_trading_on_foreign_exchange_market
+Khandelwal, P.(2017). Which algorithm takes the crown: Light GBM vs XGBOOST?
+https://www.analyticsvidhya.com/blog/2017/06/which-algorithm-takes-the-crown-
+light-gbm-vs-xgboost/
+Lane, George C. (1990). Lane’s Stochastics. Stocks & Commodities V. 2:3 (87-90).
+https://www.forexfactory.com/attachment.php/1410270?attachmentid=1410270&d
+=1397915452
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+36
+
+Lashinski, V. (2008). Ichimoku Kinko Hyo, P.42 to 49. Journal of Technical Analysis
+2008 Summer / Fall, Issue 65. Market Technicians Association, Inc..
+https://www.yumpu.com/en/document/read/11279567/journal-of-technical-
+analysis-market-technicians-association
+Machine Learning Guide (2018). Google. https://developers.google.com/machine-
+learning/guides/text-classification
+Maitah, M., Prochazka, P., Cermak, M. & Šrédl, K. (2016). Commodity Channel Index:
+Evaluation of Trading Rule of Agricultural Commodities. International Journal of
+Economics and Financial Issues, 2016, 6(1), 176-178.
+http://www.econjournals.com/index.php/ijefi/article/download/1648/pdf
+Marek, P. & Markova, V. (2020). Optimization and Testing of Money Flow Index. 19th
+Conference of Applied Mathematics.
+https://www.researchgate.net/publication/339029303_Optimization_and_Testing_o
+f_Money_Flow_Index
+Murphy, J. (1999). Technical analysis of the financial markets. Larry Williams % R, Point
+and Figure Charting, ISBN 0-7352-0066-1.
+Nasution, Bona P., & Agah, A. (2000). Currency Exchange Rate Forecasting with Neural
+Networks. Journal of Intelligent Systems 10.3.
+https://www.degruyter.com/view/journals/jisys/10/3/article-p219.xml
+Neely, Christopher J. & Weller, Paul A. (2011). Technical Analysis in the Foreign
+Exchange Market. Working Paper 2011-001B, Research Division, Federal Reserve
+Bank of St. Louis. http://research.stlouisfed.org/wp/2011/2011-001.pdf
+Nishida, K. (2017). Introduction to Extreme Gradient Boosting in Exploratory.
+https://blog.exploratory.io/introduction-to-extreme-gradient-boosting-in-
+exploratory-7bbec554ac7
+Okunev, J. & White, Derek (2001). Do Momentum Based Strategies Still Work In
+Foreign Currency Markets?.
+http://wwwdocs.fce.unsw.edu.au/banking/workpap/currency.pdf
+Rohrbach, J., Suremann, S. & Osterrieder, J. (2017). Momentum and Trend Following
+Trading Strategies for Currencies Revisited - Combining Academia and Industry.
+Zurich University of Applied Sciences. Zurich University of Applied Sciences.
+https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2949379
+Prado, M. L. D. (2018). Section 5 Fractionally Differentiated Features. Advances in
+Financial Machine Learning. ISBN 978-1-119-48211-6
+  Prado, M. L. D. (2018). Section 3.4 The Triple-Barrier Method. Advances in Financial
+Machine Learning. ISBN 978-1-119-48211-6
+  Prado, M.L.D. (2018). The 10 Reasons Most Machine Learning Funds Fail.
+http://www.smallake.kr/wp-content/uploads/2018/07/SSRN-id3104816.pdf
+Pukthuanthong-Le, K. and Thomas III (2008), Lee R. Weak-Form Efficiency in Currency
+Markets., Financial Analysts Journal 64(3).
+https://www.researchgate.net/publication/228258482_Weak-
+Form_Efficiency_in_Currency_Markets
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+37
+
+Pukthuanthong-Le, K., Levich, R.M. & Thomas III, Lee.R. (2006). Do Foreign Exchange
+Markets Still Trend? The Journal of Portfolio Management 34(1).
+http://people.stern.nyu.edu/rlevich/wp/PLT1.pdf
+Roudgar, E. (2012). Forecasting Foreign Exchange Market Trends: Is Technical Analysis
+Perspective Successful?. Institute of Graduate Studies and Research, Eastern
+Mediterranean University.
+http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.938.1143&rep=rep1&typ
+e=pdf
+Scikit learn. Plot the decision boundaries of a VotingClassifier. https://scikit-
+learn.org/stable/auto_examples/ensemble/plot_voting_decision_regions.html#sphx-
+glr-auto-examples-ensemble-plot-voting-decision-regions-py
+Song, Y. (2017). A Forex Trading System Using Evolutionary Reinforcement Learning.
+Worcester Polytechnic Institute. https://web.wpi.edu/Pubs/ETD/Available/etd-
+050117-071501/unrestricted/ysong.pdf
+
+Statistical Tables - Interest Rates - Interest Rates and Yields – Money Market – Daily –
+F1. Reserve Bank of Australia. https://rba.gov.au/statistics/tables/#interest-rates.
+Swaminathan, S. (2018). Logistic Regression — Detailed Overview.
+https://towardsdatascience.com/logistic-regression-detailed-overview-
+46c4da4303bc
+Towmey, B. (2012). Inside the Currency Market – Mechanics, Valuation, and Strategies,
+P.289-290. John Wiley & Sons, Inc, ISBN 978-0-470-95275-7 (hardback); ISBN
+978-1-118-14933-1 (ebk); ISBN 978-1-118-14934-8 (ebk); ISBN 978-1-118-
+14935-5 (ebk).
+Tsai, Y.C & Wang, C.C. (2018). Deep Reinforcement Learning for Foreign Exchange
+Trading. https://arxiv.org/abs/1908.08036
+Wahlstrom, N. (2020). Lecture 6 – Tree-based methods, Bagging and Random Forests,
+Statistical Machine Learning, Division of Systems and Control, Department of
+Information Technology, Uppsala University.
+http://www.it.uu.se/edu/course/homepage/sml/lectures/Lecture6_handout.pdf
+Wholesale interest rates - B2. Reserve Bank of New Zealand.
+https://www.rbnz.govt.nz/statistics/b2
+Willis, O. (2020). Australia is flattening the coronavirus curve. But should we try to
+ squash it like New Zealand? https://www.abc.net.au/news/health/2020-04-
+15/coronavirus-elimination-australia-new-zealand/12150302
+William, L. (2011). Williams Percent R Indicator (%R). Larry Williams CTI Publishing,
+2011. http://williamspercentr.com/
+Yao, J. & Tan, C.L. (2000). A case study on using neural networks to perform technical
+forecasting of forex. Neurocomputing 34(1-4):79-98.
+https://www.researchgate.net/publication/222517139_A_case_study_on_using_neu
+ral_networks_to_perform_technical_forecasting_of_forex
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+38
+
+8 Appendix
+8.1 Code Reference
+This project adopts a collaborative GitHub environment and the source code of Jupyter
+Notebook and Python code for the project is available at
+https://github.com/schigrinov/capstone
+8.2 Backtesting results
+ Logistic regressions with 4 principal components with features 8.2.1
+not applied for fractional differencing
+Currency Backtesting results
+AUDUSD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+39
+
+Currency Backtesting results
+AUDCAD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+40
+
+Currency Backtesting results
+AUDJPY
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+41
+
+Currency Backtesting results
+GBPUSD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+42
+
+Currency Backtesting results
+NZDUSD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+43
+
+Currency Backtesting results
+EURUSD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+44
+
+Currency Backtesting results
+USDCAD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+45
+
+Currency Backtesting results
+USDJPY
+
+ Voting Classifier 8.2.2
+Currency Backtesting results
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+46
+
+Currency Backtesting results
+AUDUSD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+47
+
+Currency Backtesting results
+AUDCAD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+48
+
+Currency Backtesting results
+AUDJPY
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+49
+
+Currency Backtesting results
+GBPUSD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+50
+
+Currency Backtesting results
+EURUSD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+51
+
+Currency Backtesting results
+NZDUSD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+52
+
+Currency Backtesting results
+USDCAD
+
+Electronic copy available at: https://ssrn.com/abstract=3693753
+
+53
+
+Currency Backtesting results
+USDJPY
+
+Electronic copy available at: https://ssrn.com/abstract=3693753

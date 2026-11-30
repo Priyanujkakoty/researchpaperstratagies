@@ -1,0 +1,827 @@
+A Volume-Price-Adjusted MACD Trading
+Strategy with Sensitivity Calibration for U.S.
+Equity Indices
+Yiqing Wang
+Citigroup
+Dallas, TX, United States
+woshilucy712@gmail.com
+ORCID: 0000-0003-3994-6517
+Lixing Lin
+Yale University
+New Haven, CT, United States
+lixing.lin@yale.edu
+ORCID: 0009-0000-3743-0678
+Zhen Zhang
+Capital One Financial Corporation
+Jersey City, NJ, United States
+billzhangzhen98@gmail.com
+Moxuan Zheng
+Citigroup
+Jersey City, NJ, United States
+pollyzheng9527@gmail.com
+Luyun Lin∗
+Citigroup
+Dallas, TX, United States
+lly936368767@gmail.com
+ORCID: 0009-0008-8150-189X
+∗ Corresponding author
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Highlights
+A Volume-Price-Adjusted MACD Trading Strategy with Sensitivity Calibration for U.S.
+Equity Indices
+•A volume-price-adjusted MACD (VP-MACD) framework integrating volume, volatility, and candlestick price
+structure is proposed.
+•A sensitivity parameter𝜆is introduced to relax the crossover condition and enable earlier trend detection.
+•TheproposedVP-MACDgenerallyoutperformsthetraditionalMACDinprofitability,risk-adjustedreturn,and
+downside-risk control across three major U.S. equity indices.
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+A Volume-Price-Adjusted MACD Trading Strategy with Sensitivity
+Calibration for U.S. Equity Indices
+ARTICLE INFO
+Keywords:
+MACD
+Volume-price-adjusted MACD
+Technical analysis
+Sensitivity parameter
+U.S. equity market
+Backtesting
+ABSTRACT
+Traditionalmovingaverageconvergencedivergence(MACD)tradingrulesareoftenconstrained
+bysignallagandsusceptibilitytofalsesignals.Toaddresstheselimitations,thisstudydevelopsa
+volume-price-adjustedMACD(VP-MACD)frameworkthatincorporatesvolume,volatility,and
+intradaypricestructureintotheconventionalindicator,andintroducesasensitivityparameter,𝜆,
+toallowearliertradeentryandimproveresponsivenesstomarketmovements.UsingtheSP500,
+Nasdaq-100,andDowJonesIndustrialAverageasrepresentativeU.S.equityindices,themodel
+is calibrated over historical records from 2018 to 2022 and evaluated out of sample over 2023
+to February 2026. The results indicate that the proposed framework generally delivers better
+economic performance than the baseline MACD strategy in terms of profitability, risk-adjusted
+return, and downside-risk control, while generating fewer but more selective trading signals.
+These findings suggest that incorporating additional market information into technical trading
+rules may enhance signal quality in U.S. equity index markets.
+1. Introduction
+Technical analysis has long been used by both market practitioners and academic researchers as a framework for
+generatingtradingsignalsdirectlyfrommarketdata,withoutrelyingonfirm-levelfundamentalinformation(Edwards,
+Magee and Bassetti, 2018). Among the indicators developed within this tradition, the Moving Average Convergence
+Divergence (MACD) remains one of the most widely used because of its simplicity, interpretability, and applicability
+across asset classes and time horizons (Murphy, 1999). Despite these advantages, the conventional MACD suffers
+from two well-recognized limitations. First, because it is constructed solely from smoothed exponential moving
+averages of closing prices, its signals respond to market movements with an inherent lag, often delaying entry and
+exit decisions relative to actual trend reversals. Second, the indicator does not incorporate trading volume or intraday
+priceinformation,makingitmoresusceptibletofalsecrossoversignalswhenobservedpricechangesarenotsupported
+by sufficient market participation or directional strength.
+PriorstudieshaveattemptedtoaddresstheselimitationseitherbyoptimizingMACDparametersforspecificmarket
+(Kang, 2021; Agudelo Aguirre, Rojas Medina and Duque Méndez, 2020) or by augmenting the signal with additional
+technical indicators (Wang and Kim, 2018; Chio, 2022). However, parameter optimization is highly sensitive to the
+choice of calibration window and may lead a risk of in-sample overfitting. Indicator augmentation can improve signal
+quality, but it often results in a fragmented analytical structure rather than a coherent and unified framework.
+Thisstudyaddressesthesegapsbyproposingavolume-price-adjustedMACD(VP-MACD)frameworkembeding
+volume, volatility, and price-structure information directly into the indicator construction remains comparatively
+underexplored. The core modification replaces the conventional closing-price input with an adjusted price series that
+jointly weights volume intensity, intraday volatility, and candlestick body ratio, thereby enriching the informational
+basisoftheindicatorwithoutalteringitsfundamentalarchitecture.Inaddition,asensitivityparameter,𝜆,isintroduced
+torelaxthecrossovercondition,enablingearlierentrysignalsandimprovingresponsivenesstonascenttrendchanges.
+TheframeworkiscalibratedonS&P500,Nasdaq-100,andDowJonesIndustrialAveragedatafrom2018to2022and
+evaluated out-of-sample over 2023 to February 2026.
+The main contributions of this study are threefold. First, a unified structural enhancement of MACD is developed
+that integrates volume, volatility, and intraday price structure into a single adjusted price series, avoiding the
+fragmentation inherent in multi-indicator combinations. Second, a tunable sensitivity parameter𝜆is introduced to
+systematically govern the trade-off between signal selectivity and entry timing. Third, the framework is evaluated
+across three major U.S. equity indices using a strict out-of-sample design, providing evidence on both performance
+improvements and their statistical significance.
+ORCID(s):
+First Author et al.:Preprint submitted to ElsevierPage 1 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Theremainderofthispaperisorganizedasfollows.Section2reviewstherelevantliteratureonMACDandtechnical
+trading rules. Section 3 develops the VP-MACD framework and describes the back-testing design. Section 4 presents
+and discusses the empirical results. Section 5 concludes and discusses the future direction.
+2. Literature Review
+2.1. Market Efficiency and Technical Analysis
+Theempiricalviabilityoftechnicaltradingrulesiscloselyconnectedtothedebateonmarketefficiency.Underthe
+weak-formEfficientMarketHypothesis(EMH),pastpriceinformationisalreadyreflectedincurrentprices,leavingno
+systematic role for technical analysis (Fama, 1970). Behavioral finance offers a partial counter-argument, attributing
+recurringpricepatternstoinvestorsentimentandfeedbackdynamics(Shiller,2003).TheAdaptiveMarketsHypothesis
+(AMH) reconciles these views by positing that the profitability of technical rules evolves over time and across market
+environments (Lo, 2004). This time-varying perspective implies that indicators such as MACD may retain predictive
+value in specific markets or regimes even when efficiency broadly holds.
+2.2. Empirical Evidence on MACD Performance
+Brock, Lakonishok and LeBaron (1992) provide an early benchmark demonstrating that simple technical trading
+rules can generate returns inconsistent with weak-form efficiency. A broader survey by Park and Irwin (2004)
+finds that technical rules yield economically significant profits in certain markets, particularly foreign exchange and
+futures, though results are sensitive to asset class, time period, and methodology. Evidence specific to MACD reveals
+comparableheterogeneity.Usingacross-countrysampleof1,336companiesacross75countries,Anghel(2015)show
+that informational efficiency varies substantially, with the United States ranking only 59th, suggesting that even large
+and liquid equity markets may not fully impound historical price information. This finding is directly relevant to the
+present study.
+Evidence from individual markets reinforces the conclusion that MACD performance is market-dependent rather
+than universally stable. Chong and Ng (2008) find that MACD-based strategies outperform passive benchmarks in
+the London market, whereas Chong, Ng and Liew (2014) document considerable variation across OECD markets,
+with no consistent outperformance in the United States or Japan. Emerging-market results are similarly mixed: Chen
+(2021)reportspositiveoutcomesfortheChineseequitymarket,whileHejase,Srour,HejaseandYounis(2017)findno
+significantimprovementinLebanon.GunasekarageandPower(2001)provideadditionalevidencethatmoving-average
+rulescanbeprofitableinSouthAsianmarkets.Collectively,thesefindingssuggestthatMACDeffectivenessisshaped
+by market-specific characteristics—including liquidity, investor composition, and regime conditions—rather than by
+a simple developed-versus-emerging distinction.
+Beyond equities, MACD-based strategies have demonstrated adaptability across non-traditional asset classes.
+CohenandQadan(2022)documentsrobustpredictiveperformanceofoptimizedtechnicalindicatorsinhigh-volatility
+cryptocurrencymarkets,andKang(2026)confirmtheeffectivenessofMACD-basedrulesincapturingtrendreversals
+in gold markets, though performance remains sensitive to market structure and implementation design.
+2.3. Limitations of Traditional MACD and Enhancement
+Despite its broad application, the traditional MACD is constrained by two structural weaknesses. First, because
+the indicator is constructed entirely from exponential moving averages of historical closing prices, it reacts with an
+inherentdelayrelativetounderlyingmarketdynamics(Murphy,1999).WangandKim(2018)attributethistostructural
+latency in the smoothing process, which limits the indicator’s responsiveness to rapidly changing conditions. Second,
+the conventional specification ignores trading volume and intraday price structure. Kang (2021) documents that the
+standard (12, 26, 9) parameterization frequently generates false signals in choppy markets, and Chen (2021) finds that
+MACD effectiveness deteriorates during consolidating or trend-reversal periods. These weaknesses help explain the
+heterogeneity in empirical findings documented above.
+Prior research has pursued two main remediation strategies. The first relies on parameter optimization: Kang
+(2021) shows that market-specific parameter selection improves performance in the Nikkei 225 futures market,
+and Agudelo Aguirre et al. (2020) apply machine-learning methods to automate this process. However, market-
+specific calibration carries a well-recognized risk of in-sample overfitting and data snooping (Anghel, 2015), and
+optimized parameters tend to have limited transferability across regimes. The second strategy augments MACD with
+supplementarymarketinformation.WangandKim(2018)proposeavolatility-adjustedMACD,andChio(2022)show
+First Author et al.:Preprint submitted to ElsevierPage 2 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+thatcombiningMACDwithvolume-andvolatility-derivedsignalsimproveswinrateandrisk-adjustedperformancein
+U.S. equities. Classical technical analysis has long recognized trading volume as a key confirmation variable for trend
+validity (Edwards et al., 2018), a view supported by empirical evidence on the price-volume relationship in equity
+markets(Sanvicente,2015).Nevertheless,theseaugmentationapproachestypicallycombineseparateindicatorsrather
+thanintegratingadditionalinformationintotheindicator’scoreconstruction,resultinginfragmentedratherthanunified
+frameworks.
+The present study addresses these limitations by embedding volume, intraday volatility, and candlestick price
+structure directly into the MACD price input, and by introducing a sensitivity parameter𝜆to govern entry timing.
+The structural approach, volume-price adjusted MACD (VP-MACD), improve signal robustness and practical trans-
+ferability without relying primarily on market-specific parameter optimization.
+3. Methodology
+This section outlines the methodological framework. We first introduce the MACD indicator and its underlying
+components, followed by the specification of trading rules based on signal line crossovers. We then examine the
+limitations of the traditional MACD, including signal lag and susceptibility to false signals. Motivated by these
+limitations, we propose a volume-price-adjusted MACD (VP-MACD) model that integrates volume, price volatility,
+andstructuralpriceinformationintotheconventionalframework.Finally,thebacktestingdesignandevaluationmetrics
+are presented to assess the effectiveness of the proposed approach.
+3.1. MACD Technical Indicator Definition
+The Moving Average (MA) is one of the most fundamental tools in technical analysis. The most basic variation
+is the Simple Moving Average (SMA), which is calculated by taking the arithmetic mean of an asset’s closing prices
+over a specific number of periods. It is expressed as:
+SMA𝑡 = 1𝑛
+𝑛−1∑
+𝑖=0
+𝑃𝑡−𝑖 (1)
+where𝑃𝑡−𝑖denotestheclosingpriceattime𝑡−𝑖,and𝑛representsthelookbackperiod,definedasthenumberoftrading
+days in this study.
+Moving averages are essentially trend-following devices designed to identify the beginning or reversal of a
+market trend by filtering out short-term price noise (Murphy, 1999). In practice, investors frequently employ different
+benchmarks to gauge market sentiment: short-term trends are often captured by the 5-day MA (MA5), while medium
+and long-term sentiments are represented by the 20-day (MA20) and 60-day (MA60) averages, respectively. An
+upward-slopingMA,withpriceactionsustainedabovetheline,typicallysignifiesadominantbuyer’smarket.However,
+the SMA’s reliance on equal weighting for all data points introduces a significant drawback: it reacts slowly to sudden
+market shifts, a phenomenon commonly referred to as lag. This lag can result in delayed signals, which may be
+particularly problematic in volatile markets.
+To partially mitigate this, the Exponential Moving Average (EMA) assigns greater weight to more recent price
+observations. This weighting scheme improves responsiveness to recent market movements while preserving the
+smoothingfunctionofamovingaverage.Therefore,theEMAprovidesausefulfoundationforconstructingmomentum
+indicatorsthatcomparepricedynamicsacrossdifferenttimescales,suchastheMACD.TheEMAisdefinedrecursively
+as
+EMA𝑡 =𝛼𝑃 𝑡 + (1 −𝛼) EMA 𝑡−1 (2)
+where𝛼is the smoothing factor, typically defined as𝛼= 2∕(𝑛+ 1)and n is the lookback period of the exponential
+moving average, defined as the number of trading days in this study.
+AlthoughEMAimprovestheresponsivenessoftraditionalmovingaverages,movingaveragesthemselvesprimarily
+describethedirectionofpricetrendsanddonotinherentlymeasuretrendstrength,momentumacceleration,orpotential
+exhaustion. Building on the EMA framework, the Moving Average Convergence Divergence (MACD) was originally
+developed by Gerald Appel in 1979 as a trend-following momentum indicator (Appel, 1979). Since then, MACD
+has become a cornerstone of technical analysis. The indicator is constructed from the interaction between short-term
+First Author et al.:Preprint submitted to ElsevierPage 3 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+and long-term exponential moving averages to capture price dynamics across different time scales. The calculation
+of MACD involves three adjustable time-period parameters, typically denoted as(𝑛𝑓𝑎𝑠𝑡,𝑛𝑠𝑙𝑜𝑤,𝑛𝑠𝑖𝑔𝑛𝑎𝑙). The standard
+configuration, commonly presented in technical analysis literature, is the (12, 26, 9) setting (Murphy, 1999). This
+configuration uses a 12-day EMA for short-term momentum, a 26-day EMA for longer-term trend tracking, and a
+9-day EMA of the MACD line itself as a smoothing signal. Since MACD relies solely on price time series, it can be
+applied across a wide range of asset classes, including equities, commodities, options, and cryptocurrencies, as well
+as across different time frequencies such as daily and intraday intervals.
+The MACD is composed of three main components.
+•The MACD line: defined as the difference between short-term and long-term EMAs, oscillates around zero.
+Its magnitude reflects the degree of separation between the two trends: values near zero suggest weakening
+momentum, whereas larger deviations from zero indicate stronger momentum
+MACD𝑡 = EMA 12(𝑃𝑡) − EMA26(𝑃𝑡)(3)
+•thesignalline:definedastheexponentialmovingaverageoftheMACDline,typicallycomputedusinga9-period
+EMA
+Signal𝑡 = EMA 9(MACD𝑡)(4)
+•Histogram: defined as the difference between the MACD line and the signal line, providing a measure of
+momentumstrengthanddirection.Whenthehistogramisabovethezerolinebutmovestowardit,thisindicates
+weakening bullish momentum and a potential trend reversal may occur
+Histogram𝑡 = MACD𝑡 − Signal𝑡 (5)
+3.2. MACD Trading Rules
+Based on the MACD indicator defined in Section 3.1, this section develops the corresponding trading rules. The
+rulesareconstructedfromtheinteractionbetweentheMACDlineandthesignalline,aswellastheirrelationshipwith
+the zero line and price movements.
+MACD signal line crossover strategy
+A common trading rule is based on the crossover between the MACD line and the signal line. A buy signal is
+generatedwhentheMACDlinecrossesabovethesignalline,indicatingincreasingupwardmomentum.Conversely,a
+sellsignalistriggeredwhentheMACDlinecrossesbelowthesignalline,suggestingweakeningmomentum.Trading
+signals are defined as:
+Signal=
+{
+Buy,ifMACD 𝑡−1 ≤Signal 𝑡−1 andMACD𝑡>Signal 𝑡
+Sell,ifMACD 𝑡−1 ≥Signal 𝑡−1 andMACD𝑡<Signal 𝑡
+(6)
+MACD zero-line crossover strategy
+Another approach considers the position of the MACD relative to the zero line. A buy signal occurs when the
+MACD crosses above zero, indicating that short-term momentum exceeds long-term momentum. A sell signal occurs
+when the MACD crosses below zero. Trading signals are defined as:
+Signal=
+{
+Buy,ifMACD 𝑡−1 ≤0andMACD 𝑡>0
+Sell,ifMACD 𝑡−1 ≥0andMACD 𝑡<0
+(7)
+MACD divergence
+MACD divergence refers to a mismatch between the direction of price movement and the direction of the MACD
+line, as defined in Eq. (3). This mismatch is commonly interpreted as a warning that the current price trend may be
+losing momentum and that a potential reversal may occur. A bullish divergence occurs when prices form lower lows
+First Author et al.:Preprint submitted to ElsevierPage 4 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+while the MACD line forms higher lows, suggesting that downward momentum is weakening and that a potential buy
+signal may emerge. Conversely, a bearish divergence occurs when prices form higher highs while the MACD line
+forms lower highs, indicating that upward momentum may be weakening and that a potential sell signal may emerge.
+In this study, we focus on the signal-line crossover strategy as the foundational trading mechanism. Given
+its widespread adoption in technical analysis, this approach provides a standardized benchmark for evaluating the
+empiricalperformanceoftheproposedVP-MACDmodel.Tomaintaintheinternalvalidityofthecomparativeanalysis,
+other trading rules, including zero-line crossovers and MACD divergence, are excluded from the initial scope. By
+isolating this specific rule, we can more effectively identify the behavioral characteristics of the indicators before
+addressing their inherent structural limitations in subsequent sections.
+3.3. Limitations of the Traditional MACD
+As discussed in Section 2.3, prior studies have identified several limitations of the traditional MACD framework,
+including signal lag, sensitivity to noisy price movements, and the exclusion of supplementary market information
+such as volume and intraday price structure. From a methodological perspective, these limitations directly motivate
+the design of the proposed VP-MACD model. Because both the MACD line and the signal line are derived from
+smoothed historical price series, the indicator may react to price movements with delay, causing trading signals to
+appear only after a trend has already begun and thereby reducing entry-timing accuracy. In addition, the traditional
+MACD is constructed solely from price-based moving averages and does not explicitly incorporate trading volume,
+even though volume provides useful information about the strength of market participation and can help distinguish
+stronger price movements from weaker or noisier fluctuations. Furthermore, the traditional MACD primarily relies
+on closing prices and does not capture intraday price structure, such as the relationship between open, high, low, and
+close prices, which may contain information about intraday momentum, price range, and market pressure that is not
+reflected in closing prices alone.
+These limitations motivate the development of the proposed VP-MACD model, which embeds volume, volatility,
+andintradaypricestructureintotheMACDpriceinput.Inaddition,the𝜆-adjustedentryruleisintroducedtomitigate
+signal lag and improve entry timing.
+3.4. Volume-price-adjutsed MACD
+Building on these limitations, this study proposes a volume-price-adjusted MACD (VP-MACD), which incorpo-
+rates volume, price volatility, and structural price information into the conventional MACD framework. Specifically,
+we define an adjusted price𝑃∗𝑡 as a volume-weighted adjusted price that integrates both volatility and intraday price
+movement:
+𝑃 ∗𝑡 =
+∑𝑡−1
+𝑖=𝑡−𝑁𝑃𝑖 ⋅Volume𝑖 ⋅𝜎𝑖 ⋅𝑟𝑖
+∑𝑡−1
+𝑖=𝑡−𝑁 Volume𝑖
+(8)
+where𝑡denotesthecurrenttradingday,𝑖indexeshistoricalobservationswithinthelookbackwindow,and𝑁represents
+the number of past trading days included in the rolling calculation. In this study,𝑃𝑖 denotes the closing price on day
+𝑖,Volume 𝑖 denotes the trading volume on day𝑖,𝜎𝑖 captures the relative volatility component, and𝑟𝑖 measures the
+intraday price structure.
+The volume term serves as a primary weighting mechanism, while the volatility component𝜎𝑖 captures the
+magnitude of price variation within each period. In contrast, the relative price measure𝑟𝑖 provides additional
+information on the directional strength of price movement.
+The volatility term is defined as:
+𝜎𝑖 =
+STD
+(
+𝑃 High𝑖 −𝑃 Low𝑖 )
+𝑃 Close𝑖 (9)
+where𝑃 High𝑖 ,𝑃 Low𝑖 ,and𝑃 Close𝑖 denotethehigh,low,andclosingpricesonday𝑖,respectively.Thenumeratormeasures
+the variation in the daily high-low price range, while dividing by𝑃Close𝑖 normalizes the volatility measure and makes
+it scale-adjusted across different price levels.
+First Author et al.:Preprint submitted to ElsevierPage 5 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+and the relative price measure is defined as:
+𝑟𝑖 =
+|||𝑃 Close𝑖 −𝑃 Open𝑖 |||
+𝑃 High𝑖 −𝑃 Low𝑖 (10)
+where𝑃 Open𝑖 denotes the opening price on day𝑖.
+The relative price measure𝑟𝑖 is designed to capture the directional strength of intraday price movement by
+normalizing the difference between closing and opening prices relative to the total price range. While volatility𝜎𝑖
+reflects the magnitude of price fluctuations, it does not distinguish between different candlestick structures that may
+carry distinct market implications.
+AsillustratedinFig.1,twopricemovementsmayexhibitidenticalvolatilitybutrepresentfundamentallydifferent
+market conditions. In the left candlestick, the large body indicates a strong directional move from open to close,
+suggesting sustained buying pressure. In contrast, the right candlestick, despite having the same high-low range,
+exhibits a smaller body with longer wicks, indicating greater intraday uncertainty and weaker directional conviction.
+By incorporating𝑟𝑖 into the adjusted price, the proposed method differentiates between strong trends and noisy
+fluctuations, leading to more informative signal generation. This allows the model to jointly account for both the
+magnitude of price variation (captured by𝜎𝑖) and the directional intensity of price movement (captured by𝑟𝑖).
+Using the adjusted price𝑃 ∗𝑡 , the VP-MACD indicator is constructed in a manner analogous to the traditional
+MACD:
+VP-MACD𝑡 = EMA 12(𝑃 ∗𝑡 ) − EMA26(𝑃 ∗𝑡 )(11)
+and the signal line is defined as:
+Signal𝑡 = EMA 9(VP-MACD𝑡)(12)
+Tofurtheraddressthelaggingissueinsignalgeneration,weintroduceasensitivityparameter𝜆tomodifytheentry
+rule. Instead of strictly relying on the standard crossover condition, the buy signal is adjusted to allow earlier market
+participation. In particular, the buy signal is triggered when the VP-MACD line exceeds the signal line scaled by a
+factor𝜆, where𝜆∈ (0.8,1).
+The interval(0.8,1)is predefined as a practical calibration range rather than derived from a theoretical restriction.
+Since𝜆<1lowers the effective signal-line threshold, it allows the strategy to enter the market before a conventional
+crossover occurs. At the same time, restricting𝜆to be greater than 0.8 prevents the entry condition from being
+excessively relaxed, thereby reducing the risk of premature signals caused by market noise. The resulting𝜆-adjusted
+trading rule is defined as:
+Signal𝜆𝑡 =
+{
+Buy,ifVP-MACD 𝑡−1 ≤𝜆Signal 𝑡−1 andVP-MACD𝑡>𝜆Signal 𝑡,
+Sell,ifVP-MACD 𝑡−1 ≥Signal 𝑡−1 andVP-MACD𝑡<Signal 𝑡.
+(13)
+Thisadjustmentrelaxesonlytheentrycondition,enablingearlierdetectionofupwardmomentumwhilemaintain-
+ing consistency with the traditional exit strategy. The sell signal remains unchanged to avoid overly early exits and to
+preserve comparability with the baseline MACD crossover rule.
+By incorporating volume, volatility, and structural price information, VP-MACD provides a more informative
+representation of market dynamics. Combined with the𝜆-adjusted trading rule, the proposed method is expected to
+improve signal timing and reduce missed opportunities caused by delayed responses.
+3.5. Backtesting Framework and Evaluation Metrics
+This section outlines the backtesting framework and evaluation methodology used to assess the performance of
+theproposedVP-MACDstrategyincomparisonwithbenchmarkstrategies.Specifically,wedescribethedatasources,
+trading rules, portfolio simulation setup, and evaluation metrics. For consistency throughout the empirical analysis,
+this study evaluates three strategies: Strategy A, the traditional MACD crossover strategy; Strategy B, the MACD+𝜆
+strategy, which applies a𝜆-adjusted entry rule to the traditional MACD signal; and Strategy C, the proposed VP-
+MACD strategy, which applies its own separately optimized𝜆-adjusted entry rule. Multiple performance metrics are
+then employed to compare these strategies across different market conditions.
+First Author et al.:Preprint submitted to ElsevierPage 6 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+3.5.1. Data Description
+This study uses daily market data from three major U.S. equity indices: the S&P 500 (SPY), the NASDAQ 100
+(QQQ), and the Dow Jones Industrial Average (DIA). These indices represent different segments of the U.S. equity
+market, ranging from diversified large-cap stocks, growth-oriented technology firms, and blue-chip companies.
+Structurally, the S&P 500 and NASDAQ 100 employ a market-capitalization-weighted methodology, whereas the
+Dow Jones Industrial Average is price-weighted, resulting in differences in index construction and price dynamics.
+While the NASDAQ 100 is characterized by its high concentration in the technology sector, the S&P 500 provides
+broader diversification across its 11 sectors. All three indices exhibit high liquidity with substantial trading volume,
+whichensuresreliablepricingandreducesmarketnoise,leadingtomorestableandrealisticbacktestingresults.Despite
+someoverlapinconstituents,thedivergentsectoralcompositionsandvolatilitycharacteristicsoftheseindicesfacilitate
+a comprehensive evaluation of the proposed strategy under varying market conditions.
+The data are obtained from Yahoo Finance and include five raw market features: Open, High, Low, Close, and
+trading volume. The sample period spans from 2018 to February 2026. Because the data are reported at the daily
+trading frequency, weekends and non-trading days are excluded from the sample. To mitigate overfitting, the dataset
+is divided into a training period from 2018 to 2022 and a testing period from 2023 to February 2026. The training
+sample contains 1,259 trading-day observations, while the testing sample contains 791 trading-day observations for
+eachinstrument.Modelparametersarecalibratedonthetrainingsetandevaluatedonthetestingset.Thissplitensures
+that the evaluation reflects out-of-sample performance.
+3.5.2. Backtesting Setup
+Thebacktestingsimulationisinitializedwithastartingcapitalof$100,000.Tomaintainsimplicityinthebaseline
+evaluation, no leverage is applied, and positions are fully invested upon signal execution with a minimum trading unit
+of one share. We adopt a long-only trading strategy: a position is opened when a buy signal is generated and closed
+whenasellsignaloccurs.Afterexitingaposition,thestrategywaitsforthenextvalidbuysignalbeforere-enteringthe
+market. Since the MACD indicator is computed based on daily closing prices, trades cannot be executed at the signal
+generationtime.Toavoidlook-aheadbias,alltradesareexecutedattheopeningpriceofthenexttradingdayfollowing
+a signal. This ensures that the simulation reflects a realistic execution environment where signals are processed after
+market close. Transaction costs are incorporated using a one-way cost assumption of 4 bps per trade, consisting of 3
+bps in trading cost and 1 bp in slippage. The cost is applied at both entry and exit, resulting in a total round-trip cost
+of 8 bps per completed trade.
+To evaluate the impact of the parameter𝜆, we conduct a grid search over the range𝜆∈ [0.8,1.0]at an increment
+of0.02.Theoptimal𝜆isdeterminedseparatelyforeachstrategy(MACD+𝜆andVP-MACD)andforeachindexusing
+the training dataset. The selected strategy-specific and index-specific𝜆values are then fixed and applied to the testing
+dataset, allowing for different optimal parameter values across markets and different strategies.
+3.5.3. Evaluation Metrics
+To comprehensively evaluate the performance of the proposed VP-MACD strategy relative to the benchmark
+models,asetofperformancemetricsisemployedtoassessprofitability,riskexposure,tradingefficiency,andstatistical
+significance from multiple perspectives. These metrics are selected to provide both economic interpretation and
+practical trading insights.
+First, trading activity is measured by the total number of trades, defined as:
+Total Trades=𝑁 (14)
+where each completed buy–sell pair is counted as one trade. This metric reflects the frequency of trading signals
+and provides insight into the strategy’s level of market participation. A higher number of trades may indicate more
+opportunities but can also imply increased exposure to noise and transaction costs (if considered in practice).
+Second, the win ratio evaluates the consistency of the strategy in generating profitable trades:
+Win Ratio= 𝑁win
+𝑁 (15)
+where𝑁 win denotes the number of profitable trades and𝑁is the total number of trades. A higher win ratio indicates
+that the strategy produces more consistent trading outcomes, although it does not account for the magnitude of gains
+and losses.
+First Author et al.:Preprint submitted to ElsevierPage 7 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Third, the profit and loss (PnL) ratio captures the relationship between average gains and average losses:
+PnL Ratio= Gains∕𝑁win
+Losses∕𝑁Loss
+(16)
+where𝑁 Loss represents the number of losing trades. This metric evaluates the risk-reward profile of the strategy,
+indicatingwhethergainsfromprofitabletradesaresufficienttocompensateforlosses.Inparticular,aPnLratiogreater
+than 1 implies that the average gain exceeds the average loss, meaning that profits are sufficient to cover losses on a
+per-trade basis. Even with a moderate or low win ratio, a strategy can remain profitable if the PnL ratio is sufficiently
+high. Importantly, a strategy with a win ratio below 50% can still achieve positive overall profitability, as long as the
+magnitude of gains from winning trades significantly exceeds the losses from losing trades.
+Fourth,theexpectancymetricisusedtomeasuretheexpectedprofitpertradebycombiningboththewinratioand
+the PnL ratio:
+Expectancy=Win Ratio× 𝐺− (1 −Win Ratio) × 𝐿(17)
+where𝐺and 𝐿denoteaveragegainandaveragelosspertrade,respectively.Thismetricreflectstheaveragereturnper
+trade and provides a direct measure of the strategy’s profitability. A positive expectancy indicates that the strategy is
+profitable on average, while a negative value suggests that losses outweigh gains over time. Importantly, expectancy
+integrates the frequency of winning trades and the magnitude of gains and losses, offering a more comprehensive
+assessment than win ratio or PnL ratio alone.
+In addition, the total profit and loss (PnL) is calculated as:
+Total PnL=𝑉 𝑇 −𝑉 0 (18)
+where𝑉 𝑇 is the final portfolio value and𝑉0 is the initial capital. This metric captures the absolute profitability of the
+strategy over the backtesting period and reflects its overall economic value.
+To evaluate risk-adjusted performance, the Sharpe ratio is employed:
+Sharpe Ratio= 𝔼[𝑅𝑡]𝜎(𝑅𝑡) ×√252(19)
+where𝑅 𝑡 denotes daily returns and𝜎(𝑅𝑡)is their standard deviation. The Sharpe ratio evaluates how efficiently the
+strategy generates returns relative to the level of risk undertaken, allowing for comparison across strategies with
+different volatility profiles.
+Furthermore, the maximum drawdown (MDD) is used to quantify downside risk:
+MDD = max
+𝑡
+( Peak𝑡 − Value𝑡
+Peak𝑡
+)
+(20)
+wherePeak 𝑡 = max 𝑠≤𝑡 Value𝑠 denotes the maximum portfolio value observed up to time𝑡. This metric measures
+the largest loss from peak to a subsequent trough in portfolio value, reflecting the worst-case loss scenario faced by
+investors. It is particularly important for assessing the robustness and risk tolerance of the strategy in adverse market
+conditions.
+Finally, to assess whether the performance improvement of the proposed strategy is statistically significant, a
+one-sided𝑡-test is conducted on the mean returns across different strategy pairs, including comparisons between the
+traditionalMACD,theMACD+𝜆,andtheproposedVP-MACDmodel.Thisstepwisecomparisonenablesustoisolate
+the incremental contribution of the𝜆-adjustment and the VP enhancement. The hypotheses are defined as:
+𝐻0 ∶𝜇 new ≤𝜇 old 𝐻𝐴 ∶𝜇 new>𝜇 old (21)
+Specifically, three pairwise comparisons are performed: (i) traditional MACD vs. MACD+𝜆, (ii) MACD+𝜆vs.
+VP-MACD, and (iii) traditional MACD vs. VP-MACD. A one-sided test is adopted since the objective is to verify
+performance enhancement rather than merely detect differences. Rejection of the null hypothesis indicates that the
+proposed method delivers statistically superior mean return performance.
+First Author et al.:Preprint submitted to ElsevierPage 8 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Given that financial return differences may exhibit heteroskedasticity and serial dependence, HAC t-test with
+Newey-West adjusted standard errors are further employed. In addition, a blocked circular bootstrap is conducted
+as a non-parametric robustness check.
+Collectively, these metrics jointly provide a comprehensive evaluation framework that captures trading effective-
+ness, profitability, risk exposure, and statistical robustness, enabling a thorough comparison between the proposed
+model and benchmark strategies.
+4. Results
+4.1. Trading Characteristics
+To compare the three strategies, the sensitivity parameter𝜆is optimized separately for the MACD+𝜆and VP-
+MACD strategies for each index using the training sample. A grid search is conducted over the predefined range
+𝜆∈ [0.8,1.0]with an increment of 0.02, yielding eleven candidate values for each strategy-index combination. The
+optimal𝜆is selected through a multi-criteria evaluation of six trading performance metrics: win ratio, total profit
+and loss (PnL), PnL ratio, Sharpe ratio, maximum drawdown, and expected value. Rather than maximizing a single
+metric, the selection balances return generation, risk-adjusted performance, downside risk, and per-trade profitability.
+Specifically,preferenceisgivento𝜆valuesthatimproveSharperatio,PnLratio,andexpectedvaluewithoutmaterially
+increasing maximum drawdown or relying on unstable changes in total PnL. The full metric profiles across𝜆values
+for the MACD+𝜆and VP-MACD strategies are presented in Figures 2–4 and Figures. 5–7, respectively.
+For the MACD+𝜆strategy, the performance metrics exhibit notably different patterns as𝜆varies, ultimately
+leading to distinct optimal𝜆selections that reflect each index’s underlying market characteristics. For SPY, while
+a higher𝜆generally yields greater absolute returns along with higher PnL ratio and expected value, these gains are
+accompaniedbyincreasedvolatilityanddrawdown.GiventhattheSharperatioreachesafavorablebalancearound𝜆=
+0.90 without materially worsening downside risk, this value is selected as optimal. For QQQ, performance metrics
+exhibit greater instability across the candidate𝜆values, reflecting the index’s comparatively higher volatility and
+sensitivitytoparameterchoice.AlthoughtheSharperatiopeaksnear𝜆= 0.84,metricssuchasexpectedvalueandPnL
+ratio do not improve consistently beyond this point, suggesting that a lower𝜆enhances responsiveness to short-term
+price movements without overfitting to noise. Accordingly,𝜆= 0.84is selected. For DIA, the metric profiles display
+a clearer and more monotonic improvement as𝜆increases. The PnL ratio and expected value rise steadily, the Sharpe
+ratioimprovesmarkedlynear𝜆= 0.92,andmaximumdrawdownremainsrelativelycontainedthroughout.Thispattern
+indicates that a higher𝜆strengthens signal quality without disproportionately elevating risk, leading to the selection
+of𝜆= 0.92
+FortheVP-MACDstrategy,adifferentpatternemergesacrossthethreeindicescomparedtotheMACD+𝜆MACD.
+The incorporation of volume, volatility, and price structure information shifts the optimal𝜆values, reflecting the
+changed informational basis of the indicator. For SPY and DIA, the optimal𝜆values are slightly lower at 0.88 and
+0.86, respectively, suggesting that the additional market information allows the indicator to accommodate stronger
+sensitivity adjustment without introducing excessive noise, thereby generating more responsive signals. In contrast,
+for QQQ, the optimal𝜆increases substantially to 0.98, indicating that in a highly volatile market environment, a
+lower𝜆risks amplifying noise and destabilizing signals. A higher𝜆corresponding to a more conservative crossover
+conditionandsmoothersignalgeneration,isthereforepreferredtopreventthestrategyfromoverreactingtoshort-term
+price fluctuations.
+Overall, these results suggest that the optimal𝜆is jointly determined by market volatility and the informational
+structure of the indicator. In relatively stable markets, the incorporation of additional information such as volume,
+volatility, and price structure allows for stronger sensitivity adjustment, whereas more volatile markets require a more
+conservative, higher𝜆setting to maintain signal robustness. Table 1 summarizes the optimal𝜆selections for both the
+MACD+𝜆and VP-MACD strategies across all three indices.
+Table 1: Optimal𝜆selections for the MACD+𝜆and VP-MACD strategies across indices.
+Index MACD+𝜆VP-MACD Primary Selection Criterion
+SPY 0.90 0.88 Sharpe ratio
+QQQ 0.84 0.98 Sharpe ratio
+DIA 0.92 0.86 Sharpe ratio + Expected value
+First Author et al.:Preprint submitted to ElsevierPage 9 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+4.2. Performance Evaluation
+ThissectionevaluatestheperformanceofthethreetradingstrategiesusingthetestingdatafromJanuary1,2023to
+February 28, 2026. The training data are used only for parameter calibration, including the selection of the sensitivity
+parameter𝜆, whereas the testing data are used for performance evaluation.
+As defined in the backtesting framework in Section 3.5, the three strategies are Strategy A, the baseline MACD
+crossover strategy; Strategy B, the MACD+𝜆strategy, which applies an optimized𝜆-adjusted entry rule to the
+traditionalMACDsignal;andStrategyC,theproposedVP-MACDstrategy,whichappliesitsownseparatelyoptimized
+𝜆-adjustedentryrule.ForbothStrategyBandStrategyC,theoptimal𝜆valuesarecalibratedseparatelyonthetraining
+data for each index before being applied to the testing period.
+4.2.1. Effect of𝜆: Strategy B vs. Strategy A
+Acrossallthreeindices,StrategyBimprovesthewinratiorelativetoStrategyA,indicatingthattheintroductionof
+𝜆enhances signal quality by filtering out weaker and noisier trading signals. This suggests that𝜆acts as a smoothing
+or filtering mechanism that prioritizes stronger trends.
+For SPY and QQQ, Strategy B also improves risk-adjusted performance, as reflected in higher Sharpe ratios
+and PnL ratios. This indicates that removing low-quality signals leads to more consistent returns. However, this
+improvement is not uniform across all markets. For DIA, although the win ratio increases, the total PnL decreases
+and becomes negative. This implies that some profitable trades are filtered out along with noisy signals. In relatively
+less trending or slower-moving markets like DIA, aggressive filtering may eliminate not only false signals but also
+smaller yet meaningful opportunities.
+Taken together,𝜆improves trade quality but introduces a trade-off by reducing trading frequency and potentially
+missing profitable signals.
+4.2.2. Impact of Additional Information: Strategy C vs. Strategy B
+Across all three indices, Strategy C improves key risk-control and trade-quality metrics relative to Strategy B. In
+particular, the expected value increases for all three indices, while the maximum drawdown is reduced in each case.
+The improvement in expected value is especially notable: it increases by more than 200% for SPY, by approximately
+57% for QQQ, and turns from negative to positive for DIA.
+For QQQ, Strategy C further improves both profitability and risk-adjusted performance. The higher Sharpe ratio,
+improved expected value, and reduced maximum drawdown suggest that incorporating volume, volatility, and price-
+structure information helps confirm trend strength and filter out false breakouts. In a highly volatile market such as
+QQQ, this additional information appears to enhance signal reliability and improve overall performance.
+ForSPY,StrategyCimprovessometrade-qualitymetrics,includingthePnLratioandexpectedvalue,butitstotal
+PnL does not exceed that of Strategy B. The number of trades decreases sharply from 36 to 6. Although the PnL ratio
+is substantially higher, the reduced trading frequency limits total profitability. This may be explained by the highly
+liquid and relatively stable nature of SPY, where price information already captures much of the market trend. In
+such an environment, adding additional volume, volatility, and price-structure information may remove valid trading
+opportunities, so the gains in trade quality do not fully translate into higher total profitability.
+ForDIA,StrategyCsubstantiallyoutperformsStrategyB.ItnotonlyreversesthenegativetotalPnLobservedunder
+StrategyB,butalsoimprovesmostotherperformancemetrics.Thissuggeststhatincorporatingvolume,volatility,and
+price-structure information helps recover useful signals that are not captured by the𝜆adjustment alone. In markets
+withweakerorlesspersistenttrends,additionalcontextualinformationbecomesimportantfordistinguishingbetween
+noise and genuine trading opportunities.
+In this comparison, the benefit of Strategy C is strongest for QQQ and DIA, while the SPY result is more mixed
+because the number of VP-MACD trades is very small. These results suggest that VP-MACD improves signal quality
+andriskcontrol,butitseffectontotalprofitabilitydependsonmarketconditions,particularlyvolatility,trendstrength,
+and trading frequency.
+4.2.3. Overall Comparison and Trade-off
+Compared to the baseline Strategy A, Strategy C improves all key performance metrics, including win ratio,
+total PnL, PnL ratio, Sharpe ratio, maximum drawdown, and expected value. From an economic perspective, these
+improvements are meaningful because they reflect stronger profitability, better risk control, and improved trade-level
+First Author et al.:Preprint submitted to ElsevierPage 10 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Table 2
+Comparison of performance metrics across trading strategies for SPY.
+Strategy Trades Win Rate Total PnL PnL Ratio Sharpe Max DD Expectancy
+Baseline MACD 40 50.00% $13,612.34 1.39 0.47−13.78% $19.39
+MACD (𝜆= 0.90) 36 55.56% $52,688.94 2.98 1.35−8.17% $121.04
+VP-MACD (𝜆= 0.88) 6 50.00% $27,543.78 8.61 0.96−6.33% $365.72
+Table 3
+Comparison of performance metrics across trading strategies for QQQ.
+Strategy Trades Win Rate Total PnL PnL Ratio Sharpe Max DD Expectancy
+Baseline MACD 35 45.71% $16,823.12 1.56 0.45−22.84% $17.14
+MACD (𝜆= 0.84) 31 61.29% $63,321.06 1.89 1.13−11.94% $76.83
+VP-MACD (𝜆= 0.98) 21 80.95% $88,324.48 1.72 1.51−7.41% $120.26
+Table 4
+Comparison of performance metrics across trading strategies for DIA.
+Strategy Trades Win Rate Total PnL PnL Ratio Sharpe Max DD Expectancy
+Baseline MACD 40 40.00% $1,236.96 1.55 0.09−13.95% $2.09
+MACD (𝜆= 0.92) 34 50.00%−$6,862.00 0.75−0.20−14.19%−$12.55
+VP-MACD (𝜆= 0.86) 13 69.23% $29,592.17 3.72 1.08−6.20% $226.87
+performance.Thisdemonstratesthatintegratingthe𝜆adjustmentwithvolume,volatility,andprice-relatedinformation
+enhances both profitability and risk-adjusted performance relative to the traditional MACD strategy.
+Both Strategy B and Strategy C result in fewer trades compared to Strategy A, reflecting the filtering effect
+introducedbythe𝜆adjustmentandtheadditionalinformationincorporatedinVP-MACD.Whilethisimprovessignal
+quality and reduces false positives, it also introduces the risk of missing profitable opportunities. From a market
+perspective, this highlights a fundamental trade-off between signal precision and market responsiveness. In more
+volatilemarkets,strongerfilteringappearsmoreeffectivebecauseadditionalinformationhelpsdistinguishmeaningful
+price movements from short-term noise. In relatively stable markets, excessive filtering may remove valid trading
+opportunities and reduce trading frequency, thereby limiting the overall benefit of the enhanced strategy.
+Collectively, Strategy B improves signal quality by adjusting the responsiveness of MACD through𝜆, while
+Strategy C further extends the framework by incorporating additional market information. These findings suggest
+that the proposed VP-MACD model is most effective when the added information improves signal selection without
+excessively reducing the strategy’s ability to respond to valid trading opportunities.
+4.3. Statistical Significance of Performance Improvements
+The performance results in Section 4.2 suggest that the proposed VP-MACD strategy provides economically
+meaningfulimprovementsinprofitability,riskcontrol,andtrade-levelperformance.Tofurtherexaminewhetherthese
+improvements are statistically significant, we conduct three complementary tests on the differences in daily returns
+between strategies over the testing period from January 1, 2023 to February 28, 2026. Consistent with the backtesting
+design, Strategy B and Strategy C each use their own optimized𝜆values, calibrated separately on the training data
+before being applied to the testing period.
+First,weuseone-sided𝑡-teststoexaminewhetherthemeanreturndifferencebetweentwostrategiesissignificantly
+greaterthanzero.Second,becausefinancialreturnseriesmayexhibitheteroskedasticityandautocorrelation,weapply
+Newey–West adjusted𝑡-tests as a robustness check. Third, we conduct circular block bootstrap tests to provide a
+non-parametric validation of the results without relying heavily on normality assumptions. Specifically, the bootstrap
+procedure uses 1,000 resamples with a block length of five consecutive daily returns.
+Following the pairwise comparison framework defined in Section 3.5.3, this section evaluates the same three
+pairwise comparisons: Pair 1 compares Strategy B with Strategy A; Pair 2 compares Strategy C with Strategy A;
+First Author et al.:Preprint submitted to ElsevierPage 11 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+and Pair 3 compares Strategy C with Strategy B. The hypotheses are defined as in Eq. (21), where𝜇represents the
+mean daily return of each strategy. A positive𝑡-statistic value indicates that the first strategy in each pair outperforms
+the corresponding benchmark strategy.
+Table 5
+𝑡-test results for strategy performance comparison.
+Test SPY (𝑡) SPY (𝑝) QQQ (𝑡) QQQ (𝑝) DIA (𝑡) DIA (𝑝)
+Pair 1: MACD vs. MACD+𝜆1.7171 0.0432 ∗ 1.6653 0.0481 ∗ −0.6313 0.07360
+Pair 2: MACD vs. VP-MACD 0.4971 0.3096 1.6586 0.0488 ∗ 1.2804 0.1004
+Pair 3: MACD+𝜆vs. VP-MACD−0.8857 0.8120 0.3107 0.3781 1.7065 0.0442 ∗
+Note. ∗ denotes statistical significance at the 5% level (𝑝<0.05).
+Table 6
+Newey–West adjusted𝑡-test results for strategy performance comparison.
+Test SPY (𝑡) SPY (𝑝) QQQ (𝑡) QQQ (𝑝) DIA (𝑡) DIA (𝑝)
+Pair 1: MACD vs. MACD+𝜆1.8983 0.0288 ∗ 1.6931 0.0452 ∗ −0.6593 0.7452
+Pair 2: MACD vs. VP-MACD 0.5307 0.2978 1.7229 0.0425 ∗ 1.2964 0.0974
+Pair 3: MACD+𝜆vs. VP-MACD−0.9922 0.8394 0.3487 0.3637 1.7894 0.0368 ∗
+Note. ∗ denotes statistical significance at the 5% level (𝑝<0.05).
+Thestandardone-sided𝑡-testresultsarereportedinTable5.ForSPY,Pair1isstatisticallysignificant(𝑝= 0.0432),
+indicating that Strategy B, the MACD+𝜆strategy, improves performance relative to Strategy A, the baseline MACD
+strategy. For QQQ, both Pair 1 (𝑝= 0.0481) and Pair 2 (𝑝= 0.0488) are significant, suggesting that both the𝜆
+adjustmentandtheproposedVP-MACDframeworkimproveperformancerelativetothebaselineMACDstrategy.For
+DIA, Pair 3 is significant (𝑝= 0.0442), indicating that Strategy C, the VP-MACD strategy, significantly outperforms
+Strategy B, the MACD+𝜆strategy.
+Table 6 reports the Newey–West adjusted𝑡-test results. The significance pattern remains largely consistent with
+thestandard𝑡-tests.Pair1remainssignificantforSPY(𝑝= 0.0288)andQQQ(𝑝= 0.0452),Pair2remainssignificant
+for QQQ (𝑝= 0.0425), and Pair 3 remains significant for DIA (𝑝= 0.0368). This consistency suggests that the main
+findings are robust after adjusting for potential heteroskedasticity and autocorrelation in the return series.
+To further validate the results, we also conduct circular block bootstrap tests. Figures 8–10 confirm the key
+significant findings: Pair 1 is significant for SPY (𝑝= 0.031), Pair 2 is significant for QQQ (𝑝= 0.041), and Pair
+3issignificantforDIA(𝑝= 0.04).Thebootstrapdistributionsareshiftedtotherightofzerointhesecases,indicating
+that the mean return differences are positive.
+The hypothesis testing results therefore support a two-step interpretation of the strategy improvements. First, the
+𝜆adjustment improves the traditional MACD strategy in selected markets, as shown by the significance of Pair 1
+for SPY and QQQ. Second, the additional volume, volatility, and price-structure information in VP-MACD provides
+incremental value beyond the baseline MACD for QQQ and beyond MACD+𝜆for DIA, as shown by the significance
+of Pair 2 for QQQ and Pair 3 for DIA. These results suggest that the proposed enhancements improve performance
+across the three indices in different ways, although their effectiveness remains market-dependent.
+5. Conclusions
+This study proposes a volume-price-adjusted MACD (VP-MACD) framework, together with a sensitivity param-
+eter,𝜆, to address the lagging behavior and false signals of the traditional MACD model.
+A key component of the proposed framework is the determination of optimal𝜆values for both the MACD+𝜆
+strategy and the VP-MACD strategy. Using the training period from 2018 to 2022, the optimal𝜆values are selected
+separatelyforeachstrategyandeachindex,andarethenappliedtothetestingperiodfrom2023toFebruary2026.This
+strategy and index specific design is motivated by differences in market structure. SPY is characterized by the highest
+liquidityandmoderatevolatility,QQQbyhighliquidityandthehighestvolatility,andDIAbyrelativelylowerliquidity
+First Author et al.:Preprint submitted to ElsevierPage 12 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+and lower volatility. The selected𝜆values suggest that markets with different volatility and trend characteristics may
+require different levels of signal responsiveness.
+The multi-metric evaluation framework shows that the VP-MACD model generally outperforms the baseline
+MACD model in terms of profitability, risk-adjusted return, and downside-risk control across the three indices. In
+particular, expectancy, which measures the average profit or loss per trade and captures the combined effect of win
+ratio and PnL ratio, emerges as an especially important indicator of long-run trading viability. The results show that
+expectancyimprovessubstantiallyunderVP-MACDrelativetothebaselineMACD,increasingbyapproximately7to
+109 times across the three indices. These improvements indicate that the proposed framework delivers economically
+meaningfulgainsintrade-levelperformanceoverthetraditionalMACDapproach.Inaddition,thecomparisonbetween
+VP-MACD and MACD+𝜆shows that the added volume, volatility, and price-structure information can provide value
+beyondthe𝜆adjustmentalone,especiallyforDIA,whereVP-MACDreversesthenegativeperformanceofMACD+𝜆
+and produces stronger overall results.
+The statistical tests further support the economic findings. The one-sided𝑡-tests, Newey–West adjusted𝑡-tests,
+and bootstrap results provide consistent evidence that the proposed enhancements generate statistically significant
+improvements in selected markets. Specifically, MACD+𝜆shows significant improvement for SPY, VP-MACD
+significantlyimprovesperformanceforQQQrelativetothebaselineMACD,andVP-MACDsignificantlyoutperforms
+MACD+𝜆forDIA.ThesefindingsshouldthereforebeinterpretedasevidencethatVP-MACDimprovessignalquality
+mosteffectivelywhentheadditionalinformationhelpsidentifymeaningfulopportunitieswithoutexcessivelyreducing
+validtrades.Morebroadly,thismarket-dependentresultisconsistentwithrecentevidencethatvolatilitydynamicsand
+hedgingeffectivenessvaryacrossmarketregimes,suggestingthattradingindicatorsshouldbecalibratedwithattention
+to changing market conditions (Cheng, Qi, Cheng, Lai and Liu, 2026).
+An important implication of the analysis is the trade-off between signal selectivity and trading frequency. The
+VP-MACD framework generally produces fewer trades than the baseline MACD, suggesting that the added volume,
+volatility, and price-structure information helps filter weaker or noisier signals. This selectivity can improve trade
+quality,riskcontrol,andexpectedvalue,butitmayalsoreducethenumberofrealizedtradesandlimitstatisticalpower
+whenthesampleofexecutedtradesissmall.ThesefindingsshouldthereforebeinterpretedasevidencethatVP-MACD
+improves signal quality most effectively when the additional information helps identify meaningful opportunities
+without excessively reducing valid trades. Although the testing period contains more than 900 daily observations,
+the number of executed trades can be limited under stricter signal-filtering rules, especially for VP-MACD. Future
+research may extend the testing horizon, use higher-frequency data, or evaluate the VP-MACD framework across a
+broadersetofmarketstoobtainmoretradingobservationsandfurtherassessthestatisticalsignificanceandrobustness
+oftheproposedstrategy.Inaddition,althoughthisstudyfocusesontheU.S.equitymarket,theVP-MACDframework
+couldbeextendedtootherequitymarkets,suchasChinaandJapan,aswellastootherassetclasses,includingforeign
+currencies, commodities, and cryptocurrencies.
+Statements and Declarations
+Funding.This research received no external funding.
+Competing interests.The authors declare no competing interests.
+AI usage.The authors used Claude Sonnet 4.6 (Anthropic) for assistance with manuscript polishing only.
+First Author et al.:Preprint submitted to ElsevierPage 13 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+References
+AgudeloAguirre,A.A.,RojasMedina,R.A.,DuqueMéndez,N.D.,2020. Machinelearningappliedinthestockmarketthroughthemovingaverage
+convergence divergence (macd) indicator. Investment Management and Financial Innovations 17, 44–60.
+Anghel, G.D.I., 2015. Stock market efficiency and the macd. evidence from countries around the world. Procedia economics and finance 32,
+1414–1431.
+Appel, G., 1979. The Moving Average Convergence-Divergence Trading Method. Scientific Investment Systems.
+Brock, W., Lakonishok, J., LeBaron, B., 1992. Simple technical trading rules and the stochastic properties of stock returns. The Journal of finance
+47, 1731–1764.
+Chen,B.,2021. Theeffectivenesstestofmacdinchinesestockmarket,in:20212ndAsia-PacificConferenceonImageProcessing,Electronicsand
+Computers, pp. 297–300.
+Cheng, K., Qi, X., Cheng, Z., Lai, L., Liu, X., 2026. Regime-dependent volatility dynamics: Evidence from time-series analysis. SSRN Electronic
+Journal .
+Chio, P.T., 2022. A comparative study of the macd-base trading strategies: evidence from the us stock market. arXiv preprint arXiv:2206.12282 .
+Chong,T.T.L.,Ng,W.K.,2008. Technicalanalysisandthelondonstockexchange:testingthemacdandrsirulesusingtheft30. AppliedEconomics
+Letters 15, 1111–1114.
+Chong, T.T.L., Ng, W.K., Liew, V.K.S., 2014. Revisiting the performance of macd and rsi oscillators. Journal of risk and financial management 7,
+1–12.
+Cohen, G., Qadan, M., 2022. The complexity of cryptocurrencies algorithmic trading. Mathematics 10, 2037.
+Edwards, R.D., Magee, J., Bassetti, W.C., 2018. Technical analysis of stock trends. CRC press.
+Fama, E.F., 1970. Efficient capital markets: A review of theory and empirical work. The journal of Finance 25, 383–417.
+Gunasekarage, A., Power, D.M., 2001. The profitability of moving average trading rules in south asian stock markets. Emerging markets review 2,
+17–33.
+Hejase, A.J., Srour, R.M., Hejase, H.J., Younis, J., 2017. Technical analysis: exploring macd in the lebanese stock market. Journal of Research in
+Business, Economics and Management 8, 1493–1502.
+Kang, B.K., 2021. Improving macd technical analysis by optimizing parameters and modifying trading rules: evidence from the japanese nikkei
+225 futures market. Journal of Risk and Financial Management 14, 37.
+Kang, B.K., 2026. Optimal and non-optimal macd parameter ranges with stop-loss and take-profit rules: Evidence from the gold market. Journal
+of Risk and Financial Management 19, 192.
+Lo, A.W., 2004. The adaptive markets hypothesis: Market efficiency from an evolutionary perspective. Journal of Portfolio Management,
+Forthcoming .
+Murphy, J.J., 1999. Technical analysis of the financial markets: A comprehensive guide to trading methods and applications. Penguin.
+Park, C.H., Irwin, S.H., 2004. The profitability of technical analysis: A review .
+Sanvicente, A.Z., 2015. The price-trading volume relationship in the brazilian stock market, the impact of stock lending and a role for technical
+analysis. Brazilian Review of Finance 13, 631–649.
+Shiller, R.J., 2003. From efficient markets theory to behavioral finance. Journal of economic perspectives 17, 83–104.
+Wang, J., Kim, J., 2018. Predicting stock price trend using macd optimized by historical volatility. Mathematical Problems in Engineering 2018,
+9280590.
+6. Appendix
+First Author et al.:Preprint submitted to ElsevierPage 14 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Figure 1:Illustration of two candlesticks with the same volatility measure (𝜎𝑖) but different directional strength (𝑟𝑖).
+First Author et al.:Preprint submitted to ElsevierPage 15 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Figure 2:Performance metrics across different𝜆values for MACD strategy for SPY.
+First Author et al.:Preprint submitted to ElsevierPage 16 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Figure 3:Performance metrics across different𝜆values for MACD strategy for QQQ.
+First Author et al.:Preprint submitted to ElsevierPage 17 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Figure 4:Performance metrics across different𝜆values for MACD strategy for DIA.
+First Author et al.:Preprint submitted to ElsevierPage 18 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Figure 5:Performance metrics across different𝜆values for the VP-MACD strategy for SPY.
+First Author et al.:Preprint submitted to ElsevierPage 19 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Figure 6:Performance metrics across different𝜆values for the VP-MACD strategy for QQQ.
+First Author et al.:Preprint submitted to ElsevierPage 20 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Figure 7:Performance metrics across different𝜆values for the VP-MACD stragegy for DIA.
+First Author et al.:Preprint submitted to ElsevierPage 21 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Figure 8:Bootstrap distribution of mean return differences between MACD+𝜆and MACD for SPY.
+First Author et al.:Preprint submitted to ElsevierPage 22 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Figure 9:Bootstrap distribution of mean return differences between VP-MACD and MACD for QQQ.
+First Author et al.:Preprint submitted to ElsevierPage 23 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
+
+Improving MACD Trading Performance with VP Adjustment
+Figure 10:Bootstrap distribution of mean return differences between VP-MACD and MACD+𝜆for DIA.
+First Author et al.:Preprint submitted to ElsevierPage 24 of 14
+This preprint research paper has not been peer reviewed. Electronic copy available at: https://ssrn.com/abstract=7545710
+Preprint not peer reviewed
