@@ -1,7 +1,52 @@
 # Every paper strategy tested — results
 
 13 unique SSRN papers on disk. 14 distinct strategies. 122 parameter cells.
-One cell clears the gate. It is rejected below on parameter discipline.
+
+## Did any of them make money? Yes.
+
+| | |
+|---|---|
+| cells tested | 122 |
+| positive full-sample mean R | **72** |
+| positive in-sample **and** out-of-sample | **52** |
+| ... and OOS t ≥ 1.5 | 11 |
+| ... and prop pass rate ≥ 25% | 10 |
+
+Most of them were profitable. That was never the question. The question was
+whether the profit was reliable enough to run on a funded account, and that is a
+different bar. `169_profit_tally.py` reports the narrow question on its own.
+
+The cells worth looking at:
+
+| Paper | Strategy | /yr | mean R | IS R | OOS R | OOS t | Prop pass |
+|---|---|---|---|---|---|---|---|
+| 4771108 | simple pairs λ=2 | 164 | +0.078 | +0.085 | +0.035 | 0.23 | **42.3%** |
+| 4771108 | simple pairs λ=3 | 57 | +0.120 | +0.085 | +0.428 | 2.05 | 27.3% |
+| 4824172 | noise area XAUUSD US band | 175 | +0.089 | +0.108 | +0.058 | 1.08 | 24.4% |
+| 4824172 | noise area USDJPY London | 176 | +0.067 | +0.081 | +0.045 | 0.90 | 17.7% |
+| 3362142 | XAUUSD VPM δ=0.90 | 15 | +0.502 | +0.052 | +1.581 | 1.31 | 8.8% |
+| 3362142 | USDJPY OVR n=10 S1 | 19 | +0.272 | +0.212 | +0.533 | 1.45 | — |
+| 4771108 | coint pairs λ=3 | 11 | +0.236 | +0.192 | +0.615 | 1.02 | 5.2% |
+
+## Why none of them beats the incumbent
+
+Two cells reach a 42% prop pass rate, close to S2+S4's 53.8%. Then you look at
+*how* they fail:
+
+```
+                          pass   failDD   failDaily   timeout   full t
+simple pairs λ=2          42.3     3.9       52.4        1.3      1.20
+simple pairs λ=1          42.1     4.3       53.6        0.0      2.07
+simple pairs λ=3          27.3     2.0       34.2       36.4      1.29
+S2 + S4 (incumbent)       53.8    39.5        0.00       6.8      1.85
+```
+
+A 52–54% daily-limit breach rate is not an edge. It is a race: the account
+either reaches +10% or blows the daily limit, and it blows the daily limit first
+about half the time. S2+S4 breaches the daily limit in **zero** of 10,000
+simulated paths, because it risks 0.75% and its worst day is bounded. That is
+the entire difference, and it is the difference between a strategy you can run
+for twelve months and one that is a coin flip with a payout.
 
 Evaluation frame: AquaFunded 2 Step Pro $5,000. Gate: ≥8 trades/pair/yr,
 IS mean R > 0 (to 2024-12-31), OOS mean R > 0 (from 2025-01-01), OOS t ≥ 1.5,

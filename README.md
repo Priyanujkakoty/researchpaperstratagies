@@ -4,10 +4,18 @@ Every strategy in this repo comes from a published paper. Rules are implemented 
 the authors wrote them, then screened against a fixed set of gates for viability on
 a funded prop account (AquaFunded 2 Step Pro, $5k).
 
-**13 papers, 14 distinct strategies, 122 parameter cells, 1 nominal pass, 0
-accepted.** The single nominal pass is rejected on parameter discipline with the
-reasoning written out in [FINDINGS.md](FINDINGS.md). That is the finding, not a
-failure of the process.
+**13 papers, 14 distinct strategies, 122 parameter cells.**
+
+**72 of the 122 cells were profitable.** 52 were positive in both in-sample and
+out-of-sample, 11 cleared OOS t ≥ 1.5, and 10 cleared a 25% prop pass rate. That
+is the answer to "did any of them make money" and it is yes.
+
+None of them beats the incumbent S2+S4 on the metric that matters. The two cells
+that come closest on pass rate (42%) get there with a 52–54% daily-limit breach
+rate — a race between the target and the daily limit, not an edge. S2+S4 never
+breaches the daily limit in 10,000 simulated paths. Reasoning in
+[FINDINGS.md](FINDINGS.md); the narrow profit question in
+[`strategies/169_profit_tally.py`](strategies/169_profit_tally.py).
 
 ## Data
 
@@ -266,6 +274,7 @@ python strategies/165b_donninger_control.py  # the buy-and-hold control
 python strategies/166_hp_momentum.py     # HP-filter low-frequency momentum
 python strategies/167_orb5_spx.py        # 5-minute ORB mechanics
 python strategies/168_summary.py         # every cell against one gate
+python strategies/169_profit_tally.py    # did any of them make money, and how they fail
 ```
 
 `160_dry_run.py` exists because four bugs were found by it and not by the real run:
