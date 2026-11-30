@@ -2,5 +2,6 @@
   "theme": "obsidian",
   "baseFontSize": 16,
   "translucency": false,
-  "showViewHeader": true
+  "showViewHeader": true,
+  "showRibbon": true
 }
