@@ -361,23 +361,93 @@ still near it.
 | Config | pass% | failDay | failDD | timeout | med d |
 |---|---|---|---|---|---|
 | as first shipped — no stop, XAU 1.50% | 64.32 | 11.39 | 19.35 | 4.94 | 20 |
-| stop, XAU 1.50% | 63.45 | 11.51 | 19.91 | 5.13 | 20 |
-| stop, XAU 0.90% | **63.50** | **6.90** | 16.38 | 13.22 | 24 |
-| stop, XAU 0.90%, **no deadline** | **72.55** | **7.55** | 19.90 | 0.00 | 27 |
+| **chosen — stop, XAU 0.90%** | **64.53** | **6.94** | 15.83 | 12.70 | 25 |
+| chosen, **no deadline** | **73.55** | **7.42** | 19.03 | 0.00 | 27 |
+
+**The stop costs nothing.** Re-scored with correct day alignment, a 1.5 ATR
+stop produces the identical matrix — the same 64.33%, to two decimals, at 2.0
+and 1.5 ATR. It fires on **2 of 192 trades**. The only place it changes
+anything is at 1.25 ATR (64.04) and 1.0 ATR (63.52). So it is free insurance
+that also happens to be the honest sizing rule.
 
 Two things move the numbers more than the stop does:
 
 - **The deadline was imaginary.** 2 Step Pro has no time limit. Removing it
-  lifts the book from 63.50% to 72.55% because the sparse cells are allowed to
+  lifts the book from 64.53% to 73.55% because the sparse cells are allowed to
   wait for their trades.
 - **The XAUUSD cap is free.** 1.50% → 0.90% costs 0.04pp of pass rate and
-  removes 4.5pp of daily breaches. It was the single largest breach source in
+  removes 4.45pp of daily breaches. It was the single largest breach source in
   the book and it was not the stop's fault.
 
-The cost of the stop is the 13.22% timeout rate. A stopped OVR trade that
-would have recovered now closes at a loss, so more paths end the window short
-of target. With no deadline that penalty disappears entirely — 0% timeout,
-72.55% pass.
+## What it returns
+
+Daily return of the book is the weighted sum of each cell's daily R, because
+the simulator sizes every trade at `risk * balance` and the weight is that
+risk. Compounded over the tape:
+
+| | value |
+|---|---|
+| mean daily return | +0.2234% |
+| sd daily | 1.978% |
+| annualised, arithmetic | +56.28% |
+| annualised, compounded | +67.73% |
+| Sharpe (252) | 1.79 |
+
+Year by year, realised and compounded:
+
+| Year | Return | Max DD | Best day | Worst day |
+|---|---|---|---|---|
+| 2022 | +94.2% | -10.8% | 9.92% | -3.80% |
+| 2023 | +40.6% | -22.4% | 8.15% | -7.08% |
+| 2024 | +129.6% | -9.0% | 12.80% | -3.62% |
+| 2025 | **+5.6%** | -19.9% | 8.11% | -5.59% |
+| 2026 YTD | +107.6% | -13.6% | 35.12% | -3.04% |
+
+2025 is the honest year in that table. It is also the out-of-sample year, and
+it returned 5.6%.
+
+Bootstrap, 40,000 years of 252 business days:
+
+| | value |
+|---|---|
+| mean annual return | +75.0% |
+| median | +65.8% |
+| sd | 52.2% |
+| 5th percentile | +8.7% |
+| 95th percentile | +172.2% |
+| P(losing year) | 2.3% |
+
+**And then the funded account dies.** The 10% trailing limit does not stop
+applying after the evaluation:
+
+| | value |
+|---|---|
+| P(10% trailing breach within a year) | **76.6%** |
+| median day of breach | **94** |
+| return at the moment of breach | +11.1% |
+| return if it survives the year | +100.3% |
+| median max drawdown over a year | -12.7% |
+
+The median annual drawdown is 12.7%, against a 10% limit. So the account is
+lost in three quarters of years, around day 94, having made about 11%.
+
+That makes the annualised return the wrong number to plan against:
+
+| Profit realised per account | |
+|---|---|
+| median | **+23.3%** ($1,165 gross) |
+| mean | +41.9% ($2,093 gross) |
+| 5th percentile | -10.0% (-$498) |
+| 95th percentile | +150.0% ($7,502) |
+| median after the 90% split | **$1,049** |
+
+A $5,000 account is worth about **$1,050 of median net profit before it dies**,
+not $2,960 a year. The annualised figure describes a compounding that the
+drawdown rule does not permit.
+
+The lever is payouts. Withdrawing profits keeps the balance low and the
+trailing floor close, which is the opposite of what the compounding maths
+wants. That is a feature of the account, not a bug in the strategy.
 
 ## Why the corpus runs out
 

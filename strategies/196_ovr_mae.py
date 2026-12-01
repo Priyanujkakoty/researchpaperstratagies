@@ -199,8 +199,7 @@ def main() -> None:
         for sym, tr in frames.items():
             st = p195.stop_overlay(tr, p.load_m1(sym), k)
             st = st[np.isfinite(st["r"])]
-            st["day"] = pd.to_datetime(st["t_in"], utc=True).dt.tz_convert(
-                "UTC").dt.normalize().dt.tz_localize(None)
+            st["day"] = p195.trade_day(st["t_in"])
             for cell, g in st.groupby("cell"):
                 lab = (f"159:{sym} | OVR n=10 " if sym == "USDJPY"
                        else f"ovr:{sym} | OVR n=10 ")

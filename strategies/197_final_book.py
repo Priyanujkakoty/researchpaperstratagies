@@ -65,8 +65,7 @@ def stopped_columns(wide: pd.DataFrame, k: float) -> dict[str, pd.Series]:
         tr = p195.baseline_r(p195.ovr_trades(sym, m1, daily, timing))
         st = p195.stop_overlay(tr, m1, k)
         st = st[np.isfinite(st["r"])].copy()
-        st["day"] = (pd.to_datetime(st["t_in"], utc=True)
-                     .dt.tz_convert("UTC").dt.normalize().dt.tz_localize(None))
+        st["day"] = p195.trade_day(st["t_in"])
         for cell, g in st.groupby("cell"):
             lab = (f"159:{sym} | OVR n=10 " if sym == "USDJPY"
                    else f"ovr:{sym} | OVR n=10 ")

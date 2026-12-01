@@ -180,6 +180,19 @@ def baseline_r(tr: pd.DataFrame) -> pd.DataFrame:
     return res
 
 
+def trade_day(t_in: pd.Series, tz: str = SERV) -> pd.Series:
+    """The trade's calendar day on the tape's own convention.
+
+    The trade tape dates a trade by the local (server) day, which is what
+    `snap()` indexes on. Normalising in UTC instead puts any bar before
+    midnight UTC on the *previous* day -- and the first bar of an Athens day
+    is 22:00 UTC the day before. That silently shifted every S2 trade one day
+    earlier than the tape it was replacing.
+    """
+    return (pd.to_datetime(t_in, utc=True)
+            .dt.tz_convert(tz).dt.normalize().dt.tz_localize(None))
+
+
 def profile(r) -> dict:
     r = np.asarray(r, float)
     r = r[np.isfinite(r)]
