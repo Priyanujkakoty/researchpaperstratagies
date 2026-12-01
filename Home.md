@@ -17,9 +17,15 @@ tags: [hub]
 > reliable enough to run on a funded account.
 
 > [!warning] The answer to "is any of it better than what I already run"
-> **No.** The two cells that reach a 42% prop pass rate do it with a 52–54%
-> daily-limit breach rate. S2+S4 never breaches the daily limit in 10,000
-> simulated paths. See [[Prop arithmetic]].
+> **Not alone — but the best two cells, run together, beat it.**
+>
+> Every one of the 122 cells loses to S2+S4 on its own. A two-cell book from
+> [[ssrn-4824172]] — USDJPY London + XAUUSD US, daily correlation 0.10 — reaches
+> **55.2% pass** against the incumbent's 53.76%, and nearly halves the
+> drawdown-failure rate (39.5% → 22.0%). See [[Portfolio]].
+>
+> The gain comes from two cells, not from strategy count. A third cell adds
+> under one point. Both cells still fail the repo's OOS t ≥ 1.5 gate.
 
 ---
 
@@ -72,12 +78,14 @@ tags: [hub]
 | Paper | Note |
 |---|---|
 | 3396597 | [[ssrn-3396597]] — front-running microstructure theory |
+| 1896146 | [[ssrn-1896146]] — the optimality ceiling: best rule for an indicator, and why the plateau is structural |
 
 ---
 
 ## Concepts
 
 - [[Gate]] — the six statistical gates and the seventh one that actually decides
+- [[Portfolio]] — the two-cell book that beats the incumbent, and why a third cell does not
 - [[R unit]] — how risk is defined when a paper gives no stop
 - [[Prop arithmetic]] — the Monte Carlo that turns R into a pass rate
 - [[Spread drag]] — why a real spread column changes every verdict
@@ -99,6 +107,7 @@ tags: [hub]
 ## Journal
 
 - [[2026-12-01 Paper batch]] — the full 122-cell run
+- [[2026-12-01 Portfolio]] — the two-cell book, and the calendar bug that nearly faked it
 
 ---
 

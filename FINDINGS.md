@@ -177,3 +177,45 @@ Nothing in 122 cells across 13 papers improves on it. Every candidate either
 lacks an edge after real spread, lacks the trade frequency to compound,
 lacks a specification the broker's data can support, or is a long position in
 the S&P wearing a strategy's clothes.
+
+## Portfolio — the question the batch never asked
+
+The 122 cells were scored one at a time. `170_portfolio.py` scores them as a
+book, which is a different question and a different answer.
+
+The book's daily Sharpe, not any cell's mean R, governs phase-1 pass
+probability. Two cells from 4824172 correlate at **0.10** on daily R:
+
+| Config | pass% | failDaily | failDD | median d |
+|---|---|---|---|---|
+| S2+S4 incumbent | 53.76 | 0.00 | 39.46 | 21 |
+| USDJPY noise alone @2.00% | 46.52 | 0.00 | 22.18 | 29 |
+| **USDJPY 2.00% + XAUUSD 0.75%** | **55.20** | **7.09** | **22.00** | 25 |
+| USDJPY 2.00% + XAUUSD 1.50% | 57.86 | 11.32 | 25.67 | 19 |
+
+The book beats the incumbent on pass rate and nearly halves the
+drawdown-failure rate. It loses on daily breaches, which is the price of two
+cells at meaningful size.
+
+Three limits, all load-bearing:
+
+1. **A third cell does nothing; five of them do.** The MIM lift was a bootstrap
+   artifact — shuffle its returns across its own live days and the lift survives
+   within noise (`175_mim_placebo.py`). But the overreaction cells carry a real
+   +0.10 to +0.33R mean at 8–11 trades a year, and five distinct ones added at
+   3% each lift the book to **64.33%** with the daily-breach rate *falling* to
+   11.44%. It only works after tail-gating the selection (worst trade ≥ -4R) and
+   dropping duplicate parameter sets. OOS 47.09% → 55.17%.
+2. **OOS is 9 points weaker.** The book at 1.50/1.50 falls from 56.13% to
+   47.09% on 2025+ trades — below the incumbent.
+3. **Both cells fail gate 4.** OOS t is 1.07 and 1.08 against a ≥1.5 bar.
+   Correlation between two sub-significant cells makes a better-shaped book,
+   not a significant one.
+
+XAUUSD's weight is set by its worst trade, not its pass rate: **-5.15R**. At
+1.50% risk that is -7.72% of balance, a guaranteed daily breach from one trade.
+At 0.75% it is -3.86% and cannot breach alone.
+
+Full detail in `Concepts/Portfolio.md`; reproduce with `170_portfolio.py`,
+`171_portfolio_stress.py`, `175_mim_placebo.py` (fake lift), `185_satellite_limit.py`
+and `187_satellite_control.py` (real lift).

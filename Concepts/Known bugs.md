@@ -122,6 +122,27 @@ gives a number that describes neither.
 
 **Fix:** convert to basis points or relative spread before pooling.
 
+## 13. Bootstrap calendar wider or narrower than the book
+
+**Hit in:** `strategies/170_portfolio.py`, twice, in opposite directions.
+
+A block bootstrap draws whole days from a calendar. Pick the wrong calendar and
+the pass rate moves by 40 points in either direction:
+
+| Calendar | Effect on USDJPY noise @1.00% |
+|---|---|
+| union of all cells (1991–2026) | **15.9%** — a 2022 book charged for 30 idle years |
+| book's own span, zero-filled | **15.88%** ← correct |
+| active days only | **32.5%** — the book is handed a trade every day |
+
+Active-only doubles the answer because it hands the book a trade on every
+simulated day, and the cell fires on roughly 63% of business days.
+
+**Fix:** business days from the first trade to the last trade **of the book
+being tested**, zero-filled where it does not fire. Verify against a number the
+repo already trusts before believing anything new — `15.88%` reproducing the
+batch's `15.8%` is what proved the calendar.
+
 ## Pre-flight checklist
 
 - [ ] spread multiplied by point size
@@ -133,6 +154,7 @@ gives a number that describes neither.
 - [ ] each exit path asserted to fire at least once
 - [ ] `datetime64[ns]` forced before `.view("i8")`
 - [ ] no `DatetimeIndex` in a `DataFrame` dict
+- [ ] bootstrap calendar is the book's own span, zero-filled, not the union
 
 ## Related
 

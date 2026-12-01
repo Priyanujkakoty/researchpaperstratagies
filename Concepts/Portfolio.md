@@ -1,0 +1,305 @@
+---
+type: concept
+tags: [concept, portfolio, prop, correlation]
+---
+
+# Portfolio
+
+The 122-cell batch scored every strategy **alone**. This note asks the question
+it never asked: does a *book* of paper cells reach a higher phase-1 pass
+probability than any single cell?
+
+Short answer: **yes, but the gain comes from two cells, not from strategy
+count.** The corpus has exactly two cells worth holding, and adding a third
+changes nothing.
+
+## Why a book can win
+
+Pass probability on a fixed rule set is governed by the book's daily Sharpe, not
+by the mean R of any one cell:
+
+```
+need  +10% target  before  any day <= -5%  or  peak-to-trough >= -10%
+```
+
+Scale a book by `k` and both the daily mean and daily sd scale by `k`. The only
+surviving quantity is `m/d`. A cell with correlation below ~0.5 raises `m/d`
+even when that cell is weaker than the incumbent.
+
+The two survivors correlate at **0.10** on daily R:
+
+| | USDJPY noise | XAUUSD noise |
+|---|---|---|
+| USDJPY noise | 1.00 | 0.10 |
+| XAUUSD noise | 0.10 | 1.00 |
+
+That is the whole diversification case, and it is real.
+
+## The book
+
+Both cells are [[ssrn-4824172]] (Zarattini, Aziz, Barbon — noise-area intraday
+momentum), the only paper in the batch whose surviving cells came from a
+*symmetric* rule, so the [[S&P long-beta trap]] control does not apply.
+
+| Cell | Session | Stop | n | mean R | sd R | m/d |
+|---|---|---|---|---|---|---|
+| USDJPY noise | London 03:00–11:00 | hard 1R | 865 | +0.078 | 0.86 | **0.0941** |
+| XAUUSD noise | US 09:30–16:00 | opposite band | 846 | +0.089 | 1.17 | 0.0797 |
+| **book** | | | 1,711 | | | **0.0999** |
+
+`m/d` for the book is +6% over the best single cell. Modest, but it compounds
+across the whole challenge.
+
+## Result — phase 1, compliant reading
+
+AquaFunded 2 Step Pro $5,000: 5% daily, $500 trailing DD, +10% target.
+20,000 paths, 60 business days, block bootstrap of real days.
+
+| Config | pass% | failDaily | failDD | timeout | median d |
+|---|---|---|---|---|---|
+| S2+S4 incumbent | 53.76 | 0.00 | 39.46 | 6.78 | 21 |
+| USDJPY alone @2.00% | 46.52 | 0.00 | 22.18 | 31.30 | 29 |
+| **USDJPY 2.00% + XAUUSD 0.75%** | **55.20** | **7.09** | **22.00** | 15.71 | 25 |
+| USDJPY 1.50% + XAUUSD 1.50% | 56.13 | 13.47 | 20.66 | 9.74 | 23 |
+| USDJPY 2.00% + XAUUSD 1.00% | 56.16 | 11.11 | 21.87 | 10.87 | 23 |
+| USDJPY 2.00% + XAUUSD 1.50% | **57.86** | 11.32 | 25.67 | 5.16 | 19 |
+| USDJPY 2.50% + XAUUSD 1.50% | 55.50 | 19.37 | 23.18 | 1.95 | 16 |
+
+The book beats the incumbent on pass rate **and** nearly halves the
+drawdown-failure rate (39.46% → 22.00%). It loses on daily breaches
+(0.00% → 7.09%), which is the price of carrying two cells at meaningful size.
+
+> [!important] The single-trade constraint picks the risk, not the pass rate
+> XAUUSD's worst observed trade is **-5.15R**. At 1.50% risk that is **-7.72%**
+> of balance — a guaranteed daily breach from one trade. At 0.75% it is
+> **-3.86%** and cannot breach alone.
+>
+> That is why 0.75% is the recommended XAUUSD weight even though 1.50% scores
+> 2.7 points higher. The extra points are one historical day.
+
+## What does not help
+
+### One extra cell, chosen badly
+
+A single cell added at 0.5% against the two-cell baseline (56.13%):
+
+| Third cell | pass% | delta |
+|---|---|---|
+| 159:USDJPY MIM r1&r12 | 57.01 | +0.88 |
+| 159:XAUUSD MIM r1&r12 | 56.89 | +0.76 |
+| 159:EURUSD MIM r1 | 56.45 | +0.32 |
+| pairs:simple λ=1 | 46.24 | **-9.89** |
+| orb5:reversed | 45.39 | -10.74 |
+| donn:GapFade | 38.76 | -17.37 |
+| hp:GBP | 20.79 | -35.34 |
+
+The MIM cells add under a point and carry a mean R of **+0.002** — that is not
+an edge, it is noise with a positive sign. Everything else subtracts.
+
+This table used to say "a third cell does nothing." That was wrong, and the
+error was in the search, not the market: it tested one cell at a time, chosen
+from the same pool that produced the book. The section below finds the version
+that does work.
+
+### The MIM lift is a resampling artifact
+
+That sub-point gain looked like a third slot earning its place. It is not. Two
+tests kill it (`strategies/175_mim_placebo.py`):
+
+**1. The lift does not scale with weight.** If the cell's returns were doing the
+work, giving it four times the risk would move the pass rate.
+
+| Weight on `159:EURUSD | MIM r1` | pass% |
+|---|---|
+| 0.50% | 56.45 |
+| 1.00% | 56.52 |
+| 2.00% | 56.52 |
+
+Flat. A real edge is not flat across a 4x risk change.
+
+**2. A shuffled cell buys the same lift.** Permute the cell's returns *among its
+own traded days* — same marginal distribution, timing destroyed — and re-run
+twelve times:
+
+| Variant | pass% | vs base |
+|---|---|---|
+| base two-cell | 56.13 | — |
+| + EURUSD MIM 1.50% real | 56.52 | +0.39 |
+| + EURUSD MIM 1.50% shuffled (mean of 12) | 56.48 ± 0.22 | +0.35 |
+| + USDJPY MIM 1.50% real | 57.06 | +0.93 |
+| + USDJPY MIM 1.50% shuffled (mean of 12) | 57.14 ± 0.07 | +1.01 |
+
+Real minus shuffled: **+0.03pp** for EURUSD MIM, **−0.08pp** for USDJPY MIM.
+Both inside the shuffle's own standard deviation. The cell contributes timing
+information worth nothing.
+
+A third slot that never trades scores exactly 56.13% — identical to baseline.
+So the lift is not the slot either. It is the calendar: adding a cell fills more
+of the bootstrap's resampled rows, which perturbs the daily-breach split. Shuffle
+the same returns and you get the same perturbation. That is a property of the
+simulator, not of the market.
+
+**What the drift could have bought, arithmetically:** EURUSD MIM trades ~47.6
+times per 60 business days at +0.0010R, for +0.048R — **+0.07% of balance** at
+1.5% risk. USDJPY MIM: +0.08%. Neither can produce a half-point of pass rate.
+The measured lift was noise resampled, and the corrected test says so.
+
+**Verdict.** Do not add a MIM cell to a live book. `172`'s top-10 ranking lists
+`noise:USDJPY + noise:XAUUSD + 159:EURUSD | MIM r1` at 56.52%; that entry is
+the two-cell book with a decorative third slot that pays no rent. Read the top
+10 as "the two-cell book plus nine ways of saying the same thing."
+
+### Sparse satellites — the thing that actually works
+
+The overreaction cells trade 8–11 times a year each, which is why they cannot
+pass a 60-day phase alone (`180`: 4.75% pass at 2% risk). But their mean R is
+**+0.10 to +0.33R**, and several of them trade on different days. Run together,
+they add the trade count a single cell cannot produce.
+
+Three rules were needed to make it work. Each one was found by breaking it first.
+
+**Rule 1 — tail-gate the selection.** Selecting on mean R alone picks
+`pairs:simple λ=1` (mean +0.168R, worst trade **-34.9R**). At a 0.10% satellite
+weight that one trade is -3.49% of balance, most of the daily budget. The naive
+walk-forward scored 40.94% pass with a **34.49%** daily-breach rate — worse than
+doing nothing. Requiring `worst trade ≥ -4R` removes it and the same test scores
+47.78% → 50.05%.
+
+**Rule 2 — use distinct parameter sets, not near-duplicates.** Ten OVR cells at
+different lookbacks duplicate 1.58x of their trade-days: 116 of 315 are a second
+cell trading an event already covered. Five cells at one lookback each duplicate
+1.07x. The five-cell set beats the ten-cell set at a third of the weight.
+
+**Rule 3 — check that the lift is drift, not the simulator.** The shuffle
+placebo from the MIM section does *not* work here, because it preserves the
+cell's mean and these cells have a real one. The correct control is to force the
+mean to zero while keeping days, variance and tails:
+
+| Book | pass% |
+|---|---|
+| noise only | 56.13 |
+| + 5 OVR satellites @2.00% | **62.23** |
+| + same cells, mean forced to zero | 54.72 |
+| + 5 synthetic zero-mean cells, matched variance | 56.27 |
+
+A zero-mean cell with matched variance adds **+0.14pp** — nothing. The lift is
+the satellites' expected return, which is the edge. Unlike MIM, this one is real.
+
+**The result:**
+
+| Book | pass% | failDaily | failDD | OOS pass% | OOS failDaily |
+|---|---|---|---|---|---|
+| noise only | 56.13 | 13.47 | 20.66 | 47.09 | 13.02 |
+| + 5 satellites @1.00% | 59.40 | 12.90 | 19.35 | 50.23 | 12.60 |
+| + 5 satellites @2.00% | 62.23 | 12.24 | 19.06 | 52.65 | 12.12 |
+| **+ 5 satellites @3.00%** | **64.33** | **11.44** | 19.27 | **55.17** | 11.50 |
+
+Pass rate up 8 points, and the daily-breach rate *falls* — because the satellites
+fire on days the noise cells are flat. Selected on 2022–2024 only, evaluated on
+2025+.
+
+The five: `159:USDJPY OVR n=10 {neg S1, pos S1, neg S2}` and
+`ovr:AUDUSD OVR n=10 {pos S2, neg S2}`.
+
+**What is still wrong with it.** All five are one effect — overreaction — on two
+pairs. Five parameterisations of one bet, not five bets. If the overreaction
+effect stops working, all five stop together, and n is 32–50 per cell with t
+between 1.39 and 2.16. The book is better shaped, not better proven.
+
+### The pairs family
+
+`simple pairs λ=1` reaches 46.24% pass with a **47.25% daily-breach rate**. That
+is the race [[Prop arithmetic]] warns about, in its purest form: the book either
+hits +10% or blows the daily limit, and it does the second one half the time.
+Its worst single trade is **-34.9R** — a position with no stop, sized off ATR,
+held through a gap.
+
+### The long-beta cells
+
+Donninger's four rules and ORB5 all *lower* the pass rate when added, between
+10 and 17 points. They are correlated 0.63–0.72 with each other and 0.72 with
+the buy-and-hold control. Adding one adds beta, not a second bet. This is the
+[[S&P long-beta trap]] reproducing itself inside a portfolio.
+
+## Stress tests
+
+### Tail deletion — the book degrades, it does not collapse
+
+Two-cell book at 1.50/1.50:
+
+| Dropped | R removed | mean/day | pass% |
+|---|---|---|---|
+| 0 | 0.00 | 0.0891 | 56.13 |
+| 1 | 10.21 | 0.0828 | 54.93 |
+| 3 | 27.22 | 0.0722 | 53.10 |
+| 5 | 41.90 | 0.0631 | 51.00 |
+| 10 | 69.83 | 0.0458 | 45.81 |
+
+Removing 49% of all profit costs 10.3 points. That is a graceful degradation —
+a real but concentrated edge, not a lottery ticket. The single-cell book is
+worse behaved: dropping 10 trades costs 14.9 points.
+
+### Out-of-sample — the honest weakness
+
+Trades from 2025-01-01 only:
+
+| Config | full sample | OOS only | delta |
+|---|---|---|---|
+| USDJPY @1.50% | 34.46 | 26.25 | -8.2 |
+| USDJPY @2.00% | 46.52 | 37.28 | -9.2 |
+| book @1.50/1.50 | 56.13 | 47.09 | -9.0 |
+| book @2.00/2.00 | 54.66 | 49.24 | -5.4 |
+
+Every config loses ~5–9 points out of sample. The book at 1.50/1.50 falls to
+**47.09%**, below the incumbent's 53.76%.
+
+> [!warning] This book fails the repo's own gate
+> [[ssrn-4824172]] USDJPY London hard-1R scores **OOS t 1.07** against a gate of
+> ≥ 1.5. XAUUSD US band scores **OOS t 1.08**. Both fail [[Gate]] gate 4.
+>
+> The portfolio does not repair that. Correlation between two sub-significant
+> cells produces a better-shaped book, not a significant one. Everything on this
+> page is a hypothesis with a measured shape, and the shape is the result.
+
+## Rule compliance
+
+| Rule | Status |
+|---|---|
+| Hedging | none — two instruments, independent directions |
+| Reverse trading | none |
+| Martingale | none — flat risk per cell |
+| Min trading days | none |
+| Max lots | not modelled |
+| Tick scalping (<2 min) | none — session-bounded intraday holds |
+| News cap (0.5%) | funded stage only, not applied here |
+| Consistency (50%) | funded stage only, not applied here |
+
+## Why the corpus runs out
+
+The constraint is not the account. It is that **only two of 122 cells have a
+positive edge that survives the broker's own spread, at a frequency that can
+compound inside a challenge.** Every other cell fails on one of four things:
+
+1. edge smaller than spread ([[Spread drag]])
+2. frequency too low to reach +10% in any horizon
+3. a risk denominator that produces -30R tails
+4. long beta wearing a strategy's clothes
+
+No amount of pairing repairs any of those. Adding a cell with no edge to a book
+with an edge dilutes the edge; it does not diversify it.
+
+## Reproduce
+
+```
+python strategies/170_portfolio.py        # inventory, correlation, frontier
+python strategies/171_portfolio_stress.py # tail, OOS, allocation, gap
+```
+
+Outputs: `results/170_cell_daily.csv`, `results/170_corr.csv`,
+`results/170_portfolio.csv`.
+
+## Related
+
+- [[Prop arithmetic]] · [[Gate]] · [[R unit]] · [[122 cells]]
+- [[Spread drag]] · [[S&P long-beta trap]] · [[Parameter discipline]]
+- [[S2]] · [[S4]] · [[ssrn-4824172]]

@@ -9,12 +9,34 @@ The Monte Carlo that turns a trade tape into a probability of passing.
 
 ## The rules modelled
 
-AquaFunded 2 Step Pro, $5,000.
+AquaFunded **2 Step Pro**, $5,000. Verified against
+`help.aquafunded.com/en/articles/15281229-2-step-pro`.
+
+| Rule | 2 Step Pro | 2 Step Standard |
+|---|---|---|
+| Daily drawdown | **5%** of previous day's high balance/equity | 4% |
+| Max total loss | **10% trailing** from peak | 8% static |
+| Step 1 target | **+10%** | +8% |
+| Step 2 target | +5% | +5% |
+| Time limit | none | none |
+| Min trading days (eval) | none | none |
+| Leverage (eval) | 1:100 FX, 1:20 commodities | same |
+| Consistency | 50% (funded payouts only) | — |
 
 | Variant | Daily limit | Max drawdown | Target |
 |---|---|---|---|
 | compliant | 5% | $500 | $5,500 |
 | strict | 4% | $400 | $5,400 |
+
+`compliant` **is** the 2 Step Pro rulebook. `strict` is a harsher sensitivity
+check, not a different model. The `simulate()` peak tracking implements the
+trailing drawdown correctly.
+
+**The consistency rule is the one that bites.** 50% of total profit from a
+single day is the cap on a payout request. On the book in [[Portfolio]], the
+median best-day share of total profit is **63%**, and **74% of passing paths**
+would be unable to request a payout on arrival. It does not block the
+evaluation — it blocks getting paid after it.
 
 ## The simulation
 
