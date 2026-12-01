@@ -155,6 +155,23 @@ batch's `15.8%` is what proved the calendar.
 - [ ] `datetime64[ns]` forced before `.view("i8")`
 - [ ] no `DatetimeIndex` in a `DataFrame` dict
 - [ ] bootstrap calendar is the book's own span, zero-filled, not the union
+- [ ] replacement columns zero-filled, never left as `NaN`
+
+## 14. `NaN` is not `0.0` when the calendar is inferred from the data
+
+`book_matrix()` decides a cell's live span with `live = (sub != 0.0).any(axis=1)`.
+A column built by `reindex(...)` without `fillna(0.0)` is `NaN` on every
+non-trade day, and `NaN != 0.0` is `True` on every row. Every day then counts
+as live, the span runs from the first date in the union index to the last, and
+the book is scored over 35 years of mostly-empty rows.
+
+The symptom is not an exception. It is a plausible-looking collapse: 64.33%
+pass became 11.14% with 84% timeout, which reads like "the change destroyed the
+book" rather than "the column lost its zeros."
+
+**Fix:** `v.reindex(wide.index).fillna(0.0)` whenever a column is rebuilt from
+a tape and dropped into `wide`. Check `notna().sum()` against the tape's trade
+count before scoring — 50 non-null rows for a 50-trade cell, not 9,241.
 
 ## Related
 

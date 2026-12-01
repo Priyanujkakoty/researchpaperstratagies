@@ -274,6 +274,111 @@ Every config loses ~5–9 points out of sample. The book at 1.50/1.50 falls to
 | News cap (0.5%) | funded stage only, not applied here |
 | Consistency (50%) | funded stage only, not applied here |
 
+## Stops — the objection that turns out to be backwards
+
+Only one of the three cell families carries a real protective stop.
+
+| Family | Stop | Exit |
+|---|---|---|
+| `noise:USDJPY` | hard 1R, checked every minute | session close |
+| `noise:XAUUSD` | opposite noise-area band (moves with σ) | session close |
+| OVR S1 | **none** | session close, same day |
+| OVR S2 | **none** | European open, next morning |
+
+The OVR cells are sized as if 1 ATR were the risk. Nothing enforces it. That
+looked like the largest unmodelled hazard in the book. Measuring the path
+instead of the outcome says otherwise.
+
+**Maximum adverse excursion** — the worst point reached before the clock
+closed the trade, not where it closed:
+
+| Cell | n | realised | MAE median | MAE p10 | MAE worst |
+|---|---|---|---|---|---|
+| `USDJPY neg S1` | 50 | +0.327 | -0.26 | -0.94 | -1.24 |
+| `USDJPY neg S2` | 38 | +0.161 | -0.30 | -0.90 | -1.32 |
+| `USDJPY pos S1` | 37 | +0.196 | -0.31 | -0.64 | -1.46 |
+| `USDJPY pos S2` | 29 | +0.148 | -0.19 | -0.65 | -0.93 |
+| `AUDUSD pos S2` | 32 | +0.149 | -0.20 | -0.51 | -0.96 |
+| `AUDUSD neg S2` | 35 | +0.098 | -0.28 | -0.63 | -1.01 |
+| `AUDUSD neg S1` | 43 | -0.092 | -0.45 | -1.13 | -1.47 |
+| `AUDUSD pos S1` | 41 | -0.177 | -0.37 | -0.80 | -2.23 |
+
+**A 2 ATR stop is touched by 0.0% of USDJPY trades and 2.4% of AUDUSD ones.**
+A 1.5 ATR stop by 0.0% and 4.9%. The clock closes every position before the
+stop level is reached, because the maximum hold is one session or one
+overnight — and one session's range is roughly one ATR by construction.
+
+Adding the stop anyway costs almost nothing:
+
+| OVR exit | pass% | failDay | failDD |
+|---|---|---|---|
+| as shipped, no stop | 64.33 | 11.44 | 19.27 |
+| stop at 2.0 ATR | 63.56 | 11.61 | 19.71 |
+| stop at 1.5 ATR | 63.56 | 11.61 | 19.71 |
+| stop at 1.25 ATR | 63.28 | 11.56 | 20.05 |
+| stop at 1.0 ATR | 62.66 | 11.59 | 20.72 |
+
+So the missing stop is worth **0.8pp of pass rate** to fix. It is not the
+book's problem.
+
+**The cell that does have a stop is the dangerous one.** `noise:XAUUSD`'s
+band sits at a moving distance, and gold gaps through it: worst realised
+**-5.07R**, which is 7.6% of balance at a 1.5% weight and a guaranteed daily
+breach on its own. 59% of that cell's total loss comes from trades that lost
+more than the 1R it was supposed to risk. `noise:USDJPY` is the same shape,
+smaller: 21% of its losses exceed 1R, and they are 40% of everything it loses.
+
+**The real hazard is gap risk, not stop absence.** A stop converts "I will
+lose 1R" into "I will lose 1R plus whatever the market gapped." The cells with
+no stop hold for hours and cannot gap far. The cell with the tightest stop
+holds gold overnight into a market that opens where it likes.
+
+## The book as it should be traded
+
+The stop goes in anyway. It costs 0.82pp of pass rate and removes 4.5pp of
+daily breaches, which is the right trade — a pass rate bought with a breach
+rate is a race, not an edge.
+
+| Cell | Risk | $ on 5k | Stop | Exit |
+|---|---|---|---|---|
+| `noise:USDJPY` | 1.50% | $75 | hard 1R | session close |
+| `noise:XAUUSD` | **0.90%** | $45 | noise band | session close |
+| `USDJPY OVR neg S1` | 3.00% | $150 | **1.5 ATR** | session close |
+| `USDJPY OVR pos S1` | 3.00% | $150 | **1.5 ATR** | session close |
+| `USDJPY OVR neg S2` | 3.00% | $150 | **1.5 ATR** | next EU open |
+| `AUDUSD OVR pos S2` | 3.00% | $150 | **1.5 ATR** | next EU open |
+| `AUDUSD OVR neg S2` | 3.00% | $150 | **1.5 ATR** | next EU open |
+
+The stop is a resting order placed at entry, not a manual exit. ATR is the
+previous completed daily bar's ATR(14). Where the stop and the clock would both
+fire, the stop is closer and wins.
+
+`noise:XAUUSD` drops to 0.90% because its worst trade is -5.07R. At 1.50% that
+one trade is -7.60% of balance — a daily breach with no second position
+involved. At 0.90% it is -4.56%, which is 91% of the limit and the only cell
+still near it.
+
+| Config | pass% | failDay | failDD | timeout | med d |
+|---|---|---|---|---|---|
+| as first shipped — no stop, XAU 1.50% | 64.32 | 11.39 | 19.35 | 4.94 | 20 |
+| stop, XAU 1.50% | 63.45 | 11.51 | 19.91 | 5.13 | 20 |
+| stop, XAU 0.90% | **63.50** | **6.90** | 16.38 | 13.22 | 24 |
+| stop, XAU 0.90%, **no deadline** | **72.55** | **7.55** | 19.90 | 0.00 | 27 |
+
+Two things move the numbers more than the stop does:
+
+- **The deadline was imaginary.** 2 Step Pro has no time limit. Removing it
+  lifts the book from 63.50% to 72.55% because the sparse cells are allowed to
+  wait for their trades.
+- **The XAUUSD cap is free.** 1.50% → 0.90% costs 0.04pp of pass rate and
+  removes 4.5pp of daily breaches. It was the single largest breach source in
+  the book and it was not the stop's fault.
+
+The cost of the stop is the 13.22% timeout rate. A stopped OVR trade that
+would have recovered now closes at a loss, so more paths end the window short
+of target. With no deadline that penalty disappears entirely — 0% timeout,
+72.55% pass.
+
 ## Why the corpus runs out
 
 The constraint is not the account. It is that **only two of 122 cells have a
