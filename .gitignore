@@ -4,3 +4,9 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
+
+# local scratch
+Untitled*.canvas
+x.py
+results/_pq/
+
