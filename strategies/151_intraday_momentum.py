@@ -38,12 +38,16 @@ Causality: a decision made on the close of minute M is filled at the open of
 minute M+1. Nothing reads a bar it could not have seen.
 """
 
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+# The 1-minute tapes are large and live outside the repo. 151 resolves them
+# next to itself by default; M1_DIR lets a caller point at wherever they are.
+M1_DIR = Path(os.environ.get("M1_DIR", HERE))
 SERV = "Europe/Athens"
 ET = "America/New_York"
 
@@ -61,7 +65,7 @@ SESSIONS = {
 # ── data ────────────────────────────────────────────────────────────────────
 
 def load_fx(sym: str) -> pd.DataFrame:
-    d = pd.read_csv(HERE / f"m1o_{sym}.csv", parse_dates=["time"])
+    d = pd.read_csv(M1_DIR / f"m1o_{sym}.csv", parse_dates=["time"])
     d = d.rename(columns={"spread_pips": "spread"})
     # m1o_* store true UTC, but as naive timestamps. Localize so every loader
     # hands back the same tz-aware UTC frame the gold loader produces.
@@ -130,7 +134,8 @@ def sigma_matrix(closes: pd.DataFrame, anchors: pd.Series) -> pd.DataFrame:
 # ── simulation ──────────────────────────────────────────────────────────────
 
 def run(m1: pd.DataFrame, start_min: int, end_min: int,
-        hard_stop_r: float | None) -> pd.DataFrame:
+        hard_stop_r: float | None,
+        take_profit_r: float | None = None) -> pd.DataFrame:
     grid = session_grid(m1, start_min, end_min)
     if grid is None:
         return pd.DataFrame()
@@ -166,6 +171,7 @@ def run(m1: pd.DataFrame, start_min: int, end_min: int,
         entry_i = 0
         risk = 0.0
         stop_px = np.nan
+        tp_px = np.nan
 
         def close_trade(i_exit: int, px: float):
             nonlocal pos
@@ -189,6 +195,16 @@ def run(m1: pd.DataFrame, start_min: int, end_min: int,
                     close_trade(i, min(opens[i], stop_px))
                 elif pos < 0 and high[i] >= stop_px:
                     close_trade(i, max(opens[i], stop_px))
+
+            # take profit is checked on the same bar, after the stop: a bar that
+            # touches both is scored as the stop, because the intrabar order is
+            # unknowable from 1-minute OHLC and the pessimistic read is the one
+            # that keeps a live account alive
+            if pos != 0 and take_profit_r is not None and np.isfinite(tp_px):
+                if pos > 0 and high[i] >= tp_px:
+                    close_trade(i, max(opens[i], tp_px))
+                elif pos < 0 and low[i] <= tp_px:
+                    close_trade(i, min(opens[i], tp_px))
 
             is_checkpoint = (m % CHECKPOINT == 0) and (start_min < m < end_min)
             if not is_checkpoint:
@@ -225,6 +241,8 @@ def run(m1: pd.DataFrame, start_min: int, end_min: int,
                     continue
                 stop_px = (fill_px - hard_stop_r * risk if want > 0
                            else fill_px + hard_stop_r * risk) if hard_stop_r else np.nan
+                tp_px = (fill_px + take_profit_r * risk if want > 0
+                         else fill_px - take_profit_r * risk) if take_profit_r else np.nan
 
         # force flat at the session exit
         if pos != 0:
